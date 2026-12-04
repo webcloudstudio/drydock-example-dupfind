@@ -54,7 +54,10 @@ Options precede the directory. Exactly one directory is required.
    Within a size, files are grouped by the SHA-256 digest of their contents. A group of two or
    more files with the same size and digest is a duplicate group.
 4. **Paths** are written relative to `<directory>`, with `/` as the separator and no leading
-   `./`.
+   `./`. A relative `<directory>` resolves against the working directory the tool runs in.
+   The harness runs the tool from the directory that directly contains the exam tree and passes
+   `<directory>` either as the relative name `tree` or as the tree's absolute path. Output is
+   identical either way: `a/report.txt` names `<directory>/a/report.txt`.
 5. **Order.** Groups are ordered by reclaimable bytes descending, then by digest ascending.
    A group's reclaimable bytes are `size × (files − 1)`. Groups are numbered from 1 in that order.
    Within a group, paths are ordered by byte value ascending.

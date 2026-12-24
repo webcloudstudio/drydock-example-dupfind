@@ -1,0 +1,16 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status — workspace
+
+Target: DupFind
+   Phase:     Implement
+   State:     13 pending
+   Detail:    2 imported · 13 authored · metadata planned
+   Analysis:  Ready · 17 stories · 0 questions · 0 blockers
+   Plan:      13 pending
+   Next Step: drydock build DupFind  (frontier: Establish the Go module and the cmd/dupfind main package skeleton.)
+   12-24:     ✅  drydock build status DupFind
+   12-24:     ✅  drydock plan verify DupFind
+   12-24:     ✅  drydock plan DupFind --override
+   12-24:     ✅  drydock analyze DupFind
+   12-24:     ✅  drydock import DupFind /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/sources --format markdown
+

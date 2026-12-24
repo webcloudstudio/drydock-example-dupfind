@@ -1,0 +1,172 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: DupFind
+scope: entire project
+frontier: foundation
+git: baseline application 07ad7b2143cf
+git: baseline DupFind e501f245e1dc
+
+BLOCK block-1  name="Block 1 · Foundational"  calls_max=7
+  story=foundation  "Establish the Go module and the cmd/dupfind main package skeleton."
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-1 | go.md, ARCHITECTURE.md | call=1 | app=ffdca39fc8e7 target=8f3167335cd7
+    result=ok  rc=0  execution=20261224.234819.072Z-e2ce955a
+    status  1/1 checks passed
+      story=foundation  1/1 checks passed
+        check=9194bc5e-0fba-5509-96f7-64d7f0cd4043  PASS
+git: block-1 | go.md, ARCHITECTURE.md | call=1 | app=unchanged target=3048ab810698
+
+  DONE  story=foundation  state=closed/implemented  execution=20261224.234819.072Z-e2ce955a  elapsed=19.6s
+git: block-1 | go.md, ARCHITECTURE.md | step_completed | app=unchanged target=b3f07fe507fb
+
+BLOCK block-2  name="Block 2 · Service"  calls_max=7
+  story=cli-options  "Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes."
+  story=build-harness  "Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code."
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | call=1 | app=314a2f53061b target=2f2c2dbf8cc0
+    result=ok  rc=0  execution=20261224.234901.674Z-a5eca965
+    status  11/12 checks passed
+      story=build-harness  3/3 checks passed
+        check=0558f337-0c1a-519d-95f7-99fdc31e3f8f  PASS
+        check=1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  PASS
+        check=4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  PASS
+      story=cli-options  8/9 checks passed
+        check=90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  PASS
+        check=87c1bce8-7e1f-520b-b358-ec089f0bf634  PASS
+        check=c6c399d7-ce8c-5120-8318-6d319b89214d  PASS
+        check=a3909d5e-e80e-57ff-bb0d-b86ef548eb99  PASS
+        check=08a63b72-3dd1-537f-abb7-3b870a22a8ef  PASS
+        check=acbced9c-d220-568c-8ebf-b61d967db54a  PASS
+        check=3c96fcdb-b87a-5909-8675-90ec0c16bc1d  PASS
+        check=05be3d38-ab30-5358-b389-89cd1b1791c0  PASS
+        check=cd52c355-fab2-56f1-8e32-a8e01d1e6175  FAIL
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | call=1 | app=unchanged target=8f6a86fbc491
+
+  [call 2/7]  kind=repair(1/6)  llm=claude/haiku
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | call=2 | app=9aa84b3c374a target=04a6d72e5610
+    result=ok  rc=0  execution=20261224.235031.309Z-5221bb16
+    status  11/12 checks passed
+      story=build-harness  3/3 checks passed
+        check=0558f337-0c1a-519d-95f7-99fdc31e3f8f  PASS
+        check=1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  PASS
+        check=4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  PASS
+      story=cli-options  8/9 checks passed
+        check=90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  PASS
+        check=87c1bce8-7e1f-520b-b358-ec089f0bf634  PASS
+        check=c6c399d7-ce8c-5120-8318-6d319b89214d  PASS
+        check=a3909d5e-e80e-57ff-bb0d-b86ef548eb99  PASS
+        check=08a63b72-3dd1-537f-abb7-3b870a22a8ef  PASS
+        check=acbced9c-d220-568c-8ebf-b61d967db54a  PASS
+        check=3c96fcdb-b87a-5909-8675-90ec0c16bc1d  PASS
+        check=05be3d38-ab30-5358-b389-89cd1b1791c0  PASS
+        check=cd52c355-fab2-56f1-8e32-a8e01d1e6175  FAIL
+    Agent disputes these failed acceptance checks; the claim is unverified: cd52c355-fab2-56f1-8e32-a8e01d1e6175 — in FEATURE-CLI.md
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | call=2 | app=unchanged target=0241aaafa0a1
+
+  [call 3/7]  kind=repair(2/6)  llm=claude/haiku
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | call=3 | app=0f9a78e1e37a target=cb23c5cf394a
+    result=ok  rc=0  execution=20261224.235131.780Z-ed08e86d  upgraded=prompt_limit haiku->sonnet (123,330 > 98% of 100,000)
+    status  11/12 checks passed
+      story=build-harness  3/3 checks passed
+        check=0558f337-0c1a-519d-95f7-99fdc31e3f8f  PASS
+        check=1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  PASS
+        check=4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  PASS
+      story=cli-options  8/9 checks passed
+        check=90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  PASS
+        check=87c1bce8-7e1f-520b-b358-ec089f0bf634  PASS
+        check=c6c399d7-ce8c-5120-8318-6d319b89214d  PASS
+        check=a3909d5e-e80e-57ff-bb0d-b86ef548eb99  PASS
+        check=08a63b72-3dd1-537f-abb7-3b870a22a8ef  PASS
+        check=acbced9c-d220-568c-8ebf-b61d967db54a  PASS
+        check=3c96fcdb-b87a-5909-8675-90ec0c16bc1d  PASS
+        check=05be3d38-ab30-5358-b389-89cd1b1791c0  PASS
+        check=cd52c355-fab2-56f1-8e32-a8e01d1e6175  FAIL
+    Agent disputes these failed acceptance checks; the claim is unverified: cd52c355-fab2-56f1-8e32-a8e01d1e6175 — in FEATURE-CLI.md
+  STOP: no acceptance improvement in 2 consecutive repair attempts
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | call=3 | app=unchanged target=4209e502117d
+
+  FAILED  block=block-2  state=closed/failed  execution=20261224.235131.780Z-ed08e86d  elapsed=4m15s
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | step_completed | app=unchanged target=10f2f52f43fb
+cleanup: removed 1 temporary build working copy
+
+result: 1 built, 2 failed, 0 unchanged
+elapsed: 4 minutes 35 seconds
+time: agent 3m38s (4 calls) · checks 56s (11 runs, 66 checks) · other 1s
+
+========================================================================
+BUILD FAILED: DupFind  (1 step)
+========================================================================
+
+  Failure
+    Provenance
+      Target: DupFind
+      Block: Block 2 · Service [block-2]
+      Story: Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes. [cli-options]
+    Cause: programmatic acceptance failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+    stopped early: 3 of 7 calls · deterministic acceptance score did not improve on 2 consecutive calls
+    acceptance: 11/12 passing · baseline 1/12 · improved
+    Acceptance checks:
+      Acceptance: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+      Intent: A relative directory name and its absolute path produce the same exit status and standard output.
+      Source: FEATURE-CLI.md
+      Code: (assertion not captured)
+    Result
+      Process exit code: 1
+      Error: ValueError: expected one main package under ./cmd, found none; pass package=
+      Stderr:
+                                 ^^^^^^^^^^^^^^^
+          File "/tmp/drydock-acceptance-6o20bmfz/drydock_go.py", line 100, in _main_package
+            raise ValueError(f'expected one main package under ./cmd, found {found or "none"}; pass package=')
+        ValueError: expected one main package under ./cmd, found none; pass package=
+    Recovery
+      The agent disputes failing acceptance criteria; the claim is unverified.
+      Run: drydock plan verify DupFind
+        Inspect the criteria and evidence before rebuilding.
+      Run: drydock plan repair DupFind
+        Repair confirmed mechanical defects, then verify before rebuilding.
+    agent blockers:
+      - `cd52c355-fab2-56f1-8e32-a8e01d1e6175` cannot pass as
+      written, for the reason below.
+    execution: 20261224.235131.780Z-ed08e86d
+    evidence: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence/block-2.md
+
+  Next
+    The agent disputes failing acceptance criteria; the claim is unverified.
+    Run: drydock plan verify DupFind
+      Inspect the criteria and evidence before rebuilding.
+    Run: drydock plan repair DupFind
+      Repair confirmed mechanical defects, then verify before rebuilding.
+========================================================================
+
+========================================================================
+POST-LLM FAILURE  ·  build  ·  programmatic acceptance failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+========================================================================
+
+  Block "Block 2 · Service" [block-2] failed its acceptance criteria.
+    Story "Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes." [cli-options] does not meet its own acceptance criteria:
+      - AC cd52c355-fab2-56f1-8e32-a8e01d1e6175 — A relative directory name and its absolute path produce the same exit status and standard output.
+          assertion: ValueError: expected one main package under ./cmd, found none; pass package=
+          raised at: drydock_go.py:100
+          process exit code: 1
+          error: ValueError: expected one main package under ./cmd, found none; pass package=
+          values at failure:
+            found = []
+          check stderr:
+            Traceback (most recent call last):
+  … (9 more lines truncated)
+
+  Recovery
+    The agent disputes failing acceptance criteria; the claim is
+    unverified.
+    Run: drydock plan verify DupFind
+      Inspect the criteria and evidence before rebuilding.
+    Run: drydock plan repair DupFind
+      Repair confirmed mechanical defects, then verify before rebuilding.
+
+========================================================================
+Run Failed - Next Steps
+  Target   DupFind
+  Failed   cli-options — closed/failed: programmatic acceptance failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace drydock diagnose DupFind --no-apply
+Target - committed project workspace git store

@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "import": {
+    "root": "/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/sources",
+    "format": "markdown"
+  },
+  "sources": {
+    "INSTRUCTIONS.md": {
+      "state": "current",
+      "versions": [
+        {
+          "commit": "06876e5",
+          "date": "2026-12-24",
+          "hash": "c900324eddbedf75426631b2d665cdcfb3a07ccbb86b32cb6301e235cb0600ea",
+          "release": "",
+          "state": "consumed",
+          "via": "plan",
+          "ticket": null,
+          "requirements": [
+            {
+              "name": "build-cli-duplicate-finder",
+              "text": "Build a command-line tool that finds duplicate files under a directory.",
+              "stories": [
+                "foundation",
+                "cli-options",
+                "scan-walk",
+                "size-hash-grouping"
+              ]
+            },
+            {
+              "name": "duplicate-definition",
+              "text": "Two files are duplicates when their contents are byte-for-byte identical.",
+              "stories": [
+                "size-hash-grouping"
+              ]
+            },
+            {
+              "name": "report-groups-and-reclaimable",
+              "text": "The tool reports each group of duplicates and the disk space that deleting all but one copy of each would recover.",
+              "stories": [
+                "listing-render",
+                "summary-render"
+              ]
+            },
+            {
+              "name": "never-modify-files",
+              "text": "It never deletes, moves, or modifies a file.",
+              "stories": [
+                "read-only-guarantee"
+              ]
+            },
+            {
+              "name": "go-stack",
+              "text": "Implement in Go 1.22 or newer using only the standard library.",
+              "stories": [
+                "foundation"
+              ]
+            },
+            {
+              "name": "go-module-layout",
+              "text": "The application root is a Go module, and its executable is the main package at `./cmd/dupfind`.",
+              "stories": [
+                "foundation"
+              ]
+            },
+            {
+              "name": "tests-under-go-test",
+              "text": "Tests run under `go test`.",
+              "stories": [
+                "build-harness"
+              ]
+            },
+            {
+              "name": "test-script",
+              "text": "The completed application provides a POSIX-compatible `bin/test.sh` that runs `go vet ./...` and `go test ./...` from the application root and exits zero only when both pass.",
+              "stories": [
+                "build-harness"
+              ]
+            },
+            {
+              "name": "test-coverage",
+              "text": "The suite covers each rule, each output form, and each exit code against real temporary directories.",
+              "stories": [
+                "build-harness"
+              ]
+            },
+            {
+              "name": "grader-run",
+              "text": "`drydock uat` runs `sh sources/run.sh` from the completed application root and takes its exit code and output as the score.",
+              "stories": [
+                "verify-full"
+              ]
+            },
+            {
+              "name": "command-syntax",
+              "text": "Options precede the directory. Exactly one directory is required.",
+              "stories": [
+                "cli-options"
+              ]
+            },
+            {
+              "name": "summary-option",
+              "text": "Write the summary instead of the listing.",
+              "stories": [
+                "cli-options",
+                "summary-render"
+              ]
+            },
+            {
+              "name": "min-size-option",
+              "text": "Ignore files smaller than `<bytes>`. A positive integer; default `1`.",
+              "stories": [
+                "cli-options",
+                "min-size-filter"
+              ]
+            },
+            {
+              "name": "walk-scope",
+              "text": "The tool walks `<directory>` recursively, including hidden files and directories (names beginning `.`). It considers regular files only. It neither follows nor reports symbolic links.",
+              "stories": [
+                "scan-walk"
+              ]
+            },
+            {
+              "name": "zero-byte-ignored",
+              "text": "A file of zero bytes is always ignored, which the default `--min-size 1` guarantees.",
+              "stories": [
+                "min-size-filter"
+              ]
+            },
+            {
+              "name": "size-then-digest-grouping",
+              "text": "Files are grouped by size first. Only files that share a size are read. Within a size, files are grouped by the SHA-256 digest of their contents. A group of two or more files with the same size and digest is a duplicate group.",
+              "stories": [
+                "size-hash-grouping"
+              ]
+            },
+            {
+              "name": "relative-paths",
+              "text": "Paths are written relative to `<directory>`, with `/` as the separator and no leading `./`.",
+              "stories": [
+                "path-csv-render"
+              ]
+            },
+            {
+              "name": "resolve-relative-directory",
+              "text": "A relative `<directory>` resolves against the working directory the tool runs in.",
+              "stories": [
+                "cli-options",
+                "scan-walk"
+              ]
+            },
+            {
+              "name": "group-order",
+              "text": "Groups are ordered by reclaimable bytes descending, then by digest ascending. A group's reclaimable bytes are `size \u00d7 (files \u2212 1)`. Groups are numbered from 1 in that order.",
+              "stories": [
+                "ordering"
+              ]
+            },
+            {
+              "name": "path-order",
+              "text": "Within a group, paths are ordered by byte value ascending.",
+              "stories": [
+                "ordering"
+              ]
+            },
+            {
+              "name": "skip-unreadable",
+              "text": "A file that cannot be read is skipped with one warning line on standard error. It does not change the exit code.",
+              "stories": [
+                "unreadable-skip"
+              ]
+            },
+            {
+              "name": "csv-output-format",
+              "text": "Output is CSV on standard output: a header row, then data rows, with `\\n` line endings. A field that contains a comma, a double quote, or a newline is quoted as RFC 4180 specifies.",
+              "stories": [
+                "path-csv-render",
+                "listing-render",
+                "summary-render"
+              ]
+            },
+            {
+              "name": "listing-form",
+              "text": "header `group,size,sha256,path`, then one row per file in every duplicate group. `sha256` is the lowercase hexadecimal digest. With no duplicates, only the header is written.",
+              "stories": [
+                "listing-render"
+              ]
+            },
+            {
+              "name": "summary-form",
+              "text": "header `groups,duplicate_files,reclaimable_bytes`, then one row. `duplicate_files` is the sum of `files \u2212 1` over all groups. `reclaimable_bytes` is the sum of every group's reclaimable bytes. With no duplicates the row is `0,0,0`.",
+              "stories": [
+                "summary-render"
+              ]
+            },
+            {
+              "name": "failure-output",
+              "text": "A failing command writes nothing to standard output and one diagnostic line to standard error.",
+              "stories": [
+                "cli-options"
+              ]
+            },
+            {
+              "name": "exit-codes",
+              "text": "Success, whether or not duplicates were found. Operational failure: `<directory>` does not exist or is not a directory. Usage error: missing or extra arguments, unknown option, `--min-size` not a positive integer.",
+              "stories": [
+                "cli-options"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "run.sh": {
+      "state": "current",
+      "versions": [
+        {
+          "commit": "06876e5",
+          "date": "2026-12-24",
+          "hash": "dc265eae016629662090b0465362c0642ea7deb57afd77c5725652d0969f880d",
+          "release": "",
+          "state": "consumed",
+          "via": "plan",
+          "ticket": null,
+          "requirements": [
+            {
+              "name": "build-dupfind-module",
+              "text": "The deliverable is a Go module whose main package is ./cmd/dupfind.",
+              "stories": [
+                "foundation"
+              ]
+            },
+            {
+              "name": "grader-exit-status",
+              "text": "Exit 0 only when the build succeeds and every check passes.",
+              "stories": [
+                "verify-full"
+              ]
+            },
+            {
+              "name": "listing-csv",
+              "text": "group,size,sha256,path",
+              "stories": [
+                "listing-render"
+              ]
+            },
+            {
+              "name": "group-identical-files",
+              "text": "3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,a/report.txt\n3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,b/report-copy.txt\n3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,c/deep/x/report.txt",
+              "stories": [
+                "size-hash-grouping"
+              ]
+            },
+            {
+              "name": "order-groups-and-paths",
+              "text": "1,1000,950f88b09cf1d5e2cdbc5660c77dce3962265c548797950095629a0ea2daea46,big/blob-a.bin\n5,6,929c28f541260cd8690babe97ae61472829cdf36e059c7b14e6b963f0f9ee77b,.hidden/.env",
+              "stories": [
+                "ordering"
+              ]
+            },
+            {
+              "name": "render-csv-paths",
+              "text": "4,9,31f86092953fd687403924ef23270af8da18b58147a0055468ecb4dc00b1c5c5,\"music/song,live.mp3\"",
+              "stories": [
+                "path-csv-render"
+              ]
+            },
+            {
+              "name": "traverse-recursively",
+              "text": "3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,c/deep/x/report.txt\n5,6,929c28f541260cd8690babe97ae61472829cdf36e059c7b14e6b963f0f9ee77b,.hidden/.env",
+              "stories": [
+                "scan-walk"
+              ]
+            },
+            {
+              "name": "skip-symlinks",
+              "text": "ln -s ../a/report.txt \"$T/notes/report-link.txt\"",
+              "stories": [
+                "scan-walk"
+              ]
+            },
+            {
+              "name": "exclude-small-files",
+              "text": "check C1 0 --min-size 20 tree <<'EOF'",
+              "stories": [
+                "min-size-filter"
+              ]
+            },
+            {
+              "name": "summary-output",
+              "text": "groups,duplicate_files,reclaimable_bytes\n5,6,1177",
+              "stories": [
+                "summary-render",
+                "cli-options"
+              ]
+            },
+            {
+              "name": "report-no-duplicates",
+              "text": "0,0,0",
+              "stories": [
+                "summary-render"
+              ]
+            },
+            {
+              "name": "report-empty-listing",
+              "text": "check D1 0 tree/unique <<'EOF'",
+              "stories": [
+                "listing-render"
+              ]
+            },
+            {
+              "name": "reject-invalid-min-size",
+              "text": "check U4 2 --min-size 0 tree < /dev/null",
+              "stories": [
+                "cli-options"
+              ]
+            },
+            {
+              "name": "usage-errors",
+              "text": "check U5 2 --frobnicate tree < /dev/null",
+              "stories": [
+                "cli-options"
+              ]
+            },
+            {
+              "name": "operational-failures",
+              "text": "check E1 1 tree/no-such-directory < /dev/null",
+              "stories": [
+                "cli-options"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "applied": {
+    "9a461953-59a6-4a80-9f60-e776603deea9": 1,
+    "a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3": 1,
+    "bdda6853-ecf0-4137-91dd-5427f28e2f48": 1,
+    "ce540516-2c94-444b-83d9-b060f425c662": 1,
+    "f45cc040-dc01-40ef-b148-e659ce4582b6": 1,
+    "f84ad1e7-60f5-495f-934a-7c8bed17beaa": 2,
+    "f95b0fb6-b731-4f8a-80b6-c6c4419762cc": 1
+  },
+  "build_id": "6c0b5848-3103-4866-b896-a0c3bb8504a0",
+  "consumed_contracts": {
+    "9a461953-59a6-4a80-9f60-e776603deea9": [],
+    "a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3": [],
+    "bdda6853-ecf0-4137-91dd-5427f28e2f48": [],
+    "ce540516-2c94-444b-83d9-b060f425c662": [],
+    "f45cc040-dc01-40ef-b148-e659ce4582b6": [],
+    "f84ad1e7-60f5-495f-934a-7c8bed17beaa": [],
+    "f95b0fb6-b731-4f8a-80b6-c6c4419762cc": []
+  },
+  "directories": [
+    "bin",
+    "cmd",
+    "cmd/dupfind",
+    "data",
+    "data/logs",
+    "internal",
+    "internal/cli",
+    "internal/environment",
+    "internal/group",
+    "internal/harness",
+    "internal/minsize",
+    "internal/readable",
+    "internal/scan",
+    "sources"
+  ],
+  "files": {
+    "bin/test.sh": "7abcef3105bf8da5d6a80f633522544d8f2c191de981cea6667a248f135070b1",
+    "cmd/dupfind/main.go": "9200eaa3bc54668e8e9c531fe85b87623ea8f2e695c23380b9b52f5f7d2cbed5",
+    "data/logs/test_2026-12-24_185530.log": "20b8520c542678cc3d0e459c14a4915ae2ee7543a490fd07779d30d192ebc048",
+    "data/logs/test_2026-12-24_185544.log": "32699b52a8342cdd99c1c43081a36a5e92a275e160b6d7c8b5d2b1a02d19e3c6",
+    "data/logs/test_2026-12-24_185626.log": "341300f3ee40e4253792971eee41d7c54aa781fb90aa134248fc9335b6dac3e7",
+    "data/logs/test_2026-12-24_185655.log": "a7699d4ab81e78cbf1f208222cf1f9fb0890c822ce27e3320faa248ca07dcb3b",
+    "data/logs/test_2026-12-24_185732.log": "5b83ed8aa21026a9033d0e132f152440c14b63c0a3adb55933b4201f3c98718c",
+    "go.mod": "d0706e13b021d579d74d62dc768be1ab49438a219bc9e04b31d1371603417362",
+    "internal/cli/cli.go": "cfef6a9d8035b4c5b67a65d257198392fca7762cf895a9b224e44374eb7e7a8a",
+    "internal/cli/cli_test.go": "2aefd2466ebcd2849ab2bd1b7b7d62c811ee266aee9dd875492f77e159f36b81",
+    "internal/environment/check_environment.go": "5798a570f20f12ee59ff69eff08ad28c9800ae4d4c7607b8ce07c7fb559e5bd1",
+    "internal/group/group.go": "a5e3759914cd58b428aee78a66e21cf979cc91381afcfe933678eee7490f6b97",
+    "internal/group/group_test.go": "8ad6f7debf771989d47eb3b62c6ce0a6cc31ee8050e91e952f49d550833b602b",
+    "internal/harness/harness_test.go": "e86cf3c04ad36e7ad403d0485f214ff9645e67c562b9276e375df463da0d611e",
+    "internal/minsize/minsize.go": "82aae7c75d452c96c361bb4ea5e63aa14965e2b0b2e589ee7e4f7a6fb3b919a3",
+    "internal/minsize/minsize_test.go": "41561ea923358a6ad2c17dd0f77e736424548ac3c6eaad4afc3da1f5eb7a9dcc",
+    "internal/readable/readable.go": "73e86c0b0291ec7d1c519a26417f7cf6d89d3a9602410e595648b2d4bd638fc6",
+    "internal/readable/readable_test.go": "adec3a2250cf20a2b5213e64bdf1354a8c61c3e48da481d0ce76049b659cfb9f",
+    "internal/scan/scan.go": "16181ef4c8ab6747bb915253ca0c6db80ead19d17af02306ced4d156563781e2",
+    "internal/scan/scan_test.go": "d3abb2ec4687f69c9b7f84b6887c521e399f95710320e670148c39a2256d947f",
+    "sources/run.sh": "dc265eae016629662090b0465362c0642ea7deb57afd77c5725652d0969f880d"
+  },
+  "last_passing_commit": "7ad7ae260b68e5770f8c2fb1a50a7b35cd1b611a",
+  "last_step": {
+    "application_commit": "7ad7ae260b68e5770f8c2fb1a50a7b35cd1b611a",
+    "consumed_contracts": {
+      "9a461953-59a6-4a80-9f60-e776603deea9": [],
+      "a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3": [],
+      "bdda6853-ecf0-4137-91dd-5427f28e2f48": [],
+      "ce540516-2c94-444b-83d9-b060f425c662": [],
+      "f45cc040-dc01-40ef-b148-e659ce4582b6": [],
+      "f84ad1e7-60f5-495f-934a-7c8bed17beaa": [],
+      "f95b0fb6-b731-4f8a-80b6-c6c4419762cc": []
+    },
+    "governing": [
+      {
+        "blueprint_id": "ce540516-2c94-444b-83d9-b060f425c662",
+        "core_id": "ce540516-2c94-444b-83d9-b060f425c662",
+        "criterion_id": "c3f0837a-baa6-5719-96da-994c0f9e5662",
+        "local_id": "grouping-size-then-digest",
+        "revision_sha256": "fd0818a38ef74115002094b4302253a8283d5bae510bf1b7df9a75d47f92535b",
+        "source_commit": "50daf65ec56a314012cdb05f2bc69d376b72a64a",
+        "source_path": "blueprint/FEATURE-Grouping.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "ce540516-2c94-444b-83d9-b060f425c662",
+        "core_id": "ce540516-2c94-444b-83d9-b060f425c662",
+        "criterion_id": "feed2b73-ab88-50ea-b3bf-1fd6d811c13a",
+        "local_id": "grouping-unique-size-unread",
+        "revision_sha256": "9b67d40f6548e6478d13f5b37955079bdb7f4bb11dec0231d491cdc519567f26",
+        "source_commit": "50daf65ec56a314012cdb05f2bc69d376b72a64a",
+        "source_path": "blueprint/FEATURE-Grouping.md",
+        "specification_revision": 1
+      }
+    ],
+    "operation_id": "824ece37-bcf5-4d27-8774-cfb6498e9ed1",
+    "supersessions": [],
+    "versions": {
+      "9a461953-59a6-4a80-9f60-e776603deea9": 1,
+      "a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3": 1,
+      "bdda6853-ecf0-4137-91dd-5427f28e2f48": 1,
+      "ce540516-2c94-444b-83d9-b060f425c662": 1,
+      "f45cc040-dc01-40ef-b148-e659ce4582b6": 1,
+      "f84ad1e7-60f5-495f-934a-7c8bed17beaa": 2,
+      "f95b0fb6-b731-4f8a-80b6-c6c4419762cc": 1
+    }
+  },
+  "publication_operation": "824ece37-bcf5-4d27-8774-cfb6498e9ed1",
+  "resources": {
+    ".venv": null,
+    "venv": null
+  },
+  "retired_criteria": [],
+  "schema_version": 1,
+  "workspace": "/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/build/DupFind"
+}

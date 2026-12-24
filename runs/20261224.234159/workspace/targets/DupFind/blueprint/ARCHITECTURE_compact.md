@@ -1,0 +1,6 @@
+<!-- Compacted from ARCHITECTURE.md sha256=8a3cbac64420324fe0262c36e2d60942ca976c38c8a480925910040eedf7674d on 2026-12-24 by drydock build agent -->
+
+Module: `dupfind`, go 1.22, no requires (stdlib only). Executable: `go build -o <path> ./cmd/dupfind`.
+Packages: cmd/dupfind (main; environment.Report -> cli.Run -> os.Exit; only main exits); internal/environment (Report(w, programs, files) bool); internal/cli (Run(args []string, stdout, stderr io.Writer) int); internal/scan (type Entry{Path string /*slash-relative, no "./"*/; Size int64}; RegularFiles(root string, warn io.Writer) ([]Entry, error) — error only if root unwalkable; per-entry problems to warn and skipped); internal/minsize (Filter(entries []scan.Entry, min int64) []scan.Entry; drops below min and zero-byte); internal/group (size candidates, unreadable exclusion, SHA-256 grouping; reads only size-shared files); internal/order (group/path ordering); internal/render (listing and summary CSV via encoding/csv).
+Flow: cli parses options, exactly one directory -> scan -> minsize -> group -> order -> render to stdout.
+Guardrails: never modify files under examined dir; never read sources/run.sh; no third-party modules; stdout is CSV only; diagnostics to stderr only.

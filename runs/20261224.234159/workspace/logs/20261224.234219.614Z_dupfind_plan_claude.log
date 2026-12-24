@@ -1,0 +1,85 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-24 18:42:19 EST  Calling CLAUDE/haiku (plan · topology)...
+  Claude session: start id=c826783d-4b80-4c23-9854-5495b4c9325c
+  Completed CLAUDE/claude-haiku-5-5 (plan · topology)  rc=0
+2026-12-24 18:42:23 EST  Calling CLAUDE/haiku (plan · topology retry)...
+  Claude session: resume id=c826783d-4b80-4c23-9854-5495b4c9325c
+  Completed CLAUDE/claude-haiku-5-5 (plan · topology retry)  rc=0
+========================================================================
+PLAN PROGRESS  ·  STAGE 1 · TOPOLOGY
+========================================================================
+Topology Created:  True
+Blueprints Created: 0 / 13
+Manifest Created:  False
+Blueprints Remaining: 13
+Batch Result:       Topology accepted
+========================================================================
+[plan] blueprint prompt: 53,564 estimated tokens (target 50,000)
+2026-12-24 18:43:00 EST  Calling CLAUDE/haiku (plan · blueprint batch 1)...
+  Claude session: start id=6825e9d7-2779-4923-bb22-be3df676fcc0
+  Completed CLAUDE/claude-haiku-5-5 (plan · blueprint batch 1)  rc=0
+========================================================================
+PLAN PROGRESS  ·  STAGE 2 · BLUEPRINT BATCH 1
+========================================================================
+Topology Created:  True
+Blueprints Created: 5 / 13
+Manifest Created:  False
+Blueprints Remaining: 8
+Batch Result:       Accepted 5 Blueprint(s)
+========================================================================
+[plan] blueprint prompt: 53,669 estimated tokens (target 50,000)
+2026-12-24 18:44:33 EST  Calling CLAUDE/haiku (plan · blueprint batch 2)...
+  Claude session: start id=6d437b5d-4c01-4506-9575-a9984e47a661
+  Completed CLAUDE/claude-haiku-5-5 (plan · blueprint batch 2)  rc=0
+========================================================================
+PLAN PROGRESS  ·  STAGE 2 · BLUEPRINT BATCH 2
+========================================================================
+Topology Created:  True
+Blueprints Created: 10 / 13
+Manifest Created:  False
+Blueprints Remaining: 3
+Batch Result:       Accepted 5 Blueprint(s)
+========================================================================
+[plan] blueprint prompt: 53,467 estimated tokens (target 50,000)
+2026-12-24 18:45:50 EST  Calling CLAUDE/haiku (plan · blueprint batch 3)...
+  Claude session: start id=d1a91805-a2de-45b7-a7bf-ec831bbfb710
+  Completed CLAUDE/claude-haiku-5-5 (plan · blueprint batch 3)  rc=0
+========================================================================
+PLAN PROGRESS  ·  STAGE 2 · BLUEPRINT BATCH 3
+========================================================================
+Topology Created:  True
+Blueprints Created: 13 / 13
+Manifest Created:  False
+Blueprints Remaining: 0
+Batch Result:       Accepted 3 Blueprint(s)
+========================================================================
+========================================================================
+PLAN PROGRESS  ·  STAGE 3 · MANIFEST
+========================================================================
+Topology Created:  True
+Blueprints Created: 13 / 13
+Manifest Created:  True
+Blueprints Remaining: 0
+Batch Result:       Manifest validated and serialized
+========================================================================
+2026-12-24 18:47:15 EST  Calling CLAUDE/haiku (lineage_attribute)...
+  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+2026-12-24 18:47:41 EST  Calling CLAUDE/haiku (lineage_attribute)...
+  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+
+Mode: OVERWRITE (Blueprint specs regenerated from analysis)
+Provider: claude / haiku
+Graph: 0 features, 13 stories, 0 spikes, 0 acceptance gates
+Warnings: 5
+Outcome: updated
+Execution: 20261224.234223.550Z-7a38ef4f
+Elapsed: 5 minutes 56 seconds
+Review: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/QuarterDeck
+
+Planning warnings:
+  - VERIFICATION.md [verify-test-script-passes] uses undeclared executable=sh; no per-criterion Requires declaration; project selection in Rigging or TECHNOLOGY_STACK.md is separate
+  - cli-options: covers 5 analyzed stories (CLI-001, CLI-002, CLI-003, CLI-004, CLI-005); confirm they are one behavior, or decompose the story
+  - build-harness: covers 3 analyzed stories (BLD-001, BLD-002, BLD-003); confirm they are one behavior, or decompose the story
+  - summary-render: covers 2 analyzed stories (SUM-001, SUM-002); confirm they are one behavior, or decompose the story
+  - listing-render: covers 2 analyzed stories (LST-001, LST-004); confirm they are one behavior, or decompose the story
+Target - committed project workspace git store

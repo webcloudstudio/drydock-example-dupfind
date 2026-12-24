@@ -1,0 +1,1 @@
+{"at": "2026-12-24T23:53:54.104Z", "cli_version": "2.1.358", "first_request_tokens": 30898, "mode": "text", "model": "haiku", "probe": false, "prompt_bytes": 68262, "provider": "claude", "resolved_model": "claude-haiku-5-5", "resumed": false, "usage_scope": "first_request"}

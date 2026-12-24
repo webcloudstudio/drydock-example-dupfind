@@ -1,0 +1,53 @@
+<requirement name="build-dupfind-module" stories="foundation">
+The deliverable is a Go module whose main package is ./cmd/dupfind.
+</requirement>
+<requirement name="grader-exit-status" stories="verify-full">
+Exit 0 only when the build succeeds and every check passes.
+</requirement>
+<requirement name="listing-csv" stories="listing-render">
+group,size,sha256,path
+</requirement>
+<requirement name="group-identical-files" stories="size-hash-grouping">
+3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,a/report.txt
+3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,b/report-copy.txt
+3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,c/deep/x/report.txt
+</requirement>
+<requirement name="order-groups-and-paths" stories="ordering">
+1,1000,950f88b09cf1d5e2cdbc5660c77dce3962265c548797950095629a0ea2daea46,big/blob-a.bin
+5,6,929c28f541260cd8690babe97ae61472829cdf36e059c7b14e6b963f0f9ee77b,.hidden/.env
+</requirement>
+<requirement name="render-csv-paths" stories="path-csv-render">
+4,9,31f86092953fd687403924ef23270af8da18b58147a0055468ecb4dc00b1c5c5,"music/song,live.mp3"
+</requirement>
+<requirement name="traverse-recursively" stories="scan-walk">
+3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,c/deep/x/report.txt
+5,6,929c28f541260cd8690babe97ae61472829cdf36e059c7b14e6b963f0f9ee77b,.hidden/.env
+</requirement>
+<requirement name="skip-symlinks" stories="scan-walk">
+ln -s ../a/report.txt "$T/notes/report-link.txt"
+</requirement>
+<requirement name="exclude-small-files" stories="min-size-filter">
+check C1 0 --min-size 20 tree <<'EOF'
+</requirement>
+<requirement name="summary-output" stories="summary-render,cli-options">
+groups,duplicate_files,reclaimable_bytes
+5,6,1177
+</requirement>
+<requirement name="report-no-duplicates" stories="summary-render">
+0,0,0
+</requirement>
+<requirement name="report-empty-listing" stories="listing-render">
+check D1 0 tree/unique <<'EOF'
+</requirement>
+<requirement name="reject-invalid-min-size" stories="cli-options">
+check U4 2 --min-size 0 tree < /dev/null
+</requirement>
+<requirement name="usage-errors" stories="cli-options">
+check U5 2 --frobnicate tree < /dev/null
+</requirement>
+<requirement name="operational-failures" stories="cli-options">
+check E1 1 tree/no-such-directory < /dev/null
+</requirement>
+<unattached story="build-harness"/>
+<unattached story="unreadable-skip"/>
+<unattached story="read-only-guarantee"/>

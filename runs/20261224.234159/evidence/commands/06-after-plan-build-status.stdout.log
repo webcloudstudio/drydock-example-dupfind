@@ -1,0 +1,40 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Next: drydock build DupFind
+
+Blueprint: DupFind
+Target: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind
+Rows: <state> <type>  <Name>  [<id>]   — pass [<id>] to --step
+
+Block: Build Block 1 · Foundational  [block-1]   — 0/1 stories complete
+  [pending] story  Establish the Go module and the cmd/dupfind main package skeleton.  [foundation]  <- next
+
+Block: Build Block 2 · Service  [block-2]   — 0/2 stories complete
+  [pending] story  Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes.  [cli-options]
+  [pending] story  Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code.  [build-harness]
+
+Block: Build Block 3 · Service  [block-3]   — 0/1 stories complete
+  [pending] story  Walk the target directory recursively, including hidden entries, considering regular files only and never following or reporting symbolic links.  [scan-walk]
+
+Block: Build Block 4 · Service  [block-4]   — 0/1 stories complete
+  [pending] story  Exclude files smaller than the minimum size, so zero-byte files are never reported.  [min-size-filter]
+
+Block: Build Block 5 · Service  [block-5]   — 0/1 stories complete
+  [pending] story  Skip unreadable files before hashing with one stderr warning line, without changing the exit code.  [unreadable-skip]
+
+Block: Build Block 6 · Service  [block-6]   — 0/1 stories complete
+  [pending] story  Group candidate files by size, read only files that share a size, and group them by SHA-256 digest into duplicate groups.  [size-hash-grouping]
+
+Block: Build Block 7 · Service  [block-7]   — 0/4 stories complete
+  [pending] story  Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value.  [ordering]
+  [pending] story  Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting.  [path-csv-render]
+  [pending] story  Open examined files read-only and never create, modify, delete, or move any file under the target directory.  [read-only-guarantee]
+  [pending] story  Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none.  [summary-render]
+
+Block: Build Block 8 · Service  [block-8]   — 0/1 stories complete
+  [pending] story  Emit the CSV listing with header group,size,sha256,path, one row per file, and header only when no duplicates exist.  [listing-render]
+
+Block: Build Block 9 · Feature  [block-9]   — 0/1 stories complete
+  [pending] story  Terminal verification that the supplied grader sh sources/run.sh passes on the finished application.  [verify-full]
+
+Steps: 13 total — 0 done, 0 built (await verify), 0 in review, 13 pending, 0 blocked by questions, 0 failed (0% complete)
+Buildable now: block-1

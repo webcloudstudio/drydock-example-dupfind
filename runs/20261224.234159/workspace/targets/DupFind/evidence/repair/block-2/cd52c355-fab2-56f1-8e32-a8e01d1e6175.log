@@ -1,0 +1,16 @@
+
+
+--- stderr ---
+--- drydock: values at failure ---
+  found = []
+--- drydock: end values ---
+Traceback (most recent call last):
+  File "cd52c355-fab2-56f1-8e32-a8e01d1e6175.py", line 17, in <module>
+    rel_code, rel_out, rel_err = cli_runner("tree")
+                                 ^^^^^^^^^^^^^^^^^^
+  File "/tmp/drydock-acceptance-tmmykm5w/drydock_go.py", line 132, in cli_runner
+    package = package or _main_package()
+                         ^^^^^^^^^^^^^^^
+  File "/tmp/drydock-acceptance-tmmykm5w/drydock_go.py", line 100, in _main_package
+    raise ValueError(f'expected one main package under ./cmd, found {found or "none"}; pass package=')
+ValueError: expected one main package under ./cmd, found none; pass package=

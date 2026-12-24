@@ -1,0 +1,418 @@
+=== BEGIN ARTIFACT FEATURE-Unreadable.md ===
+# FEATURE: Unreadable File Exclusion
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Excludes candidate files that cannot be opened or read from their size group before hashing, writing one stderr warning line for each. |
+
+## Purpose
+
+A file that cannot be read must not stop the run, must not change the exit code, and must not take part in grouping. Its size group continues to be evaluated with the remaining files.
+
+## Behavior
+
+- Runs after the minimum size filter and before grouping.
+- For each candidate, opens the file read-only and performs a one-byte read. An open error or a read error other than `io.EOF` marks the candidate unreadable.
+- An unreadable candidate is removed from the set. It is never hashed and never appears in any group.
+- Each unreadable candidate writes exactly one newline-terminated warning line to the supplied stderr writer.
+- Readable candidates keep their input order.
+- Processing continues for every other candidate. The exit code is not affected by this feature.
+
+## Interface
+
+Package `internal/readable`:
+
+```go
+type Candidate struct {
+    AbsPath string // path used for opening and hashing
+    RelPath string // path relative to the examined directory, forward slashes
+    Size    int64  // size in bytes
+}
+
+// Filter returns the readable candidates in input order. Each unreadable candidate
+// writes one warning line to warn.
+func Filter(cs []Candidate, warn io.Writer) []Candidate
+```
+
+## Questions
+
+- None. Q-004 is resolved: unreadable files are excluded from their size group before hashing, and the remaining files are grouped normally.
+
+## Programmatic Acceptance
+
+=== AC unreadable-excluded ===
+Intent: A candidate whose path cannot be opened is absent from the returned set, and every readable candidate is returned in its original order.
+
+from drydock_go import run_test
+
+result = run_test("./internal/readable", "TestFilterExcludesUnreadable")
+print(result.stdout)
+print(result.stderr)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC unreadable-excluded ===
+
+=== AC unreadable-one-warning ===
+Intent: Each unreadable candidate produces exactly one warning line on the warning writer, and a candidate that is readable produces none.
+
+from drydock_go import run_test
+
+result = run_test("./internal/readable", "TestFilterWritesOneWarningPerUnreadable")
+print(result.stdout)
+print(result.stderr)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC unreadable-one-warning ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Standard library only.
+- Open files read-only. Never create, modify, delete, or move any file.
+- Do not read `sources/run.sh` and do not hardcode any path, digest, or total.
+- Warning text is diagnostic and is never compared by any criterion.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-Grouping.md ===
+# FEATURE: Duplicate Grouping
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Groups candidate files by size, reads only files that share a size, and groups those by SHA-256 digest into duplicate groups of two or more files. |
+
+## Purpose
+
+Two regular files are duplicates when their contents are byte-for-byte identical. Grouping must establish this with the fewest reads: a file whose size is unique is never opened for hashing.
+
+## Behavior
+
+- Partition the readable candidates by size.
+- A size bucket containing fewer than two files is discarded without any hashing call.
+- For each remaining bucket, compute the SHA-256 digest of every file through the supplied hasher. The digest is lowercase hexadecimal.
+- Within the bucket, files with identical digests form a group. A group is kept only when it has two or more files.
+- Each kept group carries its size, its digest, and the relative paths of its files. Groups are returned unordered; the ordering feature sorts them.
+- A file that is not a duplicate of any other file is not reported.
+
+## Interface
+
+Package `internal/group`:
+
+```go
+type Hasher func(absPath string) (string, error)
+
+type Group struct {
+    Number int      // set by the ordering feature; zero here
+    Size   int64
+    Digest string   // lowercase hexadecimal SHA-256
+    Paths  []string // relative paths
+}
+
+// SHA256File reads the file at absPath and returns its lowercase hexadecimal SHA-256 digest.
+func SHA256File(absPath string) (string, error)
+
+// Duplicates returns the duplicate groups among cs, hashing only files whose size is shared.
+func Duplicates(cs []readable.Candidate, hash Hasher) []Group
+```
+
+## Questions
+
+- None.
+
+## Programmatic Acceptance
+
+=== AC grouping-size-then-digest ===
+Intent: Only files that share a size and an identical digest appear together in a group, and a file matching no other file is absent from every group.
+
+from drydock_go import run_test
+
+result = run_test("./internal/group", "TestDuplicatesRequireSameSizeAndDigest")
+print(result.stdout)
+print(result.stderr)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC grouping-size-then-digest ===
+
+=== AC grouping-unique-size-unread ===
+Intent: A candidate whose size no other candidate shares is never passed to the hasher, so its contents are never read.
+
+from drydock_go import run_test
+
+result = run_test("./internal/group", "TestUniqueSizeIsNeverHashed")
+print(result.stdout)
+print(result.stderr)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC grouping-unique-size-unread ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Standard library only; use `crypto/sha256` and `encoding/hex`.
+- Read a file's contents only when another file has the same size.
+- Open files read-only. Never create, modify, delete, or move any file.
+- Do not read `sources/run.sh` and do not hardcode any digest, path, or total.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-Ordering.md ===
+# FEATURE: Duplicate Group Ordering
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Orders duplicate groups by reclaimable bytes descending then digest ascending, numbers them from 1 in that order, and orders paths within each group by byte value. |
+
+## Purpose
+
+The listing and the summary must be deterministic for the same directory contents. This feature fixes the group sequence and the path sequence within each group.
+
+## Behavior
+
+- Reclaimable bytes of a group are `Size × (len(Paths) − 1)`.
+- Sort groups by reclaimable bytes, descending. Ties are broken by digest, ascending by byte value.
+- Assign `Number` to each group as its one-based position in that order.
+- Within each group, sort `Paths` ascending by byte value of the relative path string as UTF-8 bytes.
+- Sorting does not add, remove, or alter any group or path.
+
+## Interface
+
+Package `internal/order`:
+
+```go
+// Sort returns the groups ordered and numbered as described above. The input slice's
+// groups have their Paths sorted in place.
+func Sort(gs []group.Group) []group.Group
+```
+
+## Questions
+
+- None. Q-003 is resolved: paths compare as UTF-8 byte strings of the relative path.
+
+## Programmatic Acceptance
+
+=== AC ordering-group-keys ===
+Intent: Groups appear in descending reclaimable bytes, with equal reclaimable bytes ordered by ascending digest, and their numbers run from 1 in that sequence.
+
+from drydock_go import run_test
+
+result = run_test("./internal/order", "TestSortByReclaimableThenDigest")
+print(result.stdout)
+print(result.stderr)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC ordering-group-keys ===
+
+=== AC ordering-path-bytes ===
+Intent: Paths within each group are in ascending byte order of their relative path strings, including names that differ only in punctuation.
+
+from drydock_go import run_test
+
+result = run_test("./internal/order", "TestSortPathsByteOrder")
+print(result.stdout)
+print(result.stderr)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC ordering-path-bytes ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Standard library only; use `sort` with byte-wise string comparison.
+- Do not alter group contents while ordering.
+- Do not read `sources/run.sh` and do not hardcode any digest, path, or total.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-PathRendering.md ===
+# FEATURE: Relative Path Rendering
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Renders each examined file's path relative to the examined directory with forward slashes and no leading `./`. |
+
+## Purpose
+
+Every path in the output must name the file relative to the directory given on the command line, in the same form whether that directory was given as a relative or an absolute name.
+
+## Behavior
+
+- Given the examined directory root and a file path under it, return the path relative to root.
+- Use `/` as the separator on every platform, with no leading `./` and no leading `/`.
+- The result for a relative root and the result for its absolute form are identical.
+- CSV quoting is not performed here. The listing writes the path through `encoding/csv`, which applies RFC 4180 quoting to any field containing a comma, a double quote, or a newline.
+
+## Interface
+
+Package `internal/pathrender`:
+
+```go
+// Relative returns the path of abs relative to root, using forward slashes and no leading "./".
+func Relative(root, abs string) (string, error)
+```
+
+## Questions
+
+- None.
+
+## Programmatic Acceptance
+
+=== AC pathrender-form ===
+Intent: A file under the examined directory renders as a forward-slash path with no leading dot segment, and the result does not depend on whether the directory was given relatively or absolutely.
+
+from drydock_go import run_test
+
+result = run_test("./internal/pathrender", "TestRelativeForwardSlashNoDotPrefix")
+print(result.stdout)
+print(result.stderr)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC pathrender-form ===
+
+=== AC pathrender-relative-absolute ===
+Intent: Rendering a file with a relative root and with the root's absolute form produces the same path string.
+
+from drydock_go import run_test
+
+result = run_test("./internal/pathrender", "TestRelativeAndAbsoluteRootsAgree")
+print(result.stdout)
+print(result.stderr)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC pathrender-relative-absolute ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Standard library only; use `path/filepath` and `filepath.ToSlash`.
+- Never write any file under the examined directory.
+- Do not read `sources/run.sh` and do not hardcode any path or total.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-Listing.md ===
+# FEATURE: CSV Duplicate Listing
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Writes the default CSV listing to standard output with header `group,size,sha256,path`, one row per file in each duplicate group, and only the header when no group exists. |
+
+## Purpose
+
+The listing is the default output of `dupfind`. It is the full record of which files are duplicates, in the deterministic order fixed by the ordering feature.
+
+## Behavior
+
+- Runs when `--summary` is not given. Option parsing, the directory argument, and its resolution come from the accepted CLI feature.
+- Pipeline: walk the directory, filter by minimum size, skip unreadable files, group by size and digest, order, then write.
+- Writes through `encoding/csv` with `\n` line endings to standard output.
+- Header row: `group,size,sha256,path`.
+- For each group in order, writes one row per path in that group's order: `Number`, `Size`, `Digest`, and the relative path.
+- When no duplicate group exists, writes only the header row.
+- Exit code `0` on success. Diagnostic output goes only to standard error.
+
+## Interface
+
+Package `internal/listing`:
+
+```go
+// WriteListing writes the header and one row per file of each group to w as CSV with "\n" endings.
+func WriteListing(w io.Writer, gs []group.Group) error
+```
+
+The CLI in `internal/cli` calls `WriteListing` for the default mode and connects the upstream walk, filter, skip, grouping, and ordering interfaces as the accepted Blueprints define them. It does not redefine those interfaces.
+
+## Questions
+
+- None.
+
+## Programmatic Acceptance
+
+=== AC listing-csv-exact ===
+Intent: For a fixture with three duplicate groups and one unique file, the listing equals the CSV rendering of the expected rows, which are derived from the fixture bytes and ordered by reclaimable bytes then digest, with relative paths in byte order within each group.
+
+import csv
+import hashlib
+import io
+import os
+import tempfile
+
+from drydock_go import cli_runner
+
+root = tempfile.mkdtemp()
+fixtures = {
+    "a/report.txt": b"quarterly report\n",
+    "b/report-copy.txt": b"quarterly report\n",
+    "c/deep/x/report.txt": b"quarterly report\n",
+    "big/blob-a.bin": b"z" * 1000,
+    "big/blob-b.bin": b"z" * 1000,
+    "music/song.mp3": b"la la la\n",
+    "music/song,live.mp3": b"la la la\n",
+    "unique/solo.txt": b"only one of me\n",
+}
+for rel, data in fixtures.items():
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as fh:
+        fh.write(data)
+
+by_content = {}
+for rel, data in fixtures.items():
+    digest = hashlib.sha256(data).hexdigest()
+    by_content.setdefault((len(data), digest), []).append(rel)
+
+groups = []
+for (size, digest), paths in by_content.items():
+    if len(paths) >= 2:
+        groups.append((size * (len(paths) - 1), digest, size, sorted(paths)))
+groups.sort(key=lambda g: (-g[0], g[1]))
+
+expected = io.StringIO()
+writer = csv.writer(expected, lineterminator="\n")
+writer.writerow(["group", "size", "sha256", "path"])
+for number, (_, digest, size, paths) in enumerate(groups, start=1):
+    for rel in paths:
+        writer.writerow([number, size, digest, rel])
+
+code, out, err = cli_runner(root)
+print(out)
+print(err)
+assert code == 0
+assert out == expected.getvalue()
+=== END AC listing-csv-exact ===
+
+=== AC listing-header-only ===
+Intent: When the examined directory contains no duplicate group, the listing is exactly the header row and the exit status is zero.
+
+import csv
+import io
+import os
+import tempfile
+
+from drydock_go import cli_runner
+
+root = tempfile.mkdtemp()
+with open(os.path.join(root, "solo.txt"), "wb") as fh:
+    fh.write(b"only one of me\n")
+
+expected = io.StringIO()
+csv.writer(expected, lineterminator="\n").writerow(["group", "size", "sha256", "path"])
+
+code, out, err = cli_runner(root)
+print(out)
+print(err)
+assert code == 0
+assert out == expected.getvalue()
+=== END AC listing-header-only ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Standard library only; use `encoding/csv` with `\n` line endings.
+- Output is CSV on standard output only. Diagnostics go to standard error and are never compared.
+- Never write, create, modify, delete, or move any file under the examined directory.
+- Do not read `sources/run.sh` and do not hardcode any digest, path, or total.
+=== END ARTIFACT ===

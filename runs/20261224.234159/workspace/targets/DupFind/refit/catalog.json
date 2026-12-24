@@ -1,0 +1,240 @@
+{
+  "blueprints": {
+    "05e23dc8-4a8d-411f-b531-aea51ec58622": {
+      "core_id": "05e23dc8-4a8d-411f-b531-aea51ec58622",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-PathRendering.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "39664050c22a769e21213605334d81701bd094141b0d31cddcc3440b8ffbc9ca"
+    },
+    "37e7ee7a-9c22-42fe-b5f3-0822872faeda": {
+      "core_id": "37e7ee7a-9c22-42fe-b5f3-0822872faeda",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-Summary.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "13922db726bd26ca6e5a2b4dfb5a6261135475c106dfd2f0ed3ae0ead05c472c"
+    },
+    "81f07c0d-e50c-4fa2-a84a-2c78d4343b0b": {
+      "core_id": "81f07c0d-e50c-4fa2-a84a-2c78d4343b0b",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-Ordering.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "e8787b897a34fb13704eb4dab314a591b6c3c39e9ad8365650666ad2acfc7ed2"
+    },
+    "9a461953-59a6-4a80-9f60-e776603deea9": {
+      "core_id": "9a461953-59a6-4a80-9f60-e776603deea9",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-MinSize.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "f7389a18f2c63545316b86a5aeabb0e8e736a85b8c3487197336e17c344a56d1"
+    },
+    "a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3": {
+      "core_id": "a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-BuildHarness.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "63b83750c9730dc49fc8b6d0957d7cc9d12297f6d1fe96619b2b5bb6183a0ab0"
+    },
+    "b842db16-c050-4728-9683-6c4c64c4cba9": {
+      "core_id": "b842db16-c050-4728-9683-6c4c64c4cba9",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-ReadOnly.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "62abf9977ef9a5980b146a221a054839094a386b5725deaf8a68e2d74a5ead75"
+    },
+    "bdda6853-ecf0-4137-91dd-5427f28e2f48": {
+      "core_id": "bdda6853-ecf0-4137-91dd-5427f28e2f48",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-Unreadable.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "fc6b55b64ce3f2b2b46c5fd0cfb715a7112c74acbc3ad5fc5c32c5c2b44030ad"
+    },
+    "c35c9ba8-6fc9-4a02-bef5-9cda596790fe": {
+      "core_id": "c35c9ba8-6fc9-4a02-bef5-9cda596790fe",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-Listing.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "66ec687a42ad99b7540d07c5d9d2cf67dc2bd93eaa32c9d5e6121bb2aee6df8b"
+    },
+    "cdc4f1b8-7e36-4ab4-9820-2b309876a67c": {
+      "core_id": "cdc4f1b8-7e36-4ab4-9820-2b309876a67c",
+      "lifecycle": "Active",
+      "path": "blueprint/VERIFICATION.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "b65984b25a9e2f47c09c422eec2229f660b8ea3fe0d159d350d74a8af1473048"
+    },
+    "ce540516-2c94-444b-83d9-b060f425c662": {
+      "core_id": "ce540516-2c94-444b-83d9-b060f425c662",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-Grouping.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "41886b7251eb5aa31ac64731946bc39047f1b53c9e01f355780792acda223b82"
+    },
+    "f45cc040-dc01-40ef-b148-e659ce4582b6": {
+      "core_id": "f45cc040-dc01-40ef-b148-e659ce4582b6",
+      "lifecycle": "Active",
+      "path": "blueprint/ARCHITECTURE.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "f1a86669aeb85ab852bae3cb550f4ff1dc7e48686714a4153feb78b9b1843626"
+    },
+    "f84ad1e7-60f5-495f-934a-7c8bed17beaa": {
+      "core_id": "f84ad1e7-60f5-495f-934a-7c8bed17beaa",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-CLI.md",
+      "readiness": "",
+      "revision": 2,
+      "role": "core",
+      "source_sha256": "5289008ddd43d9407c2337f31538f4a262e859f94e7e178639efc2e36d1012ed"
+    },
+    "f95b0fb6-b731-4f8a-80b6-c6c4419762cc": {
+      "core_id": "f95b0fb6-b731-4f8a-80b6-c6c4419762cc",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-Scan.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "5af4ed57b64b4561c06c0f1a448c620bdd0514d9c4c0a1e8fc8b505b023aada0"
+    }
+  },
+  "ownership": {
+    "05e23dc8-4a8d-411f-b531-aea51ec58622": {
+      "consumes": [],
+      "description": "Renders each examined file's path relative to the examined directory with forward slashes and no leading `./`.",
+      "path": "blueprint/FEATURE-PathRendering.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "37e7ee7a-9c22-42fe-b5f3-0822872faeda": {
+      "consumes": [],
+      "description": "The CSV summary emitted by `--summary totalling the duplicate groups that the listing reports.",
+      "path": "blueprint/FEATURE-Summary.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "81f07c0d-e50c-4fa2-a84a-2c78d4343b0b": {
+      "consumes": [],
+      "description": "Orders duplicate groups by reclaimable bytes descending then digest ascending numbers them from 1 in that order and orders paths within each group by byte value.",
+      "path": "blueprint/FEATURE-Ordering.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "9a461953-59a6-4a80-9f60-e776603deea9": {
+      "consumes": [],
+      "description": "Removes files smaller than the minimum size and always removes zero-byte files.",
+      "path": "blueprint/FEATURE-MinSize.md",
+      "provides": [
+        "minimum size filter"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3": {
+      "consumes": [],
+      "description": "Provides the POSIX `bin/test.sh` gate that runs `go vet ./...` and `go test ./...` and the automated test suite for each rule output form and exit code.",
+      "path": "blueprint/FEATURE-BuildHarness.md",
+      "provides": [
+        "bin/test.sh"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "b842db16-c050-4728-9683-6c4c64c4cba9": {
+      "consumes": [],
+      "description": "dupfind opens every examined file read-only and never creates modifies deletes or moves anything under the examined directory.",
+      "path": "blueprint/FEATURE-ReadOnly.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "bdda6853-ecf0-4137-91dd-5427f28e2f48": {
+      "consumes": [],
+      "description": "Excludes candidate files that cannot be opened or read from their size group before hashing writing one stderr warning line for each.",
+      "path": "blueprint/FEATURE-Unreadable.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "c35c9ba8-6fc9-4a02-bef5-9cda596790fe": {
+      "consumes": [],
+      "description": "Writes the default CSV listing to standard output with header `group size sha256 path one row per file in each duplicate group and only the header when no group exists.",
+      "path": "blueprint/FEATURE-Listing.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "cdc4f1b8-7e36-4ab4-9820-2b309876a67c": {
+      "consumes": [],
+      "description": "Terminal verification that the supplied grader passes on the finished application.",
+      "path": "blueprint/VERIFICATION.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "ce540516-2c94-444b-83d9-b060f425c662": {
+      "consumes": [],
+      "description": "Groups candidate files by size reads only files that share a size and groups those by SHA-256 digest into duplicate groups of two or more files.",
+      "path": "blueprint/FEATURE-Grouping.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "f45cc040-dc01-40ef-b148-e659ce4582b6": {
+      "consumes": [],
+      "description": "Single-binary Go command-line duplicate file finder built as a standard-library-only pipeline.",
+      "path": "blueprint/ARCHITECTURE.md",
+      "provides": [
+        "cmd/dupfind main package",
+        "go module"
+      ],
+      "revision": 1,
+      "routes": []
+    },
+    "f84ad1e7-60f5-495f-934a-7c8bed17beaa": {
+      "consumes": [],
+      "description": "Parses `--summary` and `--min-size` before a single directory argument and maps usage and target errors to exit codes.",
+      "path": "blueprint/FEATURE-CLI.md",
+      "provides": [
+        "dupfind argument parsing",
+        "dupfind target resolution"
+      ],
+      "revision": 2,
+      "routes": []
+    },
+    "f95b0fb6-b731-4f8a-80b6-c6c4419762cc": {
+      "consumes": [],
+      "description": "Walks the examined directory recursively including hidden entries and returns regular files only never following or reporting symbolic links.",
+      "path": "blueprint/FEATURE-Scan.md",
+      "provides": [
+        "regular file scan"
+      ],
+      "revision": 1,
+      "routes": []
+    }
+  },
+  "schema_version": 1
+}

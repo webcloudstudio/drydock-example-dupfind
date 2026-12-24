@@ -1,0 +1,158 @@
+{
+  "criteria": {
+    "0446f672-3319-54ad-a28a-cc3dccd742ff": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "ba6af91e0c6e042ea219f4716641a7f49c07c675df8761c89f899d1b5c6d4752",
+      "updated_at": "2026-12-24T23:56:39+00:00",
+      "detail": ""
+    },
+    "0558f337-0c1a-519d-95f7-99fdc31e3f8f": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "65ad7189f57fb12913f07df2e2edc26f96bb84e57859bb365f3e75a0759d2ed5",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "05be3d38-ab30-5358-b389-89cd1b1791c0": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "275d86c1bccddce2416a5f598358093f2f6897e61439cc2b099d4d25133937f6",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "08a63b72-3dd1-537f-abb7-3b870a22a8ef": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "1e734ef03937c81c8ad839978c7edf6a321235a0d6a80322f1f23d950c8263bf",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "82c1dcc2db153963e0109f3d759d5e1c63bb49cc566845cc68024928396573ca",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "3c96fcdb-b87a-5909-8675-90ec0c16bc1d": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "c20d7ee3202e5e9eeaa71b7b9c37faaeba47e1ed38634a740d06966ab9ed6377",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "4d2fc37e-b3d0-57db-9c08-733f98b2c4ed": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "ca3d98e004bbbfd8a62fd102162df2f3b59ad8cb4bc1408840acc11dd2bba756",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "5664a1e4-339e-584a-95bd-f3cf323b8ef6": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "7f0c1f291896a97344c67bc5332459390ab0214b318820a8732310d56f1c5730",
+      "updated_at": "2026-12-24T23:56:39+00:00",
+      "detail": ""
+    },
+    "67a0392f-9d1a-50b5-a389-cebf620c69fa": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "ab3c29b8372c0c81d7d232df9c65b7e5f0211a421f0a6fbe1bbdd44bfa6fc15f",
+      "updated_at": "2026-12-24T23:55:52+00:00",
+      "detail": ""
+    },
+    "6e6f9605-e25b-5b94-9b0b-a247154e5bb7": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "455c28054c698486562d33c237453ac1e593ba92164ec0fd4a4abb004ff83f13",
+      "updated_at": "2026-12-24T23:57:04+00:00",
+      "detail": ""
+    },
+    "87737e8b-31d3-563e-a3e3-3a72bd771526": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "39e79f24de4c3e1d1706cb943a9991b260b18cfd90bce924fff47b98dfb54444",
+      "updated_at": "2026-12-24T23:55:52+00:00",
+      "detail": ""
+    },
+    "87c1bce8-7e1f-520b-b358-ec089f0bf634": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "4ce07488fbe7814bd86be3810f3c3250ff3958b31fa0f4c668b0626226497a02",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "22367592feec62f69a33a20271bcd95868d74cd4c6bc9c885591895d56e608e7",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "9194bc5e-0fba-5509-96f7-64d7f0cd4043": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "09a83b19b58dd0025cd228ab69e7faa672a795a8e3167569d02a7adb5ca02bf2",
+      "updated_at": "2026-12-24T23:48:19+00:00",
+      "detail": ""
+    },
+    "a3909d5e-e80e-57ff-bb0d-b86ef548eb99": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "33cc0ad34014998b5adffd7f14aee7a97f2039241eca93242546c3b1d540efc6",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "acbced9c-d220-568c-8ebf-b61d967db54a": {
+      "status": "VALID",
+      "error_code": "current-tree",
+      "code_sha256": "4d9d6191bacc6a8f6dc23dac1f8bb791e8cc760bc05da6f0f2bdd60cea66e769",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "b0ac045a-f416-56cc-8d63-c90648d1b93d": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "0999df2755758ebe838853802233138d5cac128212c00848ef0bda147d544612",
+      "updated_at": "2026-12-24T23:57:04+00:00",
+      "detail": ""
+    },
+    "c3f0837a-baa6-5719-96da-994c0f9e5662": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "179c5cb0fb328ee12aa273742527553989241559e90e1a34d9cc1d71dc05e897",
+      "updated_at": "2026-12-24T23:57:42+00:00",
+      "detail": ""
+    },
+    "c6c399d7-ce8c-5120-8318-6d319b89214d": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "f725ca5fc5f4f7e51aa5c5a1719dcc46816f8694e72ed631e1b0eb34e033be2e",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "cd52c355-fab2-56f1-8e32-a8e01d1e6175": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "6a228149269bceb6772d084741abd157cb8583acb399b68394013030bad9c68a",
+      "updated_at": "2026-12-24T23:53:56+00:00",
+      "detail": ""
+    },
+    "e9f1d88d-cfcb-5abc-88a8-c8f96597582b": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "f31be0b99eb7572373b6fb97c66d0ad1b30934584716cce262093f0a61cbb5d7",
+      "updated_at": "2026-12-24T23:55:52+00:00",
+      "detail": ""
+    },
+    "feed2b73-ab88-50ea-b3bf-1fd6d811c13a": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "98007cb8d41fb753a69beaf732f4e4d3c5854c083faf813e6ab02352b1177cd7",
+      "updated_at": "2026-12-24T23:57:42+00:00",
+      "detail": ""
+    }
+  }
+}

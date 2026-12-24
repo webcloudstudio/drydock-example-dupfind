@@ -1,0 +1,13 @@
+{
+  "build_id": "6c0b5848-3103-4866-b896-a0c3bb8504a0",
+  "initial_files": {
+    "cmd/dupfind/main.go": "a0bd1c12ab4bba87587142acc4ac8120d27978bc3a403a3e6b6fab5366f62f44",
+    "go.mod": "d0706e13b021d579d74d62dc768be1ab49438a219bc9e04b31d1371603417362",
+    "internal/environment/check_environment.go": "5798a570f20f12ee59ff69eff08ad28c9800ae4d4c7607b8ce07c7fb559e5bd1",
+    "sources/run.sh": "dc265eae016629662090b0465362c0642ea7deb57afd77c5725652d0969f880d"
+  },
+  "initial_head": "ffdca39fc8e7563a06b9d98a3d32262c46da1fd0",
+  "operation_id": "824ece37-bcf5-4d27-8774-cfb6498e9ed1",
+  "phase": "candidate",
+  "schema_version": 1
+}

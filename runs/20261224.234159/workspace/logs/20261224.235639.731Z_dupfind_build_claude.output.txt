@@ -1,0 +1,38 @@
+The package spec is clear, so I'll write the `minsize` package and its two required tests.Block 4 is implemented: the `minsize` filter and its tests. The declared gate `sh bin/test.sh` exits 0.
+
+**What I built**
+
+- `internal/minsize/minsize.go`: `Filter(entries []scan.Entry, min int64) []scan.Entry`. It keeps an entry when `Size > 0 && Size >= min`, so the threshold is inclusive and zero-byte files are always dropped. Kept entries keep their input order, and the input slice is not modified.
+- `internal/minsize/minsize_test.go`: the two tests named in the spec, `TestFilterKeepsAtLeastMinimum` and `TestFilterExcludesZeroByteFiles`, plus `TestFilterEmptyInput` and `TestFilterPreservesOrderAndInput` for the empty-input and no-mutation boundaries. All tests read the returned value back and compare it with `reflect.DeepEqual`.
+
+**Verification run**
+
+- `gofmt -l ./internal ./cmd`: no output.
+- `go vet ./...`: clean.
+- `go test -race -count=1 -v ./internal/minsize/`: all 4 tests PASS.
+- `go test -count=1 ./...`: all packages pass.
+- `sh bin/test.sh`: exit 0. It logged a new file under `data/logs/`.
+
+**Not done**
+
+- I did not run `sh sources/run.sh`. COMPASS says it runs once, as the terminal story. This block only adds the filter, not the CLI wiring that feeds it, so I left the terminal check for the block that wires the pipeline. If you want it run here, say so.
+- The filter is not yet connected to the CLI. `cli.Run` still only validates arguments, so no zero-byte file can be reported end-to-end yet.
+
+**Choices I made**
+
+- `Filter` returns a fresh slice instead of filtering in place, so callers' data is never changed.
+- Non-positive thresholds still drop zero-byte files. The CLI guarantees a positive minimum, so this only matters for direct callers.
+
+**Git:** nothing was committed or staged. `internal/minsize/` is untracked.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- internal/minsize/minsize.go
+- internal/minsize/minsize_test.go
+
+SUMMARY:
+Added `internal/minsize` with `Filter`, which keeps entries whose size is at least the inclusive minimum and always removes zero-byte entries, preserving input order without mutating input. Two spec-named tests plus two boundary tests were added. gofmt, go vet, `go test -race` on the package, full `go test ./...`, and `sh bin/test.sh` all pass. `sh sources/run.sh` was not run because it is the terminal story check, reserved for the final block.
+
+BLOCKERS:
+- None.

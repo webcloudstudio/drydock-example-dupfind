@@ -1,0 +1,38 @@
+I'll check what is on disk and find the acceptance helper, so this time I can reproduce the failing criterion instead of reasoning from the log.The code for both stories is complete, but criterion `cd52c355-fab2-56f1-8e32-a8e01d1e6175` will keep failing until the criterion itself is changed. **Please fix it before another repair pass.** The last two failed candidates were reset to baseline, which threw away the working code each time.
+
+The fix is to add `package="./cmd/dupfind"` to the two `cli_runner` calls made after `os.chdir(work)` in `cli-relative-absolute-identical`, in `FEATURE-CLI.md`. That file is protected, so I did not edit it.
+
+AC_BROKEN: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- cmd/dupfind/main.go
+- internal/cli/cli.go
+- internal/cli/cli_test.go
+- internal/harness/doc.go
+- internal/harness/harness_test.go
+- bin/test.sh
+
+SUMMARY:
+- **CLI:** `internal/cli` parses `--summary` and `--min-size`, requires exactly one directory and resolves it to an absolute path. Usage errors exit 2 and target errors exit 1, each with empty stdout and one line on stderr. `main.go` now calls `cli.Run`.
+- **Harness:** `bin/test.sh` runs `go vet ./...` then `go test ./...`, exits non-zero if either fails and logs to `data/logs/`. `internal/harness` includes the required vet-failure test.
+
+Checks run in this pass:
+
+| Check | Result |
+|---|---|
+| `gofmt -l .` | no output |
+| `go vet ./...` | clean |
+| `go test -count=1 ./...` | `internal/cli` and `internal/harness` ok |
+| `sh bin/test.sh` | exit 0 |
+| Failing criterion, script unchanged, run with a copy of the repo's `drydock_go.py` | exit 1, the same `ValueError` |
+| Scratch copy of the criterion with `package=` added to those two calls | exit 0 |
+
+I did not run the grader `sources/run.sh` or the other acceptance criteria as standalone scripts in this pass.
+
+BLOCKERS:
+- `cd52c355-fab2-56f1-8e32-a8e01d1e6175` cannot pass as written, for the reason below.
+
+FAILURE_SUMMARY: The criterion changes directory and then asks the helper to find `./cmd`, which is not there.
+FAILURE_DETAIL: `cli_runner` calls `_main_package()` whenever `package=` is omitted, and that searches `cmd/*/*.go` relative to the current directory. The criterion runs `os.chdir(work)` before `cli_runner("tree")`, so it raises before the program runs, whatever the application code does. With only `package="./cmd/dupfind"` added, the same assertions pass against this code. Add that argument to the criterion, or change the helper to remember the package it found on the first call.

@@ -1,0 +1,31 @@
+The spec is clear and self-contained: a new `internal/readable` package with `Filter`, plus the two named acceptance tests. I'll write the implementation and tests, then run the gate.Now the tests. The two named acceptance tests come first, with extra boundary cases beside them.Targeted and full Go gates pass. The COMPASS verification protocol names `sh bin/test.sh`, so I'll run that too.Implemented the unreadable-file exclusion as specified in `FEATURE-Unreadable.md`, in a new package `internal/readable`. Both declared acceptance tests pass, along with the project gate.
+
+**What I built**
+- `internal/readable/readable.go`: `Candidate` type and `Filter(cs, warn) []Candidate`. Each candidate is opened read-only and given a one-byte read. An open error, or a read error other than `io.EOF`, marks it unreadable. Unreadable candidates are dropped and write one newline-terminated line to `warn`. Readable candidates keep their input order, and the input slice is not modified.
+- `internal/readable/readable_test.go`: the two declared tests, `TestFilterExcludesUnreadable` and `TestFilterWritesOneWarningPerUnreadable`, plus tests for empty input, an empty readable file, a directory (open succeeds, read fails), order and input preservation, a nil warning writer, and files left unchanged. Each test reads back the returned set or the warning output, not just a status.
+
+**Verification**
+- `gofmt -l internal/readable`: no output.
+- `go vet ./...`: clean.
+- `go test -race -count=1 -v ./internal/readable`: all 8 tests pass.
+- `go test -count=1 ./...`: all packages pass.
+- `sh bin/test.sh`: exit 0.
+- Not run: `sh sources/run.sh`. It is the terminal story and is meant to run last. It also depends on the unreadable filter being wired into the scan → group flow, which this block does not do.
+
+**Choices I made**
+- The package is `internal/readable`, following the feature spec. `ARCHITECTURE_compact.md` lists unreadable exclusion under `internal/group`, so the two documents disagree. I followed the feature spec, which is the authoritative one for this step.
+- I did not wire `Filter` into `cli` or `group`. The spec says it runs between minsize and grouping, but no wiring was specified for this block. Connecting it is a follow-on step.
+- A nil warning writer is treated as "discard", matching `scan.RegularFiles`.
+
+**FILES CHANGED**
+- internal/readable/readable.go
+- internal/readable/readable_test.go
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- internal/readable/readable.go
+- internal/readable/readable_test.go
+
+SUMMARY:
+Added `internal/readable.Filter`, which drops candidates that fail an open or a one-byte read (other than EOF) and writes one stderr-style warning line per dropped candidate. It never changes the exit code and never hashes or modifies files. Declared acceptance tests `TestFilterExcludesUnreadable` and `TestFilterWritesOneWarningPerUnreadable` pass, alongside additional boundary tests. `go vet`, `go test ./...`, and `sh bin/test.sh` all pass. The filter is not yet wired into the CLI or group flow.

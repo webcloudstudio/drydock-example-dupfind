@@ -31,7 +31,7 @@
 <ol><li><strong>Duplicate test.</strong> Files are grouped by size first. Only files that share a size are read.</li></ol>
 <p>Within a size, files are grouped by the SHA-256 digest of their contents. A group of two or more files with the same size and digest is a duplicate group.</p>
 <ol><li><strong>Paths</strong> are written relative to <code>&lt;directory&gt;</code>, with <code>/</code> as the separator and no leading</li></ol>
-<p><code>./</code>.</p>
+<p><code>./</code>. A relative <code>&lt;directory&gt;</code> resolves against the working directory the tool runs in. The harness runs the tool from the directory that directly contains the exam tree and passes <code>&lt;directory&gt;</code> either as the relative name <code>tree</code> or as the tree&#x27;s absolute path. Output is identical either way: <code>a/report.txt</code> names <code>&lt;directory&gt;/a/report.txt</code>.</p>
 <ol><li><strong>Order.</strong> Groups are ordered by reclaimable bytes descending, then by digest ascending.</li></ol>
 <p>A group&#x27;s reclaimable bytes are <code>size × (files − 1)</code>. Groups are numbered from 1 in that order. Within a group, paths are ordered by byte value ascending.</p>
 <ol><li><strong>Unreadable files.</strong> A file that cannot be read is skipped with one warning line on standard</li></ol>

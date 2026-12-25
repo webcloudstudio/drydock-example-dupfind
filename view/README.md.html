@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README.md</title>
+<link rel="stylesheet" href="../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Project document</div><h1>README.md</h1><div class="filenav"><a href="../index.html">&larr; Report</a><a href="../README.md">Raw file</a></div></header>
+<article class="doc"><h1>DupFind</h1>
+<p>A Drydock UAT kit that exercises the Go toolchain with a duplicate file finder. The brief is original to this kit. Complexity: 1 of 5, about 4 to 5 stories.</p>
+<div class="scroll"><table><thead><tr><th>Path</th><th>Role</th></tr></thead><tbody><tr><td><code>sources/INSTRUCTIONS.md</code></td><td>The specification imported into the Target.</td></tr><tr><td><code>bin/run.sh</code></td><td>The grader. Staged into the build as <code>sources/run.sh</code>; <code>acceptance.full</code> runs it.</td></tr><tr><td><code>tools/dupfind.py</code></td><td>The reference that produced the answers. Not imported.</td></tr><tr><td><code>inputs/</code></td><td>Frozen <code>SEA_TRIALS.md</code>, <code>TECHNOLOGY_STACK.md</code>, <code>COMPASS.md</code>, <code>METADATA.md</code>.</td></tr></tbody></table></div>
+<h2>Grading</h2>
+<p><code>bin/run.sh [APP]</code> runs <code>go build ./cmd/dupfind</code> in <code>APP</code> (default: the current directory), builds a fixed tree in a temporary directory, and makes 15 checks of exit code and standard output. The tree has three copies of one file, a pair whose paths sort by byte value (<code>img1 (copy).jpg</code> before <code>img1.jpg</code>), a path containing a comma, a hidden pair, two 1000-byte files plus a same-size non-duplicate, two empty files, and a symbolic link.</p>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Checks</th></tr></thead><tbody><tr><td>A</td><td>full listing, by relative and absolute directory</td></tr><tr><td>B</td><td><code>--summary</code></td></tr><tr><td>C</td><td><code>--min-size</code> 20 and 200, with and without <code>--summary</code></td></tr><tr><td>D</td><td>a directory with no duplicates; empty files only</td></tr><tr><td>E</td><td>missing directory, file given as directory</td></tr><tr><td>U</td><td>usage errors</td></tr></tbody></table></div>
+<p>Exit <code>0</code> only when the build succeeds and all 15 pass. No data files; the grader creates the tree, so the answers depend only on the bytes it writes.</p></article>
+</main>
+</body>
+</html>

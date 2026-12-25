@@ -511,3 +511,232 @@
 [2m │ [0m        check=feed2b73-ab88-50ea-b3bf-1fd6d811c13a  PASS
 [2m │ [0m
 [2m │ [0m  DONE  story=size-hash-grouping  state=closed/implemented  execution=20261224.235742.374Z-8d7b8bc3  elapsed=44.6s
+[2m │ [0m
+[2m │ [0mBLOCK block-7  name="Block 7 · Service"  calls_max=7
+[2m │ [0m  story=ordering  "Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value."
+[2m │ [0m  story=path-csv-render  "Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting."
+[2m │ [0m  story=read-only-guarantee  "Open examined files read-only and never create, modify, delete, or move any file under the target directory."
+[2m │ [0m  story=summary-render  "Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none."
+[2m │ [0m
+[2m │ [0m  [call 1/7]  kind=initial  llm=claude/haiku
+[2m │ [0m    result=ok  rc=0  execution=20261224.235844.845Z-44f765da
+[2m │ [0m    status  9/9 checks passed
+[2m │ [0m      story=path-csv-render  2/2 checks passed
+[2m │ [0m        check=8a86c090-a682-546c-b368-1b589f2df9fe  PASS
+[2m │ [0m        check=adb91739-92c2-5476-b6dc-039ebcf9d8a6  PASS
+[2m │ [0m      story=summary-render  3/3 checks passed
+[2m │ [0m        check=94122757-e75a-5c64-b7b5-5d837f92c269  PASS
+[2m │ [0m        check=f5206613-a43e-5a23-88cb-8821c360c93b  PASS
+[2m │ [0m        check=baa58cad-e305-580f-bab3-2258665b74ed  PASS
+[2m │ [0m      story=ordering  2/2 checks passed
+[2m │ [0m        check=e7b79263-5432-53a2-b62c-c7b9e4f1c44e  PASS
+[2m │ [0m        check=63b8f788-f72d-591d-a2a7-c4d09ccbb285  PASS
+[2m │ [0m      story=read-only-guarantee  2/2 checks passed
+[2m │ [0m        check=bb3e3db6-11cc-58c2-9ebb-1d4ab41de818  PASS
+[2m │ [0m        check=3c0d57ce-eafc-5c5a-a008-5b6f257ef963  PASS
+[2m │ [0m
+[2m │ [0m  DONE  story=ordering  state=closed/implemented  execution=20261224.235844.845Z-44f765da  elapsed=2m06s
+[2m │ [0m
+[2m │ [0m  DONE  story=listing-render  state=closed/implemented  elapsed=5.9s
+[2m │ [0m
+[2m │ [0m  DONE  story=verify-full  state=closed/implemented  elapsed=3.2s
+[2m │ [0mcleanup: removed 1 temporary build working copy
+[2m │ [0m
+[2m │ [0mresult: 12 built, 0 failed, 0 unchanged
+[2m │ [0melapsed: 6 minutes 48 seconds
+[2m │ [0mtime: agent 5m52s (6 calls) · checks 51s (25 runs, 82 checks, 11 reused) · other 5s
+[32m── DRYDOCK BUILD DUPFIND [2] ────────────────────────────────────────────────── OK   6m 48.3s ──[0m
+
+[34m── DRYDOCK STATUS DUPFIND [3] ────────────────────────────────────────────────────── 19:00:42 ──[0m
+[2m   drydock status DupFind --ready
+[0m[2m │ [0mNOT READY: DupFind  (no buildable frontier)
+[32m── DRYDOCK STATUS DUPFIND [3] ────────────────────────────────────────────── NOT READY   0.1s ──[0m
+
+[34m── DRYDOCK STATUS DUPFIND [4] ────────────────────────────────────────────────────── 19:00:42 ──[0m
+[2m   drydock status DupFind --check
+[0m[2m │ [0mINCOMPLETE: DupFind  (13 closed/implemented)
+[32m── DRYDOCK STATUS DUPFIND [4] ───────────────────────────────────────────── INCOMPLETE   0.1s ──[0m
+
+[34m── DRYDOCK BUILD STATUS DUPFIND [2] ──────────────────────────────────────────────── 19:00:42 ──[0m
+[2m   drydock build status DupFind
+[0m[2m │ [0mBlock: Build Block 1 · Foundational  [block-1]   — [32m✓ built[0m story Establish the Go module and the cmd/dupfind main package skeleton.  [foundation] — complete
+[2m │ [0m  [32m✓ built[0m   story  Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes.  [cli-options]
+[2m │ [0m  [32m✓ built[0m   story  Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code.  [build-harness]
+[2m │ [0mBlock: Build Block 3 · Service  [block-3]   — [32m✓ built[0m story Walk the target directory recursively, including hidden entries, considering regular files only and never following or reporting symbolic links.  [scan-walk] — complete
+[2m │ [0mBlock: Build Block 4 · Service  [block-4]   — [32m✓ built[0m story Exclude files smaller than the minimum size, so zero-byte files are never reported.  [min-size-filter] — complete
+[2m │ [0mBlock: Build Block 5 · Service  [block-5]   — [32m✓ built[0m story Skip unreadable files before hashing with one stderr warning line, without changing the exit code.  [unreadable-skip] — complete
+[2m │ [0mBlock: Build Block 6 · Service  [block-6]   — [32m✓ built[0m story Group candidate files by size, read only files that share a size, and group them by SHA-256 digest into duplicate groups.  [size-hash-grouping] — complete
+[2m │ [0m  [32m✓ built[0m   story  Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value.  [ordering]
+[2m │ [0m  [32m✓ built[0m   story  Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting.  [path-csv-render]
+[2m │ [0m  [32m✓ built[0m   story  Open examined files read-only and never create, modify, delete, or move any file under the target directory.  [read-only-guarantee]
+[2m │ [0m  [32m✓ built[0m   story  Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none.  [summary-render]
+[2m │ [0mBlock: Build Block 8 · Service  [block-8]   — [32m✓ built[0m story Emit the CSV listing with header group,size,sha256,path, one row per file, and header only when no duplicates exist.  [listing-render] — complete
+[2m │ [0mBlock: Build Block 9 · Feature  [block-9]   — [32m✓ built[0m story Terminal verification that the supplied grader sh sources/run.sh passes on the finished application.  [verify-full] — complete
+[2m │ [0mSteps: 13 total — 0 done, 13 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+[2m │ [0mBuildable now: (none)
+[32m── DRYDOCK BUILD STATUS DUPFIND [2] ─────────────────────────────────────────────── OK   0.1s ──[0m
+
+[34m── SH SOURCES/RUN.SH ─────────────────────────────────────────────────────────────── 19:00:43 ──[0m
+[2m   sh sources/run.sh
+[0m[2m │ [0mPASS A1: dupfind tree
+[2m │ [0mPASS A2: dupfind /tmp/tmp.HMPLLiQqoS/tree
+[2m │ [0mPASS B1: dupfind --summary tree
+[2m │ [0mPASS C1: dupfind --min-size 20 tree
+[2m │ [0mPASS C2: dupfind --summary --min-size 20 tree
+[2m │ [0mPASS C3: dupfind --min-size 200 tree
+[2m │ [0mPASS D1: dupfind tree/unique
+[2m │ [0mPASS D2: dupfind --summary tree/empty
+[2m │ [0mPASS E1: dupfind tree/no-such-directory
+[2m │ [0mPASS E2: dupfind tree/env.bak
+[2m │ [0mPASS U1: dupfind 
+[2m │ [0mPASS U2: dupfind tree tree/a
+[2m │ [0mPASS U3: dupfind --min-size abc tree
+[2m │ [0mPASS U4: dupfind --min-size 0 tree
+[2m │ [0mPASS U5: dupfind --frobnicate tree
+[2m │ [0mDupFind: 15 passed, 0 failed (of 15)
+[32m── SH SOURCES/RUN.SH ────────────────────────────────────────────────────────────── OK   0.3s ──[0m
+
+[34m── DRYDOCK SCORE AC DUPFIND ──────────────────────────────────────────────────────── 19:00:43 ──[0m
+[2m   drydock score ac DupFind
+[0m[2m │ [0m
+[2m │ [0mAcceptance verification: DupFind  (2026-12-25T00:00:43+00:00)
+[2m │ [0m  PASS 29   FAIL 0   UNVERIFIED 0   PREPASSED 6   (35 AC)
+[2m │ [0m  Recorded passing commit f3324c9ce382 for Refit
+[2m │ [0m
+[2m │ [0m  ✓ PASS        8a86c090-a682-546c-b368-1b589f2df9fe  path-csv-render      FEATURE-PathRendering.md
+[2m │ [0m  ✓ PASS        adb91739-92c2-5476-b6dc-039ebcf9d8a6  path-csv-render      FEATURE-PathRendering.md
+[2m │ [0m  ✓ PASS        94122757-e75a-5c64-b7b5-5d837f92c269  summary-render       FEATURE-Summary.md
+[2m │ [0m  ✓ PASS        f5206613-a43e-5a23-88cb-8821c360c93b  summary-render       FEATURE-Summary.md
+[2m │ [0m  ✓ PASS        baa58cad-e305-580f-bab3-2258665b74ed  summary-render       FEATURE-Summary.md
+[2m │ [0m  ✓ PASS        e7b79263-5432-53a2-b62c-c7b9e4f1c44e  ordering             FEATURE-Ordering.md
+[2m │ [0m  ✓ PASS        63b8f788-f72d-591d-a2a7-c4d09ccbb285  ordering             FEATURE-Ordering.md
+[2m │ [0m  ✓ PASS        0446f672-3319-54ad-a28a-cc3dccd742ff  min-size-filter      FEATURE-MinSize.md
+[2m │ [0m  ✓ PASS        5664a1e4-339e-584a-95bd-f3cf323b8ef6  min-size-filter      FEATURE-MinSize.md
+[2m │ [0m  ✓ PASS        0558f337-0c1a-519d-95f7-99fdc31e3f8f  build-harness        FEATURE-BuildHarness.md
+[2m │ [0m  ✓ PASS        1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  build-harness        FEATURE-BuildHarness.md
+[2m │ [0m  ✓ PASS        4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  build-harness        FEATURE-BuildHarness.md
+[2m │ [0m  ~ PREPASSED   bb3e3db6-11cc-58c2-9ebb-1d4ab41de818  read-only-guarantee  FEATURE-ReadOnly.md
+[2m │ [0m  ~ PREPASSED   3c0d57ce-eafc-5c5a-a008-5b6f257ef963  read-only-guarantee  FEATURE-ReadOnly.md
+[2m │ [0m  ✓ PASS        b0ac045a-f416-56cc-8d63-c90648d1b93d  unreadable-skip      FEATURE-Unreadable.md
+[2m │ [0m  ✓ PASS        6e6f9605-e25b-5b94-9b0b-a247154e5bb7  unreadable-skip      FEATURE-Unreadable.md
+[2m │ [0m  ~ PREPASSED   d1e53b9e-8efa-53e9-b4fd-f498753bc703  listing-render       FEATURE-Listing.md
+[2m │ [0m  ~ PREPASSED   d3b9ac9c-8045-59d8-aaca-faa3e3a5c81a  listing-render       FEATURE-Listing.md
+[2m │ [0m  ~ PREPASSED   cd360d93-747c-5253-8ed3-0436ab68847a  verify-full          VERIFICATION.md
+[2m │ [0m  ~ PREPASSED   b98237f9-cc1a-58c8-bc1e-c94561935a67  verify-full          VERIFICATION.md
+[2m │ [0m  ✓ PASS        c3f0837a-baa6-5719-96da-994c0f9e5662  size-hash-grouping   FEATURE-Grouping.md
+[2m │ [0m  ✓ PASS        feed2b73-ab88-50ea-b3bf-1fd6d811c13a  size-hash-grouping   FEATURE-Grouping.md
+[2m │ [0m  ✓ PASS        9194bc5e-0fba-5509-96f7-64d7f0cd4043  foundation           ARCHITECTURE.md
+[2m │ [0m  ✓ PASS        90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  cli-options          FEATURE-CLI.md
+[2m │ [0m  ✓ PASS        87c1bce8-7e1f-520b-b358-ec089f0bf634  cli-options          FEATURE-CLI.md
+[2m │ [0m  ✓ PASS        c6c399d7-ce8c-5120-8318-6d319b89214d  cli-options          FEATURE-CLI.md
+[2m │ [0m  ✓ PASS        a3909d5e-e80e-57ff-bb0d-b86ef548eb99  cli-options          FEATURE-CLI.md
+[2m │ [0m  ✓ PASS        08a63b72-3dd1-537f-abb7-3b870a22a8ef  cli-options          FEATURE-CLI.md
+[2m │ [0m  ✓ PASS        acbced9c-d220-568c-8ebf-b61d967db54a  cli-options          FEATURE-CLI.md
+[2m │ [0m  ✓ PASS        3c96fcdb-b87a-5909-8675-90ec0c16bc1d  cli-options          FEATURE-CLI.md
+[2m │ [0m  ✓ PASS        05be3d38-ab30-5358-b389-89cd1b1791c0  cli-options          FEATURE-CLI.md
+[2m │ [0m  ✓ PASS        cd52c355-fab2-56f1-8e32-a8e01d1e6175  cli-options          FEATURE-CLI.md
+[2m │ [0m  ✓ PASS        e9f1d88d-cfcb-5abc-88a8-c8f96597582b  scan-walk            FEATURE-Scan.md
+[2m │ [0m  ✓ PASS        67a0392f-9d1a-50b5-a389-cebf620c69fa  scan-walk            FEATURE-Scan.md
+[2m │ [0m  ✓ PASS        87737e8b-31d3-563e-a3e3-3a72bd771526  scan-walk            FEATURE-Scan.md
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   bb3e3db6-11cc-58c2-9ebb-1d4ab41de818
+[2m │ [0m        intent: A listing run over a directory with duplicate files leaves every file's bytes, mode, and modification time and every directory's entries and modification time unchanged.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   3c0d57ce-eafc-5c5a-a008-5b6f257ef963
+[2m │ [0m        intent: A summary run over a directory whose files and directories are read-only leaves the tree unchanged and still completes successfully.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   d1e53b9e-8efa-53e9-b4fd-f498753bc703
+[2m │ [0m        intent: For a fixture with three duplicate groups and one unique file, the listing equals the CSV rendering of the expected rows, which are derived from the fixture bytes and ordered by reclaimable bytes then digest, with relative paths in byte order within each group.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   d3b9ac9c-8045-59d8-aaca-faa3e3a5c81a
+[2m │ [0m        intent: When the examined directory contains no duplicate group, the listing is exactly the header row and the exit status is zero.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   cd360d93-747c-5253-8ed3-0436ab68847a
+[2m │ [0m        intent: The finished application passes every check of the supplied grader when the grader is run from the application root.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   b98237f9-cc1a-58c8-bc1e-c94561935a67
+[2m │ [0m        intent: The application's own test script runs go vet and the automated test suite and both pass.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  Run `drydock score ac DupFind --full` for untruncated output per failure.
+[2m │ [0m
+[2m │ [0m
+[2m │ [0m  Proof coverage: 29 of 35 criteria are proof — green here, and observed red before the work that turned them green.
+[2m │ [0m    6 are not. Each names a story whose acceptance did not test it.
+[2m │ [0m
+[2m │ [0m    PREPASSED  bb3e3db6-11cc-58c2-9ebb-1d4ab41de818  read-only-guarantee  FEATURE-ReadOnly.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  3c0d57ce-eafc-5c5a-a008-5b6f257ef963  read-only-guarantee  FEATURE-ReadOnly.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  d1e53b9e-8efa-53e9-b4fd-f498753bc703  listing-render  FEATURE-Listing.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  d3b9ac9c-8045-59d8-aaca-faa3e3a5c81a  listing-render  FEATURE-Listing.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  cd360d93-747c-5253-8ed3-0436ab68847a  verify-full  VERIFICATION.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  b98237f9-cc1a-58c8-bc1e-c94561935a67  verify-full  VERIFICATION.md
+[2m │ [0m               green before its block built
+[2m │ [0m
+[2m │ [0mSoundings: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/SOUNDINGS.md
+[32m── DRYDOCK SCORE AC DUPFIND ────────────────────────────────────────────────────── OK   13.8s ──[0m
+
+[34m── DRYDOCK SCORE BUILD DUPFIND ───────────────────────────────────────────────────── 19:00:57 ──[0m
+[2m   drydock score build DupFind
+[0m[2m │ [0m
+[2m │ [0mBuild report: DupFind
+[2m │ [0m  evidence: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence
+[2m │ [0m  usage:    /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/llm.jsonl
+[2m │ [0m
+[2m │ [0m  Blueprint acceptance (last `score ac`): PASS 29  FAIL 0  UNVERIFIED 0  PREPASSED 6  (35 AC)
+[2m │ [0m
+[2m │ [0m  Block                     Build AC  Calls     Cached  Uncached     Hit  Output    Time
+[2m │ [0m  ──────────────────────────────────────────────────────────────────────────────────────
+[2m │ [0m  ✓ Block 8 · Service            2/2      1          0         0       —       0      0s
+[2m │ [0m  ✓ Block 9 · Feature            2/2      1          0         0       —       0      0s
+[2m │ [0m  ✓ Block 1 · Foundational       1/1      1     90,865         8  100.0%   3,746     17s
+[2m │ [0m  ✓ Block 2 · Service          12/12      1    380,499        20  100.0%  26,457  1m 47s
+[2m │ [0m  ✓ Block 3 · Service            3/3      1    163,843        14  100.0%  10,178     42s
+[2m │ [0m  ✓ Block 4 · Service            2/2      1    150,141        14  100.0%   4,335     22s
+[2m │ [0m  ✓ Block 5 · Service            2/2      1    159,217        14  100.0%   7,175     34s
+[2m │ [0m  ✓ Block 6 · Service            2/2      1    142,119        12  100.0%  10,004     41s
+[2m │ [0m  ✓ Block 7 · Service            9/9      1    763,575        30  100.0%  25,814  1m 43s
+[2m │ [0m  ──────────────────────────────────────────────────────────────────────────────────────
+[2m │ [0m  TOTAL                        35/35      9  1,850,259       112  100.0%  87,709  6m 10s
+[2m │ [0m
+[2m │ [0m  Blocks: 9/9 verified · 9 on first call · 0 repaired
+[2m │ [0m  Model:  haiku
+[2m │ [0m  Tokens: 1,850,259 cached · 112 uncached · 87,709 out
+[2m │ [0m
+[2m │ [0m  Note: 1 execution(s) have no usage record; their tokens read as zero.
+[2m │ [0m
+[32m── DRYDOCK SCORE BUILD DUPFIND ──────────────────────────────────────────────────── OK   0.1s ──[0m
+
+[34m── DRYDOCK SCORE RELEASE DUPFIND ─────────────────────────────────────────────────── 19:00:57 ──[0m
+[2m   drydock score release DupFind
+[0m[2m │ [0m2026-12-24 19:00:57 EST  Calling CLAUDE/haiku (score release)...
+[2m │ [0m  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+[2m │ [0m
+[2m │ [0mDupFind: PASSED — 8 of 8
+[2m │ [0m
+[2m │ [0m  st-001  MET       ["sh", "sources/run.sh"] exited 0; governed_gate full: PASS, return_code 0, stdout 'DupFind: 15 passed, 0 failed (of 15)'; sources/run.sh:117-119 ends with `[ "$FAILED" -eq 0 ]`
+[2m │ [0m  st-002  MET       bin/test.sh is `#!/bin/sh` with `set -eu` and uses only POSIX constructs (sh functions, `$(...)`, tee, rm -f); ran `sh bin/test.sh`: 'PASS: go vet ./...', 'PASS: go test ./...', 'completed: go vet and go test passed', rc=0; all internal packages reported ok; cmd/dupfind has no test files
+[2m │ [0m  st-003  MET       go.mod: `module dupfind`, `go 1.22`; go build -o <tmp>/dupfind ./cmd/dupfind returned success; import scan of cmd/ and internal/ non-test files shows only stdlib packages (encoding/csv, crypto/sha256, encoding/hex, flag, io/fs, os/exec, etc.) plus internal dupfind/* packages
+[2m │ [0m  st-004  MET       governed gate A1/A2 pinned PASS: groups 1..5 ordered 1000, 128, 34, 18, 6 reclaimable bytes with paths sorted (e.g. 'music/song,live.mp3' before 'music/song.mp3'); probe in .drydock-probe/t: `dupfind t` listed 'real/B.txt', 'real/a.txt', 'real/sub/z.txt', 'x.txt' — uppercase 'B' sorts before lowercase 'a' as byte order requires; internal/order/order.go:21-33 sorts by reclaimable desc, then Digest asc; internal/group/group.go:58-80 groups only identical size+SHA-256 with ≥2 paths
+[2m │ [0m  st-005  MET       governed gate A1 pinned PASS: empty/one and empty/two absent, notes/report-link.txt (symlink to a/report.txt) absent from the 3-member group, so the link is not counted; probe: `dupfind t` with t/linkfile.txt -> real/a.txt, t/linkdir -> real/, and t/tie/xlink.txt -> x.txt produced no rows for any link, and the linkdir/ tree was not descended; internal/scan/scan.go:55-60 skips non-regular DirEntry types without following; internal/minsize/minsize.go:14 drops Size==0
+[2m │ [0m  st-006  MET       governed gate B1, C2, D2 pinned PASS: `--summary tree` -> 5,6,1177; `--summary --min-size 20 tree` -> 2,2,1128; empty tree -> 0,0,0; probe: `dupfind t` listing had 4 rows in one group of 5 bytes; `--summary t` returned 1,3,15 (3 extra files × 5 bytes); internal/render/render.go:13-25 Totals computes from the same groups passed to Listing
+[2m │ [0m  st-007  MET       governed gate E1, E2 (exit 1) and U1–U5 (exit 2) pinned PASS, each with want-empty stdout; probe: `dupfind t/x.txt` -> 'dupfind: target: "t/x.txt" is not a directory', rc=1; `dupfind nosuch` -> 'cannot access ... no such file or directory', rc=1; internal/cli/cli.go:31-44 maps usage errors to exit 2 and target errors to exit 1, writing only to stderr
+[2m │ [0m  st-008  MET       grep for os.Create/Remove/RemoveAll/Rename/WriteFile/Mkdir/Chmod/OpenFile/Symlink/O_CREATE found no matches in non-test code; only os.Open calls exist: internal/group/group.go:31 (SHA256File, read-only) and internal/readable/readable.go:42 (one-byte probe); probe run over a tree with an unreadable file: the tool warned and skipped it without modifying the tree (the probe's own files were the only changes)
+[2m │ [0m
+[2m │ [0mScorecard: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/SCORECARD.md
+[2m │ [0mEvidence: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence/score-release.json
+[32m── DRYDOCK SCORE RELEASE DUPFIND ───────────────────────────────────────────────── OK   33.3s ──[0m
+
+[32m╭─ UAT PASSED: DupFind ─────────────────────────────────────╮[0m
+[32m│ Run: 20261224.234159 | Execution: PASS | Acceptance: PASS │[0m
+[32m│ Verdict: expected PASSED, observed PASSED                 │[0m
+[32m╰───────────────────────────────────────────────────────────╯[0m

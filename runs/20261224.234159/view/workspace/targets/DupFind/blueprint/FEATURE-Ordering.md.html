@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/FEATURE-Ordering.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/FEATURE-Ordering.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/FEATURE-Ordering.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 81f07c0d-e50c-4fa2-a84a-2c78d4343b0b drydock_core_id: 81f07c0d-e50c-4fa2-a84a-2c78d4343b0b</p>
+<hr>
+<h1>FEATURE: Duplicate Group Ordering</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Orders duplicate groups by reclaimable bytes descending then digest ascending, numbers them from 1 in that order, and orders paths within each group by byte value.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>The listing and the summary must be deterministic for the same directory contents. This feature fixes the group sequence and the path sequence within each group.</p>
+<h2>Behavior</h2>
+<ul><li>Reclaimable bytes of a group are <code>Size × (len(Paths) − 1)</code>.</li><li>Sort groups by reclaimable bytes, descending. Ties are broken by digest, ascending by byte value.</li><li>Assign <code>Number</code> to each group as its one-based position in that order.</li><li>Within each group, sort <code>Paths</code> ascending by byte value of the relative path string as UTF-8 bytes.</li><li>Sorting does not add, remove, or alter any group or path.</li></ul>
+<h2>Interface</h2>
+<p>Package <code>internal/order</code>:</p>
+<pre><code>// Sort returns the groups ordered and numbered as described above. The input slice&#x27;s
+// groups have their Paths sorted in place.
+func Sort(gs []group.Group) []group.Group</code></pre>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC ordering-group-keys ===<br>Intent: Groups appear in descending reclaimable bytes, with equal reclaimable bytes ordered by ascending digest, and their numbers run from 1 in that sequence.</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/order&quot;, &quot;TestSortByReclaimableThenDigest&quot;) print(result.stdout) print(result.stderr) assert result.passed, (result.status, result.stdout, result.stderr) === END AC ordering-group-keys ===</p>
+<p>=== AC ordering-path-bytes ===<br>Intent: Paths within each group are in ascending byte order of their relative path strings, including names that differ only in punctuation.</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/order&quot;, &quot;TestSortPathsByteOrder&quot;) print(result.stdout) print(result.stderr) assert result.passed, (result.status, result.stdout, result.stderr) === END AC ordering-path-bytes ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Standard library only; use <code>sort</code> with byte-wise string comparison.</li><li>Do not alter group contents while ordering.</li><li>Do not read <code>sources/run.sh</code> and do not hardcode any digest, path, or total.</li></ul></article>
+</main>
+</body>
+</html>

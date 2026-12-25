@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/FEATURE-MinSize.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/FEATURE-MinSize.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/FEATURE-MinSize.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 9a461953-59a6-4a80-9f60-e776603deea9 drydock_core_id: 9a461953-59a6-4a80-9f60-e776603deea9</p>
+<hr>
+<h1>FEATURE: Minimum Size Filter</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Removes files smaller than the minimum size, and always removes zero-byte files.</td></tr><tr><td>Depends On</td><td>FEATURE-Scan.md</td></tr><tr><td>Provides</td><td>minimum size filter</td></tr><tr><td>Phase</td><td>1</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Applies the <code>--min-size</code> threshold to scanned entries before any file is read. Zero-byte files never reach grouping, whatever threshold is supplied.</p>
+<h2>Behavior</h2>
+<ol><li>An entry is kept when its size is at least the minimum and is greater than zero.</li><li>The threshold is inclusive: a file whose size equals the minimum is kept.</li><li>A zero-byte file is removed regardless of the minimum, so <code>--min-size</code> cannot admit one.</li><li>Kept entries retain their input order. The filter does not sort, read contents, or change entries.</li><li>The CLI guarantees the minimum is a positive integer, defaulting to <code>1</code>. The filter applies the</li></ol>
+<p>threshold it receives.</p>
+<h2>Interface</h2>
+<pre><code>package minsize
+
+func Filter(entries []scan.Entry, min int64) []scan.Entry</code></pre>
+<h2>Required Test Names</h2>
+<ul><li><code>TestFilterKeepsAtLeastMinimum</code> in <code>internal/minsize</code>, with entries below, equal to, and above the</li></ul>
+<p>minimum.</p>
+<ul><li><code>TestFilterExcludesZeroByteFiles</code> in <code>internal/minsize</code>, with a zero-byte entry and a minimum of</li></ul>
+<p><code>1</code>.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC minsize-threshold ===<br>Intent: Files at least the minimum size are kept and smaller files are removed, with the threshold inclusive.<br>Requires: executable=go; scope=test</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/minsize&quot;, &quot;TestFilterKeepsAtLeastMinimum&quot;) assert result.passed, (result.status, result.stdout, result.stderr) === END AC minsize-threshold ===</p>
+<p>=== AC minsize-zero-byte-excluded ===<br>Intent: Zero-byte files are removed by the filter, so they never appear in any group.<br>Requires: executable=go; scope=test</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/minsize&quot;, &quot;TestFilterExcludesZeroByteFiles&quot;) assert result.passed, (result.status, result.stdout, result.stderr) === END AC minsize-zero-byte-excluded ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>The filter never reads, writes, or removes any file.</li><li>The filter never admits a zero-byte file.</li></ul></article>
+</main>
+</body>
+</html>

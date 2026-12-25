@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261224.234300.142Z_dupfind_plan_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261224.234300.142Z_dupfind_plan_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261224.234300.142Z_dupfind_plan_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>=== BEGIN ARTIFACT ARCHITECTURE.md ===
+# ARCHITECTURE: DupFind
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Single-binary Go command-line duplicate file finder built as a standard-library-only pipeline. |
+| Depends On  | — |
+| Provides    | go module, cmd/dupfind main package |
+| Phase       | 1 |
+
+## Purpose
+
+Defines the module layout, package boundaries, and shared types for the DupFind pipeline. The
+application is one executable: parse arguments, scan regular files, filter by size, group by size
+then SHA-256, order groups, and render CSV to standard output. The tool holds no state and performs
+no writes.
+
+## Module
+
+- The application root is a Go module with module path `dupfind`.
+- The `go` directive is `1.22` or newer. The module has no `require` entries; the standard library
+  is the only dependency.
+- The executable&#x27;s main package is `./cmd/dupfind`. `go build -o &lt;path&gt; ./cmd/dupfind` from the
+  application root produces the executable.
+
+## Packages
+
+| Package | Path | Owns | May access |
+|---|---|---|---|
+| Entry point | `cmd/dupfind` | `main`; calls `environment.Report`, then `cli.Run`, then `os.Exit` | `internal/cli`, `internal/environment` |
+| Startup check | `internal/environment` | Copy of the Rigging `check_environment.go`; `Report` with no external requirements | standard library |
+| CLI | `internal/cli` | Option parsing, usage and target validation, exit codes | `internal/scan`, `internal/minsize`, later output packages |
+| Scan | `internal/scan` | Recursive enumeration of regular files and their sizes | file system, read-only metadata |
+| Minimum size | `internal/minsize` | Size threshold filter | `internal/scan` types |
+| Grouping | `internal/group` | Size-candidate selection, unreadable exclusion, SHA-256 grouping | `internal/scan`, `crypto/sha256`, file contents of size-shared files |
+| Ordering | `internal/order` | Group and path ordering | `internal/group` types |
+| Rendering | `internal/render` | Listing and summary CSV through `encoding/csv` | `internal/group` types |
+
+Only `cmd/dupfind` calls `os.Exit`. `internal/cli.Run` returns the exit code.
+
+## Shared Types and Signatures
+
+```go
+// internal/cli
+func Run(args []string, stdout, stderr io.Writer) int
+
+// internal/scan
+type Entry struct {
+    Path string // relative to the examined directory, slash-separated, no leading &quot;./&quot;
+    Size int64  // bytes
+}
+func RegularFiles(root string, warn io.Writer) ([]Entry, error)
+
+// internal/minsize
+func Filter(entries []scan.Entry, min int64) []scan.Entry
+```
+
+`RegularFiles` returns an error only when `root` itself cannot be walked. Per-entry read problems
+are written as one line to `warn` and skipped.
+
+## Foundation Contract
+
+- `source_root`: `internal/`
+- `test_command`: `go test ./...`, run through `bin/test.sh`
+- `environment`: the module declared in `go.mod`; no vendored toolchain
+- `dependencies`: `go.mod`
+
+The invocation requires no external program or file, so `environment.Report` receives an empty
+requirement list and never fails.
+
+## Data Flow
+
+1. `cli.Run` parses options and validates exactly one directory.
+2. `scan.RegularFiles` enumerates regular files with sizes.
+3. `minsize.Filter` removes files below the threshold and all zero-byte files.
+4. `group` reads only files that share a size, hashes them, and forms duplicate groups.
+5. `order` sorts groups and paths.
+6. `render` writes the listing or summary to standard output.
+
+No persistence store exists. `DATABASE.md` is omitted.
+
+## Programmatic Acceptance
+
+=== AC foundation-builds ===
+Intent: The application root is a Go module whose main package at ./cmd/dupfind builds into an executable using only the standard library.
+Requires: executable=go; scope=test
+
+import os
+import subprocess
+import tempfile
+
+assert os.path.isfile(&quot;go.mod&quot;)
+out_dir = tempfile.mkdtemp()
+binary = os.path.join(out_dir, &quot;dupfind&quot;)
+result = subprocess.run(
+    [&quot;go&quot;, &quot;build&quot;, &quot;-o&quot;, binary, &quot;./cmd/dupfind&quot;],
+    capture_output=True, text=True, env={**os.environ},
+)
+print(result.stdout)
+print(result.stderr)
+assert result.returncode == 0
+assert os.path.isfile(binary)
+=== END AC foundation-builds ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- The application never deletes, moves, creates, or modifies any file under the examined directory.
+- `sources/run.sh` is never read, copied, or embedded by application code.
+- No third-party module is added to `go.mod`.
+- Diagnostics go to standard error only; standard output carries CSV only.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-CLI.md ===
+# FEATURE: CLI Options
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Parses `--summary` and `--min-size` before a single directory argument and maps usage and target errors to exit codes. |
+| Depends On  | ARCHITECTURE.md |
+| Provides    | dupfind argument parsing, dupfind target resolution |
+| Phase       | 1 |
+
+## Purpose
+
+Establishes the command contract. Every later feature runs only after this story has validated the
+invocation.
+
+## Command
+
+```text
+dupfind [--summary] [--min-size &lt;bytes&gt;] &lt;directory&gt;
+```
+
+## Behavior
+
+1. Options precede the directory. `--summary` is a boolean. `--min-size` takes one value and
+   defaults to `1`.
+2. Any unrecognized option is a usage error (exit 2).
+3. An option missing its required value is a usage error (exit 2).
+4. Exactly one directory argument is required. Zero or more than one is a usage error (exit 2).
+5. `--min-size` must be a positive base-10 integer. Non-integers, zero, and negative values are
+   usage errors (exit 2).
+6. The directory must exist and be a directory. A missing path or a regular file is an operational
+   failure (exit 1).
+7. A relative directory resolves against the process working directory. Relative and absolute forms
+   of the same directory produce identical behavior and output.
+8. Usage and operational failures write nothing to standard output and exactly one diagnostic line to
+   standard error.
+9. After validation succeeds, `Run` returns `0`. Downstream stories supply the output; until then a
+   valid invocation writes nothing to standard output.
+
+## Interface
+
+`cli.Run(args []string, stdout, stderr io.Writer) int` uses a local `flag.FlagSet` created with
+`flag.ContinueOnError`. The flag set&#x27;s output is discarded so the flag package writes no usage text;
+`Run` writes the single diagnostic line itself. Only `cmd/dupfind` calls `os.Exit`.
+
+## Exit Codes
+
+| Code | Condition |
+|---|---|
+| 0 | Valid invocation |
+| 1 | Directory missing or not a directory |
+| 2 | Missing or extra arguments, unknown option, missing option value, invalid `--min-size` |
+
+## Programmatic Acceptance
+
+=== AC cli-no-directory-usage ===
+Intent: Invoking dupfind with no directory argument is a usage error that writes nothing to standard output and one line to standard error.
+
+from drydock_go import cli_runner
+
+code, out, err = cli_runner()
+print(out)
+print(err)
+assert code == 2, (code, out, err)
+assert out == &quot;&quot;, out
+assert len([line for line in err.splitlines() if line.strip()]) == 1, err
+=== END AC cli-no-directory-usage ===
+
+=== AC cli-extra-arguments ===
+Intent: Supplying two directory arguments is a usage error that writes nothing to standard output.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    first = os.path.join(work, &quot;first&quot;)
+    second = os.path.join(work, &quot;second&quot;)
+    os.mkdir(first)
+    os.mkdir(second)
+    code, out, err = cli_runner(first, second)
+    print(out)
+    print(err)
+    assert code == 2, (code, out, err)
+    assert out == &quot;&quot;, out
+finally:
+    shutil.rmtree(work)
+=== END AC cli-extra-arguments ===
+
+=== AC cli-unknown-option ===
+Intent: An unrecognized option is a usage error that writes nothing to standard output.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    target = os.path.join(work, &quot;tree&quot;)
+    os.mkdir(target)
+    code, out, err = cli_runner(&quot;--frobnicate&quot;, target)
+    print(out)
+    print(err)
+    assert code == 2, (code, out, err)
+    assert out == &quot;&quot;, out
+finally:
+    shutil.rmtree(work)
+=== END AC cli-unknown-option ===
+
+=== AC cli-min-size-invalid ===
+Intent: A non-integer, zero, or fractional --min-size value is a usage error that writes nothing to standard output.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    target = os.path.join(work, &quot;tree&quot;)
+    os.mkdir(target)
+    for value in [&quot;abc&quot;, &quot;0&quot;, &quot;1.5&quot;]:
+        code, out, err = cli_runner(&quot;--min-size&quot;, value, target)
+        print(value, out, err)
+        assert code == 2, (value, code, out, err)
+        assert out == &quot;&quot;, (value, out)
+finally:
+    shutil.rmtree(work)
+=== END AC cli-min-size-invalid ===
+
+=== AC cli-min-size-missing-value ===
+Intent: An option that requires a value but receives none is a usage error that writes nothing to standard output.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    target = os.path.join(work, &quot;tree&quot;)
+    os.mkdir(target)
+    code, out, err = cli_runner(target, &quot;--min-size&quot;)
+    print(out)
+    print(err)
+    assert code == 2, (code, out, err)
+    assert out == &quot;&quot;, out
+finally:
+    shutil.rmtree(work)
+=== END AC cli-min-size-missing-value ===
+
+=== AC cli-valid-options-exit-zero ===
+Intent: A valid --summary and --min-size combination before one existing directory exits 0.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    target = os.path.join(work, &quot;tree&quot;)
+    os.mkdir(target)
+    code, out, err = cli_runner(&quot;--summary&quot;, &quot;--min-size&quot;, &quot;20&quot;, target)
+    print(out)
+    print(err)
+    assert code == 0, (code, out, err)
+finally:
+    shutil.rmtree(work)
+=== END AC cli-valid-options-exit-zero ===
+
+=== AC cli-missing-target ===
+Intent: A directory path that does not exist is an operational failure that writes nothing to standard output and one line to standard error.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    missing = os.path.join(work, &quot;no-such-directory&quot;)
+    code, out, err = cli_runner(missing)
+    print(out)
+    print(err)
+    assert code == 1, (code, out, err)
+    assert out == &quot;&quot;, out
+    assert len([line for line in err.splitlines() if line.strip()]) == 1, err
+finally:
+    shutil.rmtree(work)
+=== END AC cli-missing-target ===
+
+=== AC cli-regular-file-target ===
+Intent: A regular file supplied as the target is an operational failure that writes nothing to standard output and one line to standard error.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    plain = os.path.join(work, &quot;plain.txt&quot;)
+    with open(plain, &quot;w&quot;) as handle:
+        handle.write(&quot;x&quot;)
+    code, out, err = cli_runner(plain)
+    print(out)
+    print(err)
+    assert code == 1, (code, out, err)
+    assert out == &quot;&quot;, out
+    assert len([line for line in err.splitlines() if line.strip()]) == 1, err
+finally:
+    shutil.rmtree(work)
+=== END AC cli-regular-file-target ===
+
+=== AC cli-relative-absolute-identical ===
+Intent: A relative directory name and its absolute path produce the same exit status and standard output.
+Requires: executable=go; scope=test
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+# The first call builds the executable while the working directory is still the application root.
+warm_code, warm_out, warm_err = cli_runner()
+assert warm_code == 2, (warm_code, warm_out, warm_err)
+
+work = tempfile.mkdtemp()
+previous = os.getcwd()
+try:
+    target = os.path.join(work, &quot;tree&quot;)
+    os.mkdir(target)
+    os.chdir(work)
+    rel_code, rel_out, rel_err = cli_runner(&quot;tree&quot;)
+    print(rel_err)
+    assert rel_code == 0, (rel_code, rel_out, rel_err)
+    abs_code, abs_out, abs_err = cli_runner(target)
+    print(abs_err)
+    assert abs_code == 0, (abs_code, abs_out, abs_err)
+    assert rel_out == abs_out, (rel_out, abs_out)
+finally:
+    os.chdir(previous)
+    shutil.rmtree(work)
+=== END AC cli-relative-absolute-identical ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Usage and operational failures never write to standard output.
+- `Run` never calls `os.Exit`; only `cmd/dupfind` exits the process.
+- No option beyond `--summary` and `--min-size` is accepted.
+- The CLI never modifies, creates, or deletes any file under the examined directory.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-BuildHarness.md ===
+# FEATURE: Build Harness
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Provides the POSIX `bin/test.sh` gate that runs `go vet ./...` and `go test ./...` and the automated test suite for each rule, output form, and exit code. |
+| Depends On  | ARCHITECTURE.md |
+| Provides    | bin/test.sh |
+| Phase       | 1 |
+
+## Purpose
+
+Supplies the single project gate for every behavioral story. The gate runs against real temporary
+directories and never against fixtures that stand in for the application.
+
+## Behavior
+
+1. `bin/test.sh` is POSIX `sh`. It begins with `set -eu` and changes to the application root, which
+   is the parent of its own directory, before running anything.
+2. It runs `go vet ./...`, then `go test ./...`. It exits `0` only when both succeed, and any other
+   status otherwise.
+3. Each feature story writes the automated tests for the rules it implements, in its own package,
+   using `t.TempDir()` for real directories. This story creates the runner and the harness-level
+   test that confirms `bin/test.sh` returns non-zero when `go vet` fails.
+4. The script does not reference `sources/run.sh`. The grader is run only by the terminal
+   verification story.
+
+## Required Test Names
+
+- `TestHarnessRunnerExitsNonZeroOnVetFailure` in `internal/harness`, asserting that a copy of the
+  script run against a module with a vet error returns a non-zero status.
+
+## Programmatic Acceptance
+
+=== AC harness-script-syntax ===
+Intent: The harness script is valid POSIX shell syntax and is present in the application.
+Requires: executable=sh; scope=test
+
+import subprocess
+
+assert __import__(&quot;os&quot;).path.isfile(&quot;bin/test.sh&quot;)
+result = subprocess.run([&quot;sh&quot;, &quot;-n&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True)
+print(result.stdout)
+print(result.stderr)
+assert result.returncode == 0
+=== END AC harness-script-syntax ===
+
+=== AC harness-gate-passes ===
+Intent: The project gate runs go vet and the automated test suite over the finished application and reports success when both pass.
+Requires: executable=go; scope=test
+Requires: executable=sh; scope=test
+
+import subprocess
+
+result = subprocess.run(
+    [&quot;sh&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True, env={**__import__(&quot;os&quot;).environ},
+)
+print(result.stdout)
+print(result.stderr)
+assert result.returncode == 0
+=== END AC harness-gate-passes ===
+
+=== AC harness-vet-failure-detected ===
+Intent: The harness runner reports failure when go vet reports an error in the module it checks.
+Requires: executable=go; scope=test
+
+from drydock_go import run_test
+
+result = run_test(&quot;./internal/harness&quot;, &quot;TestHarnessRunnerExitsNonZeroOnVetFailure&quot;)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC harness-vet-failure-detected ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- `bin/test.sh` never modifies, deletes, or writes files under the examined directory.
+- `bin/test.sh` never runs `sources/run.sh`.
+- The harness never uses a vendored toolchain; it invokes the `go` found on the path.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-Scan.md ===
+# FEATURE: Regular File Scan
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Walks the examined directory recursively, including hidden entries, and returns regular files only, never following or reporting symbolic links. |
+| Depends On  | FEATURE-CLI.md |
+| Provides    | regular file scan |
+| Phase       | 1 |
+
+## Purpose
+
+Enumerates candidate files with their sizes. Later stories decide which files are duplicates; this
+story decides only which entries are regular files.
+
+## Behavior
+
+1. The walk begins at the root and descends into every directory, including directories whose names
+   begin with `.`.
+2. Each entry&#x27;s type is read without following links. Only regular files are returned.
+3. A symbolic link is neither followed nor reported, including a link that points to a directory.
+4. Directories are descended into but never returned.
+5. A directory that cannot be read produces one line on `warn` and is skipped; the walk continues.
+6. Only file metadata is read here. File contents are never read.
+7. Returned paths are relative to the root, slash-separated, without a leading `./`, and sorted by
+   byte order of the path string so the result is deterministic.
+
+## Interface
+
+```go
+package scan
+
+type Entry struct {
+    Path string
+    Size int64
+}
+
+func RegularFiles(root string, warn io.Writer) ([]Entry, error)
+```
+
+## Required Test Names
+
+- `TestRegularFilesIncludesHiddenEntries` in `internal/scan`, using a temporary tree containing a
+  dot-prefixed file and a dot-prefixed directory holding a regular file.
+- `TestRegularFilesSkipsSymlinks` in `internal/scan`, asserting that a link to a file and a link to a
+  directory are absent from the result.
+- `TestRegularFilesRelativeSlashPaths` in `internal/scan`, asserting that nested paths use `/` and
+  carry no leading `./`.
+
+## Programmatic Acceptance
+
+=== AC scan-hidden-entries ===
+Intent: The scan visits dot-prefixed files and directories beneath the examined root.
+Requires: executable=go; scope=test
+
+from drydock_go import run_test
+
+result = run_test(&quot;./internal/scan&quot;, &quot;TestRegularFilesIncludesHiddenEntries&quot;)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC scan-hidden-entries ===
+
+=== AC scan-symlinks-excluded ===
+Intent: Symbolic links to files and to directories are neither followed nor reported by the scan.
+Requires: executable=go; scope=test
+
+from drydock_go import run_test
+
+result = run_test(&quot;./internal/scan&quot;, &quot;TestRegularFilesSkipsSymlinks&quot;)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC scan-symlinks-excluded ===
+
+=== AC scan-relative-paths ===
+Intent: Returned paths are relative to the root, use forward slashes, and carry no leading dot-slash.
+Requires: executable=go; scope=test
+
+from drydock_go import run_test
+
+result = run_test(&quot;./internal/scan&quot;, &quot;TestRegularFilesRelativeSlashPaths&quot;)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC scan-relative-paths ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- The scan opens no file for writing and never removes or renames any entry.
+- The scan never follows a symbolic link to any target.
+- Directory read errors never abort the walk.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-MinSize.md ===
+# FEATURE: Minimum Size Filter
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Removes files smaller than the minimum size, and always removes zero-byte files. |
+| Depends On  | FEATURE-Scan.md |
+| Provides    | minimum size filter |
+| Phase       | 1 |
+
+## Purpose
+
+Applies the `--min-size` threshold to scanned entries before any file is read. Zero-byte files never
+reach grouping, whatever threshold is supplied.
+
+## Behavior
+
+1. An entry is kept when its size is at least the minimum and is greater than zero.
+2. The threshold is inclusive: a file whose size equals the minimum is kept.
+3. A zero-byte file is removed regardless of the minimum, so `--min-size` cannot admit one.
+4. Kept entries retain their input order. The filter does not sort, read contents, or change entries.
+5. The CLI guarantees the minimum is a positive integer, defaulting to `1`. The filter applies the
+   threshold it receives.
+
+## Interface
+
+```go
+package minsize
+
+func Filter(entries []scan.Entry, min int64) []scan.Entry
+```
+
+## Required Test Names
+
+- `TestFilterKeepsAtLeastMinimum` in `internal/minsize`, with entries below, equal to, and above the
+  minimum.
+- `TestFilterExcludesZeroByteFiles` in `internal/minsize`, with a zero-byte entry and a minimum of
+  `1`.
+
+## Programmatic Acceptance
+
+=== AC minsize-threshold ===
+Intent: Files at least the minimum size are kept and smaller files are removed, with the threshold inclusive.
+Requires: executable=go; scope=test
+
+from drydock_go import run_test
+
+result = run_test(&quot;./internal/minsize&quot;, &quot;TestFilterKeepsAtLeastMinimum&quot;)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC minsize-threshold ===
+
+=== AC minsize-zero-byte-excluded ===
+Intent: Zero-byte files are removed by the filter, so they never appear in any group.
+Requires: executable=go; scope=test
+
+from drydock_go import run_test
+
+result = run_test(&quot;./internal/minsize&quot;, &quot;TestFilterExcludesZeroByteFiles&quot;)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC minsize-zero-byte-excluded ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- The filter never reads, writes, or removes any file.
+- The filter never admits a zero-byte file.
+=== END ARTIFACT ===</pre></article>
+</main>
+</body>
+</html>

@@ -138,5 +138,19 @@
     "description": "The root is resolved with filepath.EvalSymlinks before walking, because the CLI accepts a root given as a symlink to a directory and resolves it with os.Stat. The no-follow rule applies only to entries beneath the resolved root. The spec does not say how a symlinked root should behave.",
     "options": [],
     "system_choice": "The root is resolved with filepath.EvalSymlinks before walking, because the CLI accepts a root given as a symlink to a directory and resolves it with os.Stat. The no-follow rule applies only to entries beneath the resolved root. The spec does not say how a symlinked root should behave."
+  },
+  {
+    "id": "build-feature-summary.md-existing-cli-test-superseded-by-summary-output",
+    "type": "text",
+    "severity": "low",
+    "origin": "build",
+    "blueprint": "FEATURE-Summary.md",
+    "story": null,
+    "status": "recommended",
+    "archived": false,
+    "title": "Existing CLI test superseded by summary output",
+    "description": "TestRunValidInvocationWritesNothingToStdout asserted empty stdout until downstream stories supply output. This block supplies it, so I replaced the test with one asserting the exact header and 0,0,0 row for an empty tree. Is that acceptable?",
+    "options": [],
+    "system_choice": "TestRunValidInvocationWritesNothingToStdout asserted empty stdout until downstream stories supply output. This block supplies it, so I replaced the test with one asserting the exact header and 0,0,0 row for an empty tree. Is that acceptable?"
   }
 ]

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/ARCHITECTURE.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/ARCHITECTURE.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/ARCHITECTURE.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: f45cc040-dc01-40ef-b148-e659ce4582b6 drydock_core_id: f45cc040-dc01-40ef-b148-e659ce4582b6</p>
+<hr>
+<h1>ARCHITECTURE: DupFind</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Single-binary Go command-line duplicate file finder built as a standard-library-only pipeline.</td></tr><tr><td>Depends On</td><td>—</td></tr><tr><td>Provides</td><td>go module, cmd/dupfind main package</td></tr><tr><td>Phase</td><td>1</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Defines the module layout, package boundaries, and shared types for the DupFind pipeline. The application is one executable: parse arguments, scan regular files, filter by size, group by size then SHA-256, order groups, and render CSV to standard output. The tool holds no state and performs no writes.</p>
+<h2>Module</h2>
+<ul><li>The application root is a Go module with module path <code>dupfind</code>.</li><li>The <code>go</code> directive is <code>1.22</code> or newer. The module has no <code>require</code> entries; the standard library</li></ul>
+<p>is the only dependency.</p>
+<ul><li>The executable&#x27;s main package is <code>./cmd/dupfind</code>. <code>go build -o &lt;path&gt; ./cmd/dupfind</code> from the</li></ul>
+<p>application root produces the executable.</p>
+<h2>Packages</h2>
+<div class="scroll"><table><thead><tr><th>Package</th><th>Path</th><th>Owns</th><th>May access</th></tr></thead><tbody><tr><td>Entry point</td><td><code>cmd/dupfind</code></td><td><code>main</code>; calls <code>environment.Report</code>, then <code>cli.Run</code>, then <code>os.Exit</code></td><td><code>internal/cli</code>, <code>internal/environment</code></td></tr><tr><td>Startup check</td><td><code>internal/environment</code></td><td>Copy of the Rigging <code>check_environment.go</code>; <code>Report</code> with no external requirements</td><td>standard library</td></tr><tr><td>CLI</td><td><code>internal/cli</code></td><td>Option parsing, usage and target validation, exit codes</td><td><code>internal/scan</code>, <code>internal/minsize</code>, later output packages</td></tr><tr><td>Scan</td><td><code>internal/scan</code></td><td>Recursive enumeration of regular files and their sizes</td><td>file system, read-only metadata</td></tr><tr><td>Minimum size</td><td><code>internal/minsize</code></td><td>Size threshold filter</td><td><code>internal/scan</code> types</td></tr><tr><td>Grouping</td><td><code>internal/group</code></td><td>Size-candidate selection, unreadable exclusion, SHA-256 grouping</td><td><code>internal/scan</code>, <code>crypto/sha256</code>, file contents of size-shared files</td></tr><tr><td>Ordering</td><td><code>internal/order</code></td><td>Group and path ordering</td><td><code>internal/group</code> types</td></tr><tr><td>Rendering</td><td><code>internal/render</code></td><td>Listing and summary CSV through <code>encoding/csv</code></td><td><code>internal/group</code> types</td></tr></tbody></table></div>
+<p>Only <code>cmd/dupfind</code> calls <code>os.Exit</code>. <code>internal/cli.Run</code> returns the exit code.</p>
+<h2>Shared Types and Signatures</h2>
+<pre><code>// internal/cli
+func Run(args []string, stdout, stderr io.Writer) int
+
+// internal/scan
+type Entry struct {
+    Path string // relative to the examined directory, slash-separated, no leading &quot;./&quot;
+    Size int64  // bytes
+}
+func RegularFiles(root string, warn io.Writer) ([]Entry, error)
+
+// internal/minsize
+func Filter(entries []scan.Entry, min int64) []scan.Entry</code></pre>
+<p><code>RegularFiles</code> returns an error only when <code>root</code> itself cannot be walked. Per-entry read problems are written as one line to <code>warn</code> and skipped.</p>
+<h2>Foundation Contract</h2>
+<ul><li><code>source_root</code>: <code>internal/</code></li><li><code>test_command</code>: <code>go test ./...</code>, run through <code>bin/test.sh</code></li><li><code>environment</code>: the module declared in <code>go.mod</code>; no vendored toolchain</li><li><code>dependencies</code>: <code>go.mod</code></li></ul>
+<p>The invocation requires no external program or file, so <code>environment.Report</code> receives an empty requirement list and never fails.</p>
+<h2>Data Flow</h2>
+<ol><li><code>cli.Run</code> parses options and validates exactly one directory.</li><li><code>scan.RegularFiles</code> enumerates regular files with sizes.</li><li><code>minsize.Filter</code> removes files below the threshold and all zero-byte files.</li><li><code>group</code> reads only files that share a size, hashes them, and forms duplicate groups.</li><li><code>order</code> sorts groups and paths.</li><li><code>render</code> writes the listing or summary to standard output.</li></ol>
+<p>No persistence store exists. <code>DATABASE.md</code> is omitted.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC foundation-builds ===<br>Intent: The application root is a Go module whose main package at ./cmd/dupfind builds into an executable using only the standard library.<br>Requires: executable=go; scope=test</p>
+<p>import os import subprocess import tempfile</p>
+<p>assert os.path.isfile(&quot;go.mod&quot;) out_dir = tempfile.mkdtemp() binary = os.path.join(out_dir, &quot;dupfind&quot;) result = subprocess.run( [&quot;go&quot;, &quot;build&quot;, &quot;-o&quot;, binary, &quot;./cmd/dupfind&quot;], capture_output=True, text=True, env={**os.environ}, ) print(result.stdout) print(result.stderr) assert result.returncode == 0 assert os.path.isfile(binary) === END AC foundation-builds ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>The application never deletes, moves, creates, or modifies any file under the examined directory.</li><li><code>sources/run.sh</code> is never read, copied, or embedded by application code.</li><li>No third-party module is added to <code>go.mod</code>.</li><li>Diagnostics go to standard error only; standard output carries CSV only.</li></ul></article>
+</main>
+</body>
+</html>

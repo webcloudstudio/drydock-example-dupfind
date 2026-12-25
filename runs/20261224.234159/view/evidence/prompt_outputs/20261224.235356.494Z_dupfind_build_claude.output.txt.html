@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261224.235356.494Z_dupfind_build_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261224.235356.494Z_dupfind_build_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261224.235356.494Z_dupfind_build_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>I&#x27;ll start by inspecting the build directory and the existing files.The block-1 foundation is present: `go.mod`, `cmd/dupfind/main.go`, and `internal/environment`. I&#x27;ll read those before writing anything.The block-1 foundation is in place, and `main.go` currently ignores arguments. Before writing, here is the plan:
+
+- `internal/cli`: `Run` plus an unexported `parse` that returns validated options. Usage errors map to exit 2 and target errors to exit 1. Each failure writes one stderr line and nothing to stdout.
+- `cmd/dupfind/main.go`: call `environment.Report`, then `cli.Run`, then `os.Exit`.
+- `bin/test.sh`: a POSIX gate that runs `go vet ./...` and `go test ./...`, with a log in `data/logs/`.
+- `internal/harness`: tests that run the script against real temporary modules.
+
+I&#x27;ll start with the CLI package.Next, `main.go` wires the environment check, then `Run`, then the only `os.Exit`.Now the CLI tests. Each one acts on the real `Run` or `parse` and checks the return value, the parsed options, or the output form.Next is the POSIX gate script. It follows the stack&#x27;s operation-script header and logging rules.Last, the harness tests. Each one copies the real `bin/test.sh` into a temporary module and reads back the exit status.Now I&#x27;ll make the script executable and run the checks: gofmt, the syntax check, the gate, and the grader.The gate passes (`bin/test.sh` exit 0), vet is clean, and gofmt reports nothing. The grader&#x27;s remaining failures are listing and summary output, which belongs to later blocks. I&#x27;ll confirm that the changed set is what I expect.RESULT: SUCCESS
+
+FILES CHANGED:
+- cmd/dupfind/main.go
+- internal/cli/cli.go
+- internal/cli/cli_test.go
+- internal/harness/harness_test.go
+- bin/test.sh
+
+SUMMARY:
+- **CLI (cli-options):** `internal/cli` exposes `Run(args, stdout, stderr) int` over a local `flag.FlagSet` with `ContinueOnError`. Options must precede the single directory. `--min-size` defaults to 1 and must parse as a positive base-10 int64. The directory is made absolute and must exist and be a directory, with symlinks followed. Usage errors return 2 and target errors return 1. Each failure writes one stderr line and nothing to stdout. A valid invocation returns 0 and writes nothing to stdout yet. `cmd/dupfind/main.go` runs the environment check, then `cli.Run`, and is the only place that calls `os.Exit`.
+- **Harness (build-harness):** `bin/test.sh` is POSIX `sh` with the Command Center header. It cds to the application root, runs `go vet ./...` and then `go test ./...`, and exits with the failing step&#x27;s status. Output is teed to `data/logs/test_&lt;timestamp&gt;.log`, as the stack&#x27;s script-logging rule requires. It never references `sources/run.sh`.
+- **Tests run:**
+  - `sh bin/test.sh`: exit 0. It ran `go vet` and `go test` and both passed.
+  - `go vet ./...`: clean. `gofmt -l .`: no files listed. `sh -n bin/test.sh`: OK.
+  - `go test -count=1 ./...`: `internal/cli` and `internal/harness` pass.
+  - The CLI tests cover each rule and exit code on real temporary directories, including relative/absolute equivalence.
+  - The harness tests copy the real script into temporary modules. They cover a vet failure (the required `TestHarnessRunnerExitsNonZeroOnVetFailure`), a test failure, a clean module, and running from an unrelated working directory.
+- **Grader (`sh sources/run.sh`):** 7 of 15 pass. All error-path checks pass: E1, E2, U1–U5. The 8 failures are A1, A2, B1, C1, C2, C3, D1, and D2. They are listing and summary output, which the render block supplies. This block correctly emits nothing to stdout on valid invocations.
+- **Not run:** the `drydock_go` acceptance criteria themselves. The helper is not on disk. The equivalent behavior is covered by the Go tests above.
+
+Choices I made where the spec was silent, for review:
+- `-h`/`--help` is a usage error (exit 2) with the usage line as diagnostic. This is Low severity.
+- An empty directory argument `&quot;&quot;` is a target error (exit 1). Without this check it would resolve to the working directory. This is Low severity.
+- Symlinks to directories are accepted, and dangling symlinks are target errors (exit 1). This is Low severity.
+
+BLOCKERS:
+- None for this block. The grader&#x27;s listing and summary checks depend on the render block.
+
+&lt;blueprint-decisions&gt;
+[{&quot;spec&quot;:&quot;FEATURE-CLI.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;--help handling&quot;,&quot;decision&quot;:&quot;-h and --help return exit 2 with the usage line as the single stderr diagnostic, since the spec treats unrecognized or malformed options as usage errors and does not name help. Should help exit 0 instead?&quot;},{&quot;spec&quot;:&quot;FEATURE-CLI.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;Empty directory argument&quot;,&quot;decision&quot;:&quot;An empty string argument is rejected as a target error (exit 1) rather than resolving to the working directory, which filepath.Abs would otherwise do. Is that acceptable?&quot;},{&quot;spec&quot;:&quot;FEATURE-CLI.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;Symbolic link targets&quot;,&quot;decision&quot;:&quot;Symbolic links are followed with os.Stat. A link to a directory is accepted and a dangling link exits 1. The spec does not address links.&quot;}]
+&lt;/blueprint-decisions&gt;</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/FEATURE-Unreadable.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/FEATURE-Unreadable.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/FEATURE-Unreadable.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: bdda6853-ecf0-4137-91dd-5427f28e2f48 drydock_core_id: bdda6853-ecf0-4137-91dd-5427f28e2f48</p>
+<hr>
+<h1>FEATURE: Unreadable File Exclusion</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Excludes candidate files that cannot be opened or read from their size group before hashing, writing one stderr warning line for each.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>A file that cannot be read must not stop the run, must not change the exit code, and must not take part in grouping. Its size group continues to be evaluated with the remaining files.</p>
+<h2>Behavior</h2>
+<ul><li>Runs after the minimum size filter and before grouping.</li><li>For each candidate, opens the file read-only and performs a one-byte read. An open error or a read error other than <code>io.EOF</code> marks the candidate unreadable.</li><li>An unreadable candidate is removed from the set. It is never hashed and never appears in any group.</li><li>Each unreadable candidate writes exactly one newline-terminated warning line to the supplied stderr writer.</li><li>Readable candidates keep their input order.</li><li>Processing continues for every other candidate. The exit code is not affected by this feature.</li></ul>
+<h2>Interface</h2>
+<p>Package <code>internal/readable</code>:</p>
+<pre><code>type Candidate struct {
+    AbsPath string // path used for opening and hashing
+    RelPath string // path relative to the examined directory, forward slashes
+    Size    int64  // size in bytes
+}
+
+// Filter returns the readable candidates in input order. Each unreadable candidate
+// writes one warning line to warn.
+func Filter(cs []Candidate, warn io.Writer) []Candidate</code></pre>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC unreadable-excluded ===<br>Intent: A candidate whose path cannot be opened is absent from the returned set, and every readable candidate is returned in its original order.</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/readable&quot;, &quot;TestFilterExcludesUnreadable&quot;) print(result.stdout) print(result.stderr) assert result.passed, (result.status, result.stdout, result.stderr) === END AC unreadable-excluded ===</p>
+<p>=== AC unreadable-one-warning ===<br>Intent: Each unreadable candidate produces exactly one warning line on the warning writer, and a candidate that is readable produces none.</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/readable&quot;, &quot;TestFilterWritesOneWarningPerUnreadable&quot;) print(result.stdout) print(result.stderr) assert result.passed, (result.status, result.stdout, result.stderr) === END AC unreadable-one-warning ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Standard library only.</li><li>Open files read-only. Never create, modify, delete, or move any file.</li><li>Do not read <code>sources/run.sh</code> and do not hardcode any path, digest, or total.</li><li>Warning text is diagnostic and is never compared by any criterion.</li></ul></article>
+</main>
+</body>
+</html>

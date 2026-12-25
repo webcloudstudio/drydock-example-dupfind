@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/FEATURE-Scan.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/FEATURE-Scan.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/FEATURE-Scan.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: f95b0fb6-b731-4f8a-80b6-c6c4419762cc drydock_core_id: f95b0fb6-b731-4f8a-80b6-c6c4419762cc</p>
+<hr>
+<h1>FEATURE: Regular File Scan</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Walks the examined directory recursively, including hidden entries, and returns regular files only, never following or reporting symbolic links.</td></tr><tr><td>Depends On</td><td>FEATURE-CLI.md</td></tr><tr><td>Provides</td><td>regular file scan</td></tr><tr><td>Phase</td><td>1</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Enumerates candidate files with their sizes. Later stories decide which files are duplicates; this story decides only which entries are regular files.</p>
+<h2>Behavior</h2>
+<ol><li>The walk begins at the root and descends into every directory, including directories whose names</li></ol>
+<p>begin with <code>.</code>.</p>
+<ol><li>Each entry&#x27;s type is read without following links. Only regular files are returned.</li><li>A symbolic link is neither followed nor reported, including a link that points to a directory.</li><li>Directories are descended into but never returned.</li><li>A directory that cannot be read produces one line on <code>warn</code> and is skipped; the walk continues.</li><li>Only file metadata is read here. File contents are never read.</li><li>Returned paths are relative to the root, slash-separated, without a leading <code>./</code>, and sorted by</li></ol>
+<p>byte order of the path string so the result is deterministic.</p>
+<h2>Interface</h2>
+<pre><code>package scan
+
+type Entry struct {
+    Path string
+    Size int64
+}
+
+func RegularFiles(root string, warn io.Writer) ([]Entry, error)</code></pre>
+<h2>Required Test Names</h2>
+<ul><li><code>TestRegularFilesIncludesHiddenEntries</code> in <code>internal/scan</code>, using a temporary tree containing a</li></ul>
+<p>dot-prefixed file and a dot-prefixed directory holding a regular file.</p>
+<ul><li><code>TestRegularFilesSkipsSymlinks</code> in <code>internal/scan</code>, asserting that a link to a file and a link to a</li></ul>
+<p>directory are absent from the result.</p>
+<ul><li><code>TestRegularFilesRelativeSlashPaths</code> in <code>internal/scan</code>, asserting that nested paths use <code>/</code> and</li></ul>
+<p>carry no leading <code>./</code>.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC scan-hidden-entries ===<br>Intent: The scan visits dot-prefixed files and directories beneath the examined root.<br>Requires: executable=go; scope=test</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/scan&quot;, &quot;TestRegularFilesIncludesHiddenEntries&quot;) assert result.passed, (result.status, result.stdout, result.stderr) === END AC scan-hidden-entries ===</p>
+<p>=== AC scan-symlinks-excluded ===<br>Intent: Symbolic links to files and to directories are neither followed nor reported by the scan.<br>Requires: executable=go; scope=test</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/scan&quot;, &quot;TestRegularFilesSkipsSymlinks&quot;) assert result.passed, (result.status, result.stdout, result.stderr) === END AC scan-symlinks-excluded ===</p>
+<p>=== AC scan-relative-paths ===<br>Intent: Returned paths are relative to the root, use forward slashes, and carry no leading dot-slash.<br>Requires: executable=go; scope=test</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/scan&quot;, &quot;TestRegularFilesRelativeSlashPaths&quot;) assert result.passed, (result.status, result.stdout, result.stderr) === END AC scan-relative-paths ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>The scan opens no file for writing and never removes or renames any entry.</li><li>The scan never follows a symbolic link to any target.</li><li>Directory read errors never abort the walk.</li></ul></article>
+</main>
+</body>
+</html>

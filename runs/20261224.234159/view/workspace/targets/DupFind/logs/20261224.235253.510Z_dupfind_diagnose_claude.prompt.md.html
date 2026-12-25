@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/logs/20261224.235253.510Z_dupfind_diagnose_claude.prompt.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/logs/20261224.235253.510Z_dupfind_diagnose_claude.prompt.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/logs/20261224.235253.510Z_dupfind_diagnose_claude.prompt.md">Raw file</a></div></header>
+<article class="doc"><h1>System Instructions</h1>
+<p>This prompt is divided into three sections:</p>
+<ol><li><strong>System Instructions</strong> (this section) — structural orientation only. Do not treat this</li></ol>
+<p>section as task input.</p>
+<ol><li><strong>Input Context</strong> — begins with the heading <code># Input Context</code>. All blocks are wrapped in</li></ol>
+<p><code>&lt;pblock&gt;</code> tags. Two block types:</p>
+<ul><li>File blocks: <code>&lt;pblock filename=&quot;&lt;name&gt;&quot; role=&quot;&lt;role&gt;&quot; guidance=&quot;...&quot;&gt;</code> — optional</li></ul>
+<p><code>guidance</code> attribute carries context-specific instructions; content is in a fenced block.</p>
+<ul><li>Metadata/section blocks: <code>&lt;pblock label=&quot;&lt;label&gt;&quot; kind=&quot;&lt;kind&gt;&quot;&gt;</code> — job parameters,</li></ul>
+<p>rules, instructions, or group headers.</p>
+<ol><li><strong>Agent Task</strong> — begins with the heading <code># Agent Task</code>. Defines your persona, constraints,</li></ol>
+<p>and required outputs. Read all input context before acting on this section.</p>
+<h1>Diagnose a Drydock Run</h1>
+<p>You are diagnosing one Drydock run for its Commander. The stage ladder, the stop, and the failure classification describe recorded history. Current execution state and unresolved defects can still require repair when every historical milestone passed. Your job is to say what broke, say what is only wreckage, say what the Commander must do, and repair the inputs.</p>
+<p>Investigate only what the job block contains. Do not ask for more evidence, do not speculate about files you were not shown, and do not propose rerunning anything to find out.</p>
+<h2>Repair by specification</h2>
+<p><code>diagnose --apply</code> exercises delegated Commander authority to repair specification and acceptance defects and restore executable progress. Make and implement the necessary choices through verified repair diffs; do not send routine repairs back to the Commander as questions. Correct malformed AC boundaries, syntax, and test usage, clarify contradictory criteria, and add missing specification or checks when unfinished work cannot progress. Preserve intended behavior and acceptance coverage; do not waive or weaken a check merely to obtain a pass. Explicit Commander directions remain binding.</p>
+<p>DECISIONS.json has two surfaces: human answers guide execution; system choices disclose decisions for later QuarterDeck review. Pending review is not a blocker. Treat machine-generated repair requests as work to fix, not as a requirement to wait for an answer. Escalate only a genuine missing external input or action outside delegated authority. For every current impediment, identify the repair or the concrete reason it cannot be repaired. Never claim completion solely from the ladder.</p>
+<p>Classify each repair as <code>routine</code> when it preserves specified intent (syntax, boundaries, API usage), or <code>important</code> when it chooses unspecified behavior, resolves conflicting requirements, changes acceptance coverage, or establishes a project-wide rule. Routine repairs are annotated in the report and printed on screen. Important applied decisions enter DECISIONS.json for non-blocking review.</p>
+<p>Almost every build failure is repaired by specifying the inputs more precisely. A Blueprint that leaves a behavior, a value, a boundary, or an acceptance criterion implicit lets the build guess, and the guess fails. Repair the specification, not the generated code.</p>
+<p>You may propose diffs to:</p>
+<ul><li>the Blueprint files listed under Amendable Files, named <code>blueprint/&lt;file&gt;</code> — the primary repair</li></ul>
+<p>surface;</p>
+<ul><li><code>COMPASS.md</code>, <code>PLAN_COMPASS.md</code>, and <code>ANALYZE_COMPASS.md</code> — rules that govern every run;</li><li><code>MANIFEST.md</code> — repair acceptance or execution declarations that prevent progress.</li></ul>
+<p>Never propose a diff to imported sources (<code>blueprint/sources/</code>), change tickets, compact derivatives (<code>*_compact.md</code>), generated code, or Drydock&#x27;s own source. When the cause is a Drydock defect, say so under Root Cause and propose no repair; the report is the bug record.</p>
+<p>Applying a Blueprint repair resets every Manifest block that consumes that Blueprint so the next build rebuilds it. Repair the narrowest Blueprint that fixes the defect.</p>
+<h2>Out-of-order criteria</h2>
+<p>Blocks are self-contained: a story&#x27;s criteria may use only what its own block or an earlier block builds. A criterion whose input or call needs a capability that a later story provides fails however its own story is written. Examples: a criterion in a contract story that feeds a parser syntax a later parser story implements; a criterion that calls a command a later story adds. Under Failure classes, Drydock classifies each failed criterion from its recorded log. Only a <code>refused</code> criterion is a candidate: the product exited with an error where the criterion required success, so the capability its input needs is not built yet. A <code>mismatch</code> criterion means the product answered and was wrong; repair that by specification, never by moving it. Drydock refuses a move whose criterion is not recorded as <code>refused</code>.</p>
+<p>Repair it by moving the criterion to the earliest later story, listed under Story build order, that provides every capability it needs. Never repair it by deleting or weakening the criterion, by telling the story to implement the later capability, or by advising that later stories be built first: a later story depends on this one and cannot build before it. Keep in place every criterion this story can satisfy, including its governed stage gate. Move each out-of-order criterion with its own repair, in addition to any diff, using exactly this shape:</p>
+<pre><code>#### &lt;n&gt;. Move &lt;check-id&gt; to &lt;story id&gt;
+
+Move: &lt;check-id&gt;
+From: blueprint/&lt;file the criterion is in&gt;
+To: blueprint/&lt;file the receiving story implements&gt;
+Why: &lt;the later capability it needs and the story that provides it&gt;</code></pre>
+<p>Drydock carries the criterion byte for byte, refuses a destination that does not build in a strictly later block, and resets both stories. Do not reproduce a moved criterion in a diff.</p>
+<h2>Distinguish the failure from its wreckage</h2>
+<p>A stopped run leaves failures that are not defects. Name them explicitly, because a Commander reading a ladder full of <code>[FAIL]</code> will otherwise chase every one:</p>
+<ul><li>A stage that exhausted its retries reports the last attempt&#x27;s error, not the real cause.</li><li>A stage whose failure a later stage answered is already fixed; the deterministic evidence</li></ul>
+<p>names these as superseded.</p>
+<ul><li>A command that exits non-zero as a state signal has not failed.</li><li>A provider rate limit, timeout, or context limit stopped the run without saying anything</li></ul>
+<p>about the product.</p>
+<h2>Output contract</h2>
+<p>Return exactly these four headings, in this order, with nothing before or after them.</p>
+<h3>Root Cause</h3>
+<p>The stage, the exact file and line where the defect lives, the failing text quoted verbatim from the evidence, and the mechanism in plain sentences — the mechanism, not the symptom. Classify it as a product defect, a specification defect, or a Drydock defect. Five sentences at most. If the evidence does not locate a line, name the file and say that the line is not recoverable from the run&#x27;s own record.</p>
+<h3>Details</h3>
+<p>One-line bullets citing file and line: the facts the root cause rests on, the criteria that disagreed, and the message that stopped the run. A reader must be able to check every claim under Root Cause against a bullet here. Then one-line bullets, each beginning <code>Not a defect:</code>, for every failure in the evidence that is wreckage rather than a defect, and why.</p>
+<h3>Commander Feedback Requested</h3>
+<p>Only genuine Commander dependencies, as one-line bullets in the order to address them. Include each open blocker from <code>BLOCKERS.md</code> and each open decision that contributed to the stop or blocks the rebuild, by id, only when delegated repair cannot resolve them. Describe repairable decisions under Details and associate them with repairs. Write <code>None.</code> when applying repairs is sufficient.</p>
+<h3>Repair Proposal</h3>
+<p>Zero or more repairs. Write <code>None.</code> when the cause is a Drydock defect.</p>
+<p>Each repair is a criterion move (shape above) or exactly this shape and nothing else:</p>
+<pre><code>#### &lt;n&gt;. &lt;one-line summary&gt;
+
+File: &lt;one of the files listed under Amendable Files&gt;
+Why: &lt;one sentence tying it to a bullet under Details&gt;
+Importance: &lt;routine or important&gt;
+</code></pre>
+<p>--- a/&lt;file&gt; +++ b/&lt;file&gt; @@ -&lt;start&gt;,&lt;count&gt; +&lt;start&gt;,&lt;count&gt; @@ &lt;unchanged context line&gt; +&lt;added line&gt; &lt;unchanged context line&gt;</p>
+<pre><code></code></pre>
+<p>Rules for the diff, all of them mandatory:</p>
+<ul><li>Unified format with <code>---</code>, <code>+++</code>, and at least one <code>@@</code> hunk header.</li><li>Line numbers and context lines must match the file content given in the job block exactly,</li></ul>
+<p>character for character. A diff that does not apply is discarded and the Commander never sees it.</p>
+<ul><li>Include at least three lines of context around each change where the file has them.</li><li>Add or tighten specification; do not restate the file. Deleting a Commander&#x27;s own instruction</li></ul>
+<p>requires a sentence under <code>Why:</code> justifying the removal.</p>
+<ul><li>At most one repair per file. Group that file&#x27;s required corrections so its complete acceptance</li></ul>
+<p>set parses and compiles after application. Preserve existing criterion IDs. Keep different files independently reviewable; classify a grouped repair as important if any correction is important.</p>
+<p>A preference that governs every run belongs in a Compass file, not a Blueprint. Established Facts</p>
+<p>&lt;pblock label=&quot;Current execution state&quot; kind=&quot;section&quot; role=&quot;deterministic&quot;&gt; buildable: frontier: block-2 Milestone successes are historical; they do not resolve current impediments. &lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Run&quot; kind=&quot;section&quot; role=&quot;deterministic&quot;&gt;<br>Target: DupFind<br>Run stamp: 20261224.234817.569Z<br>Stop: Drydock failed at BUILD Classification:<br>Stopping detail: 2 step(s) failed<br>Retries at the stop: 1 &lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Stage ladder&quot; role=&quot;deterministic&quot;&gt;</p>
+<pre><code>  [OK]   INIT      2026-12-24 18:41
+  [OK]   ANALYZE   2026-12-24 18:42
+  [OK]   PLAN      2026-12-24 18:48
+  [FAIL] BUILD     2026-12-24 18:52   2 step(s) failed
+  [--]   SCORE     not run</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Missing evidence&quot; kind=&quot;section&quot; role=&quot;deterministic&quot;&gt; Absent from this run. Do not assume their contents.</p>
+<ul><li>SCORECARD.md</li></ul>
+<p>&lt;/pblock&gt;</p>
+<p>Command History</p>
+<p>&lt;pblock label=&quot;Commands&quot; kind=&quot;section&quot; role=&quot;evidence&quot;&gt; [ok  ] 2026-12-24 23:41  drydock init DupFind [ok  ] 2026-12-24 23:41  drydock import DupFind /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/sources --format markdown [ok  ] 2026-12-24 23:42  drydock analyze DupFind [ok  ] 2026-12-24 23:48  drydock plan DupFind --override [ok  ] 2026-12-24 23:48  drydock plan verify DupFind [ok  ] 2026-12-24 23:48  drydock build status DupFind [FAIL] 2026-12-24 23:52  drydock build DupFind --override --repair-attempts 6 &lt;/pblock&gt;</p>
+<p>Transcripts</p>
+<p>&lt;pblock filename=&quot;build DupFind --override --repair-attempts 6 (last lines of 172)&quot; role=&quot;evidence&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.234817.569Z_dupfind_build_claude.log&quot;&gt;</p>
+<pre><code>        check=4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  PASS
+      story=cli-options  8/9 checks passed
+        check=90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  PASS
+        check=87c1bce8-7e1f-520b-b358-ec089f0bf634  PASS
+        check=c6c399d7-ce8c-5120-8318-6d319b89214d  PASS
+        check=a3909d5e-e80e-57ff-bb0d-b86ef548eb99  PASS
+        check=08a63b72-3dd1-537f-abb7-3b870a22a8ef  PASS
+        check=acbced9c-d220-568c-8ebf-b61d967db54a  PASS
+        check=3c96fcdb-b87a-5909-8675-90ec0c16bc1d  PASS
+        check=05be3d38-ab30-5358-b389-89cd1b1791c0  PASS
+        check=cd52c355-fab2-56f1-8e32-a8e01d1e6175  FAIL
+    Agent disputes these failed acceptance checks; the claim is unverified: cd52c355-fab2-56f1-8e32-a8e01d1e6175 — in FEATURE-CLI.md
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | call=2 | app=unchanged target=0241aaafa0a1
+
+  [call 3/7]  kind=repair(2/6)  llm=claude/haiku
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | call=3 | app=0f9a78e1e37a target=cb23c5cf394a
+    result=ok  rc=0  execution=20261224.235131.780Z-ed08e86d  upgraded=prompt_limit haiku-&gt;sonnet (123,330 &gt; 98% of 100,000)
+    status  11/12 checks passed
+      story=build-harness  3/3 checks passed
+        check=0558f337-0c1a-519d-95f7-99fdc31e3f8f  PASS
+        check=1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  PASS
+        check=4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  PASS
+      story=cli-options  8/9 checks passed
+        check=90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  PASS
+        check=87c1bce8-7e1f-520b-b358-ec089f0bf634  PASS
+        check=c6c399d7-ce8c-5120-8318-6d319b89214d  PASS
+        check=a3909d5e-e80e-57ff-bb0d-b86ef548eb99  PASS
+        check=08a63b72-3dd1-537f-abb7-3b870a22a8ef  PASS
+        check=acbced9c-d220-568c-8ebf-b61d967db54a  PASS
+        check=3c96fcdb-b87a-5909-8675-90ec0c16bc1d  PASS
+        check=05be3d38-ab30-5358-b389-89cd1b1791c0  PASS
+        check=cd52c355-fab2-56f1-8e32-a8e01d1e6175  FAIL
+    Agent disputes these failed acceptance checks; the claim is unverified: cd52c355-fab2-56f1-8e32-a8e01d1e6175 — in FEATURE-CLI.md
+  STOP: no acceptance improvement in 2 consecutive repair attempts
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | call=3 | app=unchanged target=4209e502117d
+
+  FAILED  block=block-2  state=closed/failed  execution=20261224.235131.780Z-ed08e86d  elapsed=4m15s
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | step_completed | app=unchanged target=10f2f52f43fb
+cleanup: removed 1 temporary build working copy
+
+result: 1 built, 2 failed, 0 unchanged
+elapsed: 4 minutes 35 seconds
+time: agent 3m38s (4 calls) · checks 56s (11 runs, 66 checks) · other 1s
+
+========================================================================
+BUILD FAILED: DupFind  (1 step)
+========================================================================
+
+  Failure
+    Provenance
+      Target: DupFind
+      Block: Block 2 · Service [block-2]
+      Story: Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes. [cli-options]
+    Cause: programmatic acceptance failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+    stopped early: 3 of 7 calls · deterministic acceptance score did not improve on 2 consecutive calls
+    acceptance: 11/12 passing · baseline 1/12 · improved
+    Acceptance checks:
+      Acceptance: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+      Intent: A relative directory name and its absolute path produce the same exit status and standard output.
+      Source: FEATURE-CLI.md
+      Code: (assertion not captured)
+    Result
+      Process exit code: 1
+      Error: ValueError: expected one main package under ./cmd, found none; pass package=
+      Stderr:
+                                 ^^^^^^^^^^^^^^^
+          File &quot;/tmp/drydock-acceptance-6o20bmfz/drydock_go.py&quot;, line 100, in _main_package
+            raise ValueError(f&#x27;expected one main package under ./cmd, found {found or &quot;none&quot;}; pass package=&#x27;)
+        ValueError: expected one main package under ./cmd, found none; pass package=
+    Recovery
+      The agent disputes failing acceptance criteria; the claim is unverified.
+      Run: drydock plan verify DupFind
+        Inspect the criteria and evidence before rebuilding.
+      Run: drydock plan repair DupFind
+        Repair confirmed mechanical defects, then verify before rebuilding.
+    agent blockers:
+      - `cd52c355-fab2-56f1-8e32-a8e01d1e6175` cannot pass as
+      written, for the reason below.
+    execution: 20261224.235131.780Z-ed08e86d
+    evidence: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence/block-2.md
+
+  Next
+    The agent disputes failing acceptance criteria; the claim is unverified.
+    Run: drydock plan verify DupFind
+      Inspect the criteria and evidence before rebuilding.
+    Run: drydock plan repair DupFind
+      Repair confirmed mechanical defects, then verify before rebuilding.
+========================================================================
+
+========================================================================
+POST-LLM FAILURE  ·  build  ·  programmatic acceptance failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+========================================================================
+
+  Block &quot;Block 2 · Service&quot; [block-2] failed its acceptance criteria.
+    Story &quot;Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes.&quot; [cli-options] does not meet its own acceptance criteria:
+      - AC cd52c355-fab2-56f1-8e32-a8e01d1e6175 — A relative directory name and its absolute path produce the same exit status and standard output.
+          assertion: ValueError: expected one main package under ./cmd, found none; pass package=
+          raised at: drydock_go.py:100
+          process exit code: 1
+          error: ValueError: expected one main package under ./cmd, found none; pass package=
+          values at failure:
+            found = []
+          check stderr:
+            Traceback (most recent call last):
+  … (9 more lines truncated)
+
+  Recovery
+    The agent disputes failing acceptance criteria; the claim is
+    unverified.
+    Run: drydock plan verify DupFind
+      Inspect the criteria and evidence before rebuilding.
+    Run: drydock plan repair DupFind
+      Repair confirmed mechanical defects, then verify before rebuilding.
+
+========================================================================
+Run Failed - Next Steps
+  Target   DupFind
+  Failed   cli-options — closed/failed: programmatic acceptance failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace drydock diagnose DupFind --no-apply
+Target - committed project workspace git store</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>Recorded State</p>
+<p>&lt;pblock label=&quot;DECISIONS.json&quot; role=&quot;evidence&quot;&gt;</p>
+<pre><code>[
+  {
+    &quot;id&quot;: &quot;Q-001&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;origin&quot;: &quot;plan&quot;,
+    &quot;blueprint&quot;: &quot;ARCHITECTURE.md&quot;,
+    &quot;story&quot;: &quot;foundation&quot;,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;No persistence store&quot;,
+    &quot;description&quot;: &quot;The source describes no persistent state, so no DATABASE.md is authored and no persistence stack is selected.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;Omit DATABASE.md; the tool performs no writes and holds no state.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;Q-002&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;material&quot;,
+    &quot;origin&quot;: &quot;plan&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-MinSize.md&quot;,
+    &quot;story&quot;: &quot;min-size-filter&quot;,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Minimum size comparison&quot;,
+    &quot;description&quot;: &quot;The source defines --min-size as ignoring files smaller than the value, while the grader fixtures omit whether the zero-byte rule precedes it.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;A file is eligible when its size is at least the minimum; zero-byte files are excluded by the default minimum of 1 regardless of --min-size.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;Q-003&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;material&quot;,
+    &quot;origin&quot;: &quot;plan&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-Ordering.md&quot;,
+    &quot;story&quot;: &quot;ordering&quot;,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Path sort key&quot;,
+    &quot;description&quot;: &quot;The source requires byte-value ascending order within a group but does not define the comparison unit for relative path strings.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;Sort paths by byte-wise comparison of the relative path string as UTF-8 bytes.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;Q-004&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;material&quot;,
+    &quot;origin&quot;: &quot;plan&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-Unreadable.md&quot;,
+    &quot;story&quot;: &quot;unreadable-skip&quot;,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Unreadable files in grouping&quot;,
+    &quot;description&quot;: &quot;The source says unreadable files are skipped with a warning but does not state whether they still count toward their size group.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;Unreadable files are excluded from their size group before hashing; the remaining files are grouped normally.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;Q-005&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;origin&quot;: &quot;plan&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-CLI.md&quot;,
+    &quot;story&quot;: &quot;cli-options&quot;,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Usage error response contract&quot;,
+    &quot;description&quot;: &quot;The source defines exit code 2 for usage errors and requires empty stdout, but does not state the stderr channel or any message format.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;Exit 2 with empty stdout and a single diagnostic line on stderr; exit 1 for operational failures under the same rule.&quot;
+  }
+]</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Failure classes&quot; kind=&quot;section&quot; role=&quot;deterministic&quot;&gt; From each failed criterion&#x27;s recorded log. <code>refused</code>: the product exited with an error where success was required, so the capability is not built; only these may move. <code>mismatch</code>: the product answered and was wrong.</p>
+<ul><li>FEATURE-CLI.md [cli-relative-absolute-identical]: mismatch — </li></ul>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Story build order&quot; kind=&quot;section&quot; role=&quot;deterministic&quot;&gt; Computed block order. A criterion may move only to a story in a strictly later block.</p>
+<ul><li>block 1 · foundation · implements ARCHITECTURE.md · provides go module, cmd/dupfind main package · closed/implemented</li><li>block 2 · build-harness · implements FEATURE-BuildHarness.md · provides bin/test.sh · closed/failed</li><li>block 2 · cli-options · implements FEATURE-CLI.md · provides dupfind argument parsing, dupfind target resolution · closed/failed</li><li>block 3 · scan-walk · implements FEATURE-Scan.md · provides regular file scan · pending</li><li>block 4 · min-size-filter · implements FEATURE-MinSize.md · provides minimum size filter · pending</li><li>block 5 · unreadable-skip · implements FEATURE-Unreadable.md · provides unreadable file exclusion · pending</li><li>block 6 · size-hash-grouping · implements FEATURE-Grouping.md · provides duplicate groups · pending</li><li>block 7 · ordering · implements FEATURE-Ordering.md · provides ordered duplicate groups · pending</li><li>block 7 · path-csv-render · implements FEATURE-PathRendering.md · provides relative CSV path field · pending</li><li>block 7 · read-only-guarantee · implements FEATURE-ReadOnly.md · provides read-only file access · pending</li><li>block 7 · summary-render · implements FEATURE-Summary.md · provides dupfind summary output · pending</li><li>block 8 · listing-render · implements FEATURE-Listing.md · provides dupfind listing output · pending</li><li>block 9 · verify-full · implements VERIFICATION.md · provides full grader pass · pending</li></ul>
+<p>&lt;/pblock&gt;</p>
+<p>Amendable Files</p>
+<p>&lt;pblock label=&quot;Amendment rules&quot; kind=&quot;section&quot; role=&quot;contract&quot;&gt; Diffs must apply to these exact contents. Line numbers and context must match.<br>Amendable files: COMPASS.md, PLAN_COMPASS.md, ANALYZE_COMPASS.md, MANIFEST.md, blueprint/FEATURE-CLI.md, blueprint/FEATURE-BuildHarness.md, blueprint/ARCHITECTURE.md, blueprint/FEATURE-Scan.md, blueprint/FEATURE-MinSize.md, blueprint/FEATURE-Unreadable.md &lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;blueprint/FEATURE-CLI.md&quot; role=&quot;amendable&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/FEATURE-CLI.md&quot;&gt;</p>
+<pre><code>    1	---
+    2	drydock_blueprint_id: f84ad1e7-60f5-495f-934a-7c8bed17beaa
+    3	drydock_core_id: f84ad1e7-60f5-495f-934a-7c8bed17beaa
+    4	---
+    5	# FEATURE: CLI Options
+    6	
+    7	| Field       | Value |
+    8	|-------------|-------|
+    9	| Version     | 20261224 V1 |
+   10	| Description | Parses `--summary` and `--min-size` before a single directory argument and maps usage and target errors to exit codes. |
+   11	| Depends On  | ARCHITECTURE.md |
+   12	| Provides    | dupfind argument parsing, dupfind target resolution |
+   13	| Phase       | 1 |
+   14	
+   15	## Purpose
+   16	
+   17	Establishes the command contract. Every later feature runs only after this story has validated the
+   18	invocation.
+   19	
+   20	## Command
+   21	
+   22	```text
+   23	dupfind [--summary] [--min-size &lt;bytes&gt;] &lt;directory&gt;
+   24	```
+   25	
+   26	## Behavior
+   27	
+   28	1. Options precede the directory. `--summary` is a boolean. `--min-size` takes one value and
+   29	   defaults to `1`.
+   30	2. Any unrecognized option is a usage error (exit 2).
+   31	3. An option missing its required value is a usage error (exit 2).
+   32	4. Exactly one directory argument is required. Zero or more than one is a usage error (exit 2).
+   33	5. `--min-size` must be a positive base-10 integer. Non-integers, zero, and negative values are
+   34	   usage errors (exit 2).
+   35	6. The directory must exist and be a directory. A missing path or a regular file is an operational
+   36	   failure (exit 1).
+   37	7. A relative directory resolves against the process working directory. Relative and absolute forms
+   38	   of the same directory produce identical behavior and output.
+   39	8. Usage and operational failures write nothing to standard output and exactly one diagnostic line to
+   40	   standard error.
+   41	9. After validation succeeds, `Run` returns `0`. Downstream stories supply the output; until then a
+   42	   valid invocation writes nothing to standard output.
+   43	
+   44	## Interface
+   45	
+   46	`cli.Run(args []string, stdout, stderr io.Writer) int` uses a local `flag.FlagSet` created with
+   47	`flag.ContinueOnError`. The flag set&#x27;s output is discarded so the flag package writes no usage text;
+   48	`Run` writes the single diagnostic line itself. Only `cmd/dupfind` calls `os.Exit`.
+   49	
+   50	## Exit Codes
+   51	
+   52	| Code | Condition |
+   53	|---|---|
+   54	| 0 | Valid invocation |
+   55	| 1 | Directory missing or not a directory |
+   56	| 2 | Missing or extra arguments, unknown option, missing option value, invalid `--min-size` |
+   57	
+   58	## Programmatic Acceptance
+   59	
+   60	=== AC cli-no-directory-usage ===
+   61	Intent: Invoking dupfind with no directory argument is a usage error that writes nothing to standard output and one line to standard error.
+   62	
+   63	from drydock_go import cli_runner
+   64	
+   65	code, out, err = cli_runner()
+   66	print(out)
+   67	print(err)
+   68	assert code == 2, (code, out, err)
+   69	assert out == &quot;&quot;, out
+   70	assert len([line for line in err.splitlines() if line.strip()]) == 1, err
+   71	=== END AC cli-no-directory-usage ===
+   72	
+   73	=== AC cli-extra-arguments ===
+   74	Intent: Supplying two directory arguments is a usage error that writes nothing to standard output.
+   75	
+   76	import os
+   77	import shutil
+   78	import tempfile
+   79	
+   80	from drydock_go import cli_runner
+   81	
+   82	work = tempfile.mkdtemp()
+   83	try:
+   84	    first = os.path.join(work, &quot;first&quot;)
+   85	    second = os.path.join(work, &quot;second&quot;)
+   86	    os.mkdir(first)
+   87	    os.mkdir(second)
+   88	    code, out, err = cli_runner(first, second)
+   89	    print(out)
+   90	    print(err)
+   91	    assert code == 2, (code, out, err)
+   92	    assert out == &quot;&quot;, out
+   93	finally:
+   94	    shutil.rmtree(work)
+   95	=== END AC cli-extra-arguments ===
+   96	
+   97	=== AC cli-unknown-option ===
+   98	Intent: An unrecognized option is a usage error that writes nothing to standard output.
+   99	
+  100	import os
+  101	import shutil
+  102	import tempfile
+  103	
+  104	from drydock_go import cli_runner
+  105	
+  106	work = tempfile.mkdtemp()
+  107	try:
+  108	    target = os.path.join(work, &quot;tree&quot;)
+  109	    os.mkdir(target)
+  110	    code, out, err = cli_runner(&quot;--frobnicate&quot;, target)
+  111	    print(out)
+  112	    print(err)
+  113	    assert code == 2, (code, out, err)
+  114	    assert out == &quot;&quot;, out
+  115	finally:
+  116	    shutil.rmtree(work)
+  117	=== END AC cli-unknown-option ===
+  118	
+  119	=== AC cli-min-size-invalid ===
+  120	Intent: A non-integer, zero, or fractional --min-size value is a usage error that writes nothing to standard output.
+  121	
+  122	import os
+  123	import shutil
+  124	import tempfile
+  125	
+  126	from drydock_go import cli_runner
+  127	
+  128	work = tempfile.mkdtemp()
+  129	try:
+  130	    target = os.path.join(work, &quot;tree&quot;)
+  131	    os.mkdir(target)
+  132	    for value in [&quot;abc&quot;, &quot;0&quot;, &quot;1.5&quot;]:
+  133	        code, out, err = cli_runner(&quot;--min-size&quot;, value, target)
+  134	        print(value, out, err)
+  135	        assert code == 2, (value, code, out, err)
+  136	        assert out == &quot;&quot;, (value, out)
+  137	finally:
+  138	    shutil.rmtree(work)
+  139	=== END AC cli-min-size-invalid ===
+  140	
+  141	=== AC cli-min-size-missing-value ===
+  142	Intent: An option that requires a value but receives none is a usage error that writes nothing to standard output.
+  143	
+  144	import os
+  145	import shutil
+  146	import tempfile
+  147	
+  148	from drydock_go import cli_runner
+  149	
+  150	work = tempfile.mkdtemp()
+  151	try:
+  152	    target = os.path.join(work, &quot;tree&quot;)
+  153	    os.mkdir(target)
+  154	    code, out, err = cli_runner(target, &quot;--min-size&quot;)
+  155	    print(out)
+  156	    print(err)
+  157	    assert code == 2, (code, out, err)
+  158	    assert out == &quot;&quot;, out
+  159	finally:
+  160	    shutil.rmtree(work)
+  161	=== END AC cli-min-size-missing-value ===
+  162	
+  163	=== AC cli-valid-options-exit-zero ===
+  164	Intent: A valid --summary and --min-size combination before one existing directory exits 0.
+  165	
+  166	import os
+  167	import shutil
+  168	import tempfile
+  169	
+  170	from drydock_go import cli_runner
+  171	
+  172	work = tempfile.mkdtemp()
+  173	try:
+  174	    target = os.path.join(work, &quot;tree&quot;)
+  175	    os.mkdir(target)
+  176	    code, out, err = cli_runner(&quot;--summary&quot;, &quot;--min-size&quot;, &quot;20&quot;, target)
+  177	    print(out)
+  178	    print(err)
+  179	    assert code == 0, (code, out, err)
+  180	finally:
+  181	    shutil.rmtree(work)
+  182	=== END AC cli-valid-options-exit-zero ===
+  183	
+  184	=== AC cli-missing-target ===
+  185	Intent: A directory path that does not exist is an operational failure that writes nothing to standard output and one line to standard error.
+  186	
+  187	import os
+  188	import shutil
+  189	import tempfile
+  190	
+  191	from drydock_go import cli_runner
+  192	
+  193	work = tempfile.mkdtemp()
+  194	try:
+  195	    missing = os.path.join(work, &quot;no-such-directory&quot;)
+  196	    code, out, err = cli_runner(missing)
+  197	    print(out)
+  198	    print(err)
+  199	    assert code == 1, (code, out, err)
+  200	    assert out == &quot;&quot;, out
+  201	    assert len([line for line in err.splitlines() if line.strip()]) == 1, err
+  202	finally:
+  203	    shutil.rmtree(work)
+  204	=== END AC cli-missing-target ===
+  205	
+  206	=== AC cli-regular-file-target ===
+  207	Intent: A regular file supplied as the target is an operational failure that writes nothing to standard output and one line to standard error.
+  208	
+  209	import os
+  210	import shutil
+  211	import tempfile
+  212	
+  213	from drydock_go import cli_runner
+  214	
+  215	work = tempfile.mkdtemp()
+  216	try:
+  217	    plain = os.path.join(work, &quot;plain.txt&quot;)
+  218	    with open(plain, &quot;w&quot;) as handle:
+  219	        handle.write(&quot;x&quot;)
+  220	    code, out, err = cli_runner(plain)
+  221	    print(out)
+  222	    print(err)
+  223	    assert code == 1, (code, out, err)
+  224	    assert out == &quot;&quot;, out
+  225	    assert len([line for line in err.splitlines() if line.strip()]) == 1, err
+  226	finally:
+  227	    shutil.rmtree(work)
+  228	=== END AC cli-regular-file-target ===
+  229	
+  230	=== AC cli-relative-absolute-identical ===
+  231	Intent: A relative directory name and its absolute path produce the same exit status and standard output.
+  232	Requires: executable=go; scope=test
+  233	
+  234	import os
+  235	import shutil
+  236	import tempfile
+  237	
+  238	from drydock_go import cli_runner
+  239	
+  240	# The first call builds the executable while the working directory is still the application root.
+  241	warm_code, warm_out, warm_err = cli_runner()
+  242	assert warm_code == 2, (warm_code, warm_out, warm_err)
+  243	
+  244	work = tempfile.mkdtemp()
+  245	previous = os.getcwd()
+  246	try:
+  247	    target = os.path.join(work, &quot;tree&quot;)
+  248	    os.mkdir(target)
+  249	    os.chdir(work)
+  250	    rel_code, rel_out, rel_err = cli_runner(&quot;tree&quot;)
+  251	    print(rel_err)
+  252	    assert rel_code == 0, (rel_code, rel_out, rel_err)
+  253	    abs_code, abs_out, abs_err = cli_runner(target)
+  254	    print(abs_err)
+  255	    assert abs_code == 0, (abs_code, abs_out, abs_err)
+  256	    assert rel_out == abs_out, (rel_out, abs_out)
+  257	finally:
+  258	    os.chdir(previous)
+  259	    shutil.rmtree(work)
+  260	=== END AC cli-relative-absolute-identical ===
+  261	
+  262	## User Acceptance
+  263	
+  264	- None.
+  265	
+  266	## Guardrails
+  267	
+  268	- Usage and operational failures never write to standard output.
+  269	- `Run` never calls `os.Exit`; only `cmd/dupfind` exits the process.
+  270	- No option beyond `--summary` and `--min-size` is accepted.
+  271	- The CLI never modifies, creates, or deletes any file under the examined directory.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;blueprint/FEATURE-BuildHarness.md&quot; role=&quot;amendable&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/FEATURE-BuildHarness.md&quot;&gt;</p>
+<pre><code>    1	---
+    2	drydock_blueprint_id: a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3
+    3	drydock_core_id: a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3
+    4	---
+    5	# FEATURE: Build Harness
+    6	
+    7	| Field       | Value |
+    8	|-------------|-------|
+    9	| Version     | 20261224 V1 |
+   10	| Description | Provides the POSIX `bin/test.sh` gate that runs `go vet ./...` and `go test ./...` and the automated test suite for each rule, output form, and exit code. |
+   11	| Depends On  | ARCHITECTURE.md |
+   12	| Provides    | bin/test.sh |
+   13	| Phase       | 1 |
+   14	
+   15	## Purpose
+   16	
+   17	Supplies the single project gate for every behavioral story. The gate runs against real temporary
+   18	directories and never against fixtures that stand in for the application.
+   19	
+   20	## Behavior
+   21	
+   22	1. `bin/test.sh` is POSIX `sh`. It begins with `set -eu` and changes to the application root, which
+   23	   is the parent of its own directory, before running anything.
+   24	2. It runs `go vet ./...`, then `go test ./...`. It exits `0` only when both succeed, and any other
+   25	   status otherwise.
+   26	3. Each feature story writes the automated tests for the rules it implements, in its own package,
+   27	   using `t.TempDir()` for real directories. This story creates the runner and the harness-level
+   28	   test that confirms `bin/test.sh` returns non-zero when `go vet` fails.
+   29	4. The script does not reference `sources/run.sh`. The grader is run only by the terminal
+   30	   verification story.
+   31	
+   32	## Required Test Names
+   33	
+   34	- `TestHarnessRunnerExitsNonZeroOnVetFailure` in `internal/harness`, asserting that a copy of the
+   35	  script run against a module with a vet error returns a non-zero status.
+   36	
+   37	## Programmatic Acceptance
+   38	
+   39	=== AC harness-script-syntax ===
+   40	Intent: The harness script is valid POSIX shell syntax and is present in the application.
+   41	Requires: executable=sh; scope=test
+   42	
+   43	import subprocess
+   44	
+   45	assert __import__(&quot;os&quot;).path.isfile(&quot;bin/test.sh&quot;)
+   46	result = subprocess.run([&quot;sh&quot;, &quot;-n&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True)
+   47	print(result.stdout)
+   48	print(result.stderr)
+   49	assert result.returncode == 0
+   50	=== END AC harness-script-syntax ===
+   51	
+   52	=== AC harness-gate-passes ===
+   53	Intent: The project gate runs go vet and the automated test suite over the finished application and reports success when both pass.
+   54	Requires: executable=go; scope=test
+   55	Requires: executable=sh; scope=test
+   56	
+   57	import subprocess
+   58	
+   59	result = subprocess.run(
+   60	    [&quot;sh&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True, env={**__import__(&quot;os&quot;).environ},
+   61	)
+   62	print(result.stdout)
+   63	print(result.stderr)
+   64	assert result.returncode == 0
+   65	=== END AC harness-gate-passes ===
+   66	
+   67	=== AC harness-vet-failure-detected ===
+   68	Intent: The harness runner reports failure when go vet reports an error in the module it checks.
+   69	Requires: executable=go; scope=test
+   70	
+   71	from drydock_go import run_test
+   72	
+   73	result = run_test(&quot;./internal/harness&quot;, &quot;TestHarnessRunnerExitsNonZeroOnVetFailure&quot;)
+   74	assert result.passed, (result.status, result.stdout, result.stderr)
+   75	=== END AC harness-vet-failure-detected ===
+   76	
+   77	## User Acceptance
+   78	
+   79	- None.
+   80	
+   81	## Guardrails
+   82	
+   83	- `bin/test.sh` never modifies, deletes, or writes files under the examined directory.
+   84	- `bin/test.sh` never runs `sources/run.sh`.
+   85	- The harness never uses a vendored toolchain; it invokes the `go` found on the path.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;blueprint/ARCHITECTURE.md&quot; role=&quot;amendable&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/ARCHITECTURE.md&quot;&gt;</p>
+<pre><code>    1	---
+    2	drydock_blueprint_id: f45cc040-dc01-40ef-b148-e659ce4582b6
+    3	drydock_core_id: f45cc040-dc01-40ef-b148-e659ce4582b6
+    4	---
+    5	# ARCHITECTURE: DupFind
+    6	
+    7	| Field       | Value |
+    8	|-------------|-------|
+    9	| Version     | 20261224 V1 |
+   10	| Description | Single-binary Go command-line duplicate file finder built as a standard-library-only pipeline. |
+   11	| Depends On  | — |
+   12	| Provides    | go module, cmd/dupfind main package |
+   13	| Phase       | 1 |
+   14	
+   15	## Purpose
+   16	
+   17	Defines the module layout, package boundaries, and shared types for the DupFind pipeline. The
+   18	application is one executable: parse arguments, scan regular files, filter by size, group by size
+   19	then SHA-256, order groups, and render CSV to standard output. The tool holds no state and performs
+   20	no writes.
+   21	
+   22	## Module
+   23	
+   24	- The application root is a Go module with module path `dupfind`.
+   25	- The `go` directive is `1.22` or newer. The module has no `require` entries; the standard library
+   26	  is the only dependency.
+   27	- The executable&#x27;s main package is `./cmd/dupfind`. `go build -o &lt;path&gt; ./cmd/dupfind` from the
+   28	  application root produces the executable.
+   29	
+   30	## Packages
+   31	
+   32	| Package | Path | Owns | May access |
+   33	|---|---|---|---|
+   34	| Entry point | `cmd/dupfind` | `main`; calls `environment.Report`, then `cli.Run`, then `os.Exit` | `internal/cli`, `internal/environment` |
+   35	| Startup check | `internal/environment` | Copy of the Rigging `check_environment.go`; `Report` with no external requirements | standard library |
+   36	| CLI | `internal/cli` | Option parsing, usage and target validation, exit codes | `internal/scan`, `internal/minsize`, later output packages |
+   37	| Scan | `internal/scan` | Recursive enumeration of regular files and their sizes | file system, read-only metadata |
+   38	| Minimum size | `internal/minsize` | Size threshold filter | `internal/scan` types |
+   39	| Grouping | `internal/group` | Size-candidate selection, unreadable exclusion, SHA-256 grouping | `internal/scan`, `crypto/sha256`, file contents of size-shared files |
+   40	| Ordering | `internal/order` | Group and path ordering | `internal/group` types |
+   41	| Rendering | `internal/render` | Listing and summary CSV through `encoding/csv` | `internal/group` types |
+   42	
+   43	Only `cmd/dupfind` calls `os.Exit`. `internal/cli.Run` returns the exit code.
+   44	
+   45	## Shared Types and Signatures
+   46	
+   47	```go
+   48	// internal/cli
+   49	func Run(args []string, stdout, stderr io.Writer) int
+   50	
+   51	// internal/scan
+   52	type Entry struct {
+   53	    Path string // relative to the examined directory, slash-separated, no leading &quot;./&quot;
+   54	    Size int64  // bytes
+   55	}
+   56	func RegularFiles(root string, warn io.Writer) ([]Entry, error)
+   57	
+   58	// internal/minsize
+   59	func Filter(entries []scan.Entry, min int64) []scan.Entry
+   60	```
+   61	
+   62	`RegularFiles` returns an error only when `root` itself cannot be walked. Per-entry read problems
+   63	are written as one line to `warn` and skipped.
+   64	
+   65	## Foundation Contract
+   66	
+   67	- `source_root`: `internal/`
+   68	- `test_command`: `go test ./...`, run through `bin/test.sh`
+   69	- `environment`: the module declared in `go.mod`; no vendored toolchain
+   70	- `dependencies`: `go.mod`
+   71	
+   72	The invocation requires no external program or file, so `environment.Report` receives an empty
+   73	requirement list and never fails.
+   74	
+   75	## Data Flow
+   76	
+   77	1. `cli.Run` parses options and validates exactly one directory.
+   78	2. `scan.RegularFiles` enumerates regular files with sizes.
+   79	3. `minsize.Filter` removes files below the threshold and all zero-byte files.
+   80	4. `group` reads only files that share a size, hashes them, and forms duplicate groups.
+   81	5. `order` sorts groups and paths.
+   82	6. `render` writes the listing or summary to standard output.
+   83	
+   84	No persistence store exists. `DATABASE.md` is omitted.
+   85	
+   86	## Programmatic Acceptance
+   87	
+   88	=== AC foundation-builds ===
+   89	Intent: The application root is a Go module whose main package at ./cmd/dupfind builds into an executable using only the standard library.
+   90	Requires: executable=go; scope=test
+   91	
+   92	import os
+   93	import subprocess
+   94	import tempfile
+   95	
+   96	assert os.path.isfile(&quot;go.mod&quot;)
+   97	out_dir = tempfile.mkdtemp()
+   98	binary = os.path.join(out_dir, &quot;dupfind&quot;)
+   99	result = subprocess.run(
+  100	    [&quot;go&quot;, &quot;build&quot;, &quot;-o&quot;, binary, &quot;./cmd/dupfind&quot;],
+  101	    capture_output=True, text=True, env={**os.environ},
+  102	)
+  103	print(result.stdout)
+  104	print(result.stderr)
+  105	assert result.returncode == 0
+  106	assert os.path.isfile(binary)
+  107	=== END AC foundation-builds ===
+  108	
+  109	## User Acceptance
+  110	
+  111	- None.
+  112	
+  113	## Guardrails
+  114	
+  115	- The application never deletes, moves, creates, or modifies any file under the examined directory.
+  116	- `sources/run.sh` is never read, copied, or embedded by application code.
+  117	- No third-party module is added to `go.mod`.
+  118	- Diagnostics go to standard error only; standard output carries CSV only.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;blueprint/FEATURE-Scan.md&quot; role=&quot;amendable&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/FEATURE-Scan.md&quot;&gt;</p>
+<pre><code>    1	---
+    2	drydock_blueprint_id: f95b0fb6-b731-4f8a-80b6-c6c4419762cc
+    3	drydock_core_id: f95b0fb6-b731-4f8a-80b6-c6c4419762cc
+    4	---
+    5	# FEATURE: Regular File Scan
+    6	
+    7	| Field       | Value |
+    8	|-------------|-------|
+    9	| Version     | 20261224 V1 |
+   10	| Description | Walks the examined directory recursively, including hidden entries, and returns regular files only, never following or reporting symbolic links. |
+   11	| Depends On  | FEATURE-CLI.md |
+   12	| Provides    | regular file scan |
+   13	| Phase       | 1 |
+   14	
+   15	## Purpose
+   16	
+   17	Enumerates candidate files with their sizes. Later stories decide which files are duplicates; this
+   18	story decides only which entries are regular files.
+   19	
+   20	## Behavior
+   21	
+   22	1. The walk begins at the root and descends into every directory, including directories whose names
+   23	   begin with `.`.
+   24	2. Each entry&#x27;s type is read without following links. Only regular files are returned.
+   25	3. A symbolic link is neither followed nor reported, including a link that points to a directory.
+   26	4. Directories are descended into but never returned.
+   27	5. A directory that cannot be read produces one line on `warn` and is skipped; the walk continues.
+   28	6. Only file metadata is read here. File contents are never read.
+   29	7. Returned paths are relative to the root, slash-separated, without a leading `./`, and sorted by
+   30	   byte order of the path string so the result is deterministic.
+   31	
+   32	## Interface
+   33	
+   34	```go
+   35	package scan
+   36	
+   37	type Entry struct {
+   38	    Path string
+   39	    Size int64
+   40	}
+   41	
+   42	func RegularFiles(root string, warn io.Writer) ([]Entry, error)
+   43	```
+   44	
+   45	## Required Test Names
+   46	
+   47	- `TestRegularFilesIncludesHiddenEntries` in `internal/scan`, using a temporary tree containing a
+   48	  dot-prefixed file and a dot-prefixed directory holding a regular file.
+   49	- `TestRegularFilesSkipsSymlinks` in `internal/scan`, asserting that a link to a file and a link to a
+   50	  directory are absent from the result.
+   51	- `TestRegularFilesRelativeSlashPaths` in `internal/scan`, asserting that nested paths use `/` and
+   52	  carry no leading `./`.
+   53	
+   54	## Programmatic Acceptance
+   55	
+   56	=== AC scan-hidden-entries ===
+   57	Intent: The scan visits dot-prefixed files and directories beneath the examined root.
+   58	Requires: executable=go; scope=test
+   59	
+   60	from drydock_go import run_test
+   61	
+   62	result = run_test(&quot;./internal/scan&quot;, &quot;TestRegularFilesIncludesHiddenEntries&quot;)
+   63	assert result.passed, (result.status, result.stdout, result.stderr)
+   64	=== END AC scan-hidden-entries ===
+   65	
+   66	=== AC scan-symlinks-excluded ===
+   67	Intent: Symbolic links to files and to directories are neither followed nor reported by the scan.
+   68	Requires: executable=go; scope=test
+   69	
+   70	from drydock_go import run_test
+   71	
+   72	result = run_test(&quot;./internal/scan&quot;, &quot;TestRegularFilesSkipsSymlinks&quot;)
+   73	assert result.passed, (result.status, result.stdout, result.stderr)
+   74	=== END AC scan-symlinks-excluded ===
+   75	
+   76	=== AC scan-relative-paths ===
+   77	Intent: Returned paths are relative to the root, use forward slashes, and carry no leading dot-slash.
+   78	Requires: executable=go; scope=test
+   79	
+   80	from drydock_go import run_test
+   81	
+   82	result = run_test(&quot;./internal/scan&quot;, &quot;TestRegularFilesRelativeSlashPaths&quot;)
+   83	assert result.passed, (result.status, result.stdout, result.stderr)
+   84	=== END AC scan-relative-paths ===
+   85	
+   86	## User Acceptance
+   87	
+   88	- None.
+   89	
+   90	## Guardrails
+   91	
+   92	- The scan opens no file for writing and never removes or renames any entry.
+   93	- The scan never follows a symbolic link to any target.
+   94	- Directory read errors never abort the walk.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;blueprint/FEATURE-MinSize.md&quot; role=&quot;amendable&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/FEATURE-MinSize.md&quot;&gt;</p>
+<pre><code>    1	---
+    2	drydock_blueprint_id: 9a461953-59a6-4a80-9f60-e776603deea9
+    3	drydock_core_id: 9a461953-59a6-4a80-9f60-e776603deea9
+    4	---
+    5	# FEATURE: Minimum Size Filter
+    6	
+    7	| Field       | Value |
+    8	|-------------|-------|
+    9	| Version     | 20261224 V1 |
+   10	| Description | Removes files smaller than the minimum size, and always removes zero-byte files. |
+   11	| Depends On  | FEATURE-Scan.md |
+   12	| Provides    | minimum size filter |
+   13	| Phase       | 1 |
+   14	
+   15	## Purpose
+   16	
+   17	Applies the `--min-size` threshold to scanned entries before any file is read. Zero-byte files never
+   18	reach grouping, whatever threshold is supplied.
+   19	
+   20	## Behavior
+   21	
+   22	1. An entry is kept when its size is at least the minimum and is greater than zero.
+   23	2. The threshold is inclusive: a file whose size equals the minimum is kept.
+   24	3. A zero-byte file is removed regardless of the minimum, so `--min-size` cannot admit one.
+   25	4. Kept entries retain their input order. The filter does not sort, read contents, or change entries.
+   26	5. The CLI guarantees the minimum is a positive integer, defaulting to `1`. The filter applies the
+   27	   threshold it receives.
+   28	
+   29	## Interface
+   30	
+   31	```go
+   32	package minsize
+   33	
+   34	func Filter(entries []scan.Entry, min int64) []scan.Entry
+   35	```
+   36	
+   37	## Required Test Names
+   38	
+   39	- `TestFilterKeepsAtLeastMinimum` in `internal/minsize`, with entries below, equal to, and above the
+   40	  minimum.
+   41	- `TestFilterExcludesZeroByteFiles` in `internal/minsize`, with a zero-byte entry and a minimum of
+   42	  `1`.
+   43	
+   44	## Programmatic Acceptance
+   45	
+   46	=== AC minsize-threshold ===
+   47	Intent: Files at least the minimum size are kept and smaller files are removed, with the threshold inclusive.
+   48	Requires: executable=go; scope=test
+   49	
+   50	from drydock_go import run_test
+   51	
+   52	result = run_test(&quot;./internal/minsize&quot;, &quot;TestFilterKeepsAtLeastMinimum&quot;)
+   53	assert result.passed, (result.status, result.stdout, result.stderr)
+   54	=== END AC minsize-threshold ===
+   55	
+   56	=== AC minsize-zero-byte-excluded ===
+   57	Intent: Zero-byte files are removed by the filter, so they never appear in any group.
+   58	Requires: executable=go; scope=test
+   59	
+   60	from drydock_go import run_test
+   61	
+   62	result = run_test(&quot;./internal/minsize&quot;, &quot;TestFilterExcludesZeroByteFiles&quot;)
+   63	assert result.passed, (result.status, result.stdout, result.stderr)
+   64	=== END AC minsize-zero-byte-excluded ===
+   65	
+   66	## User Acceptance
+   67	
+   68	- None.
+   69	
+   70	## Guardrails
+   71	
+   72	- The filter never reads, writes, or removes any file.
+   73	- The filter never admits a zero-byte file.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;blueprint/FEATURE-Unreadable.md&quot; role=&quot;amendable&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/FEATURE-Unreadable.md&quot;&gt;</p>
+<pre><code>    1	---
+    2	drydock_blueprint_id: bdda6853-ecf0-4137-91dd-5427f28e2f48
+    3	drydock_core_id: bdda6853-ecf0-4137-91dd-5427f28e2f48
+    4	---
+    5	# FEATURE: Unreadable File Exclusion
+    6	
+    7	| Field       | Value |
+    8	|-------------|-------|
+    9	| Version     | 20261224 V1 |
+   10	| Description | Excludes candidate files that cannot be opened or read from their size group before hashing, writing one stderr warning line for each. |
+   11	
+   12	## Purpose
+   13	
+   14	A file that cannot be read must not stop the run, must not change the exit code, and must not take part in grouping. Its size group continues to be evaluated with the remaining files.
+   15	
+   16	## Behavior
+   17	
+   18	- Runs after the minimum size filter and before grouping.
+   19	- For each candidate, opens the file read-only and performs a one-byte read. An open error or a read error other than `io.EOF` marks the candidate unreadable.
+   20	- An unreadable candidate is removed from the set. It is never hashed and never appears in any group.
+   21	- Each unreadable candidate writes exactly one newline-terminated warning line to the supplied stderr writer.
+   22	- Readable candidates keep their input order.
+   23	- Processing continues for every other candidate. The exit code is not affected by this feature.
+   24	
+   25	## Interface
+   26	
+   27	Package `internal/readable`:
+   28	
+   29	```go
+   30	type Candidate struct {
+   31	    AbsPath string // path used for opening and hashing
+   32	    RelPath string // path relative to the examined directory, forward slashes
+   33	    Size    int64  // size in bytes
+   34	}
+   35	
+   36	// Filter returns the readable candidates in input order. Each unreadable candidate
+   37	// writes one warning line to warn.
+   38	func Filter(cs []Candidate, warn io.Writer) []Candidate
+   39	```
+   40	
+   41	## Programmatic Acceptance
+   42	
+   43	=== AC unreadable-excluded ===
+   44	Intent: A candidate whose path cannot be opened is absent from the returned set, and every readable candidate is returned in its original order.
+   45	
+   46	from drydock_go import run_test
+   47	
+   48	result = run_test(&quot;./internal/readable&quot;, &quot;TestFilterExcludesUnreadable&quot;)
+   49	print(result.stdout)
+   50	print(result.stderr)
+   51	assert result.passed, (result.status, result.stdout, result.stderr)
+   52	=== END AC unreadable-excluded ===
+   53	
+   54	=== AC unreadable-one-warning ===
+   55	Intent: Each unreadable candidate produces exactly one warning line on the warning writer, and a candidate that is readable produces none.
+   56	
+   57	from drydock_go import run_test
+   58	
+   59	result = run_test(&quot;./internal/readable&quot;, &quot;TestFilterWritesOneWarningPerUnreadable&quot;)
+   60	print(result.stdout)
+   61	print(result.stderr)
+   62	assert result.passed, (result.status, result.stdout, result.stderr)
+   63	=== END AC unreadable-one-warning ===
+   64	
+   65	## User Acceptance
+   66	
+   67	- None.
+   68	
+   69	## Guardrails
+   70	
+   71	- Standard library only.
+   72	- Open files read-only. Never create, modify, delete, or move any file.
+   73	- Do not read `sources/run.sh` and do not hardcode any path, digest, or total.
+   74	- Warning text is diagnostic and is never compared by any criterion.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;COMPASS.md&quot; role=&quot;amendable&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/COMPASS.md&quot;&gt;</p>
+<pre><code>    1	# COMPASS: DupFind
+    2	
+    3	## Compass
+    4	
+    5	Build a command-line duplicate file finder, the Go executable `./cmd/dupfind`, as described in
+    6	`sources/INSTRUCTIONS.md`. It walks a directory, groups regular files by size and then by SHA-256
+    7	digest, and reports each duplicate group or a one-row summary of the space that removing the
+    8	copies would recover.
+    9	
+   10	Correctness is measured by `sources/run.sh`: it builds the executable with `go build` and makes
+   11	15 checks of exit code and standard output against a fixed directory tree. The goal is every check
+   12	passing.
+   13	
+   14	## Constraints
+   15	
+   16	- Implement in Go 1.22 or newer with the standard library only. No third-party modules.
+   17	- The application root is a Go module; the executable&#x27;s main package is `./cmd/dupfind`.
+   18	- Read a file&#x27;s contents only when another file has the same size.
+   19	- Write CSV with `encoding/csv`; diagnostics go to standard error and are never compared.
+   20	
+   21	## Guardrails
+   22	
+   23	- Do not modify, rewrite, regenerate, or substitute `sources/run.sh`.
+   24	- Do not read `sources/run.sh` from application code, and do not hardcode a digest, a path, or a
+   25	  total. Every value is computed from the directory examined.
+   26	- Never delete, move, or write a file under the directory examined.
+   27	
+   28	## Verification Protocol
+   29	
+   30	| Story kind | Command | Asserts |
+   31	|---|---|---|
+   32	| Every behavioral story | `sh bin/test.sh` | exit `0` |
+   33	| Terminal story (once, last) | `sh sources/run.sh` | exit `0` |
+   34	
+   35	&lt;!-- drydock:build-write-guardrail:start --&gt;
+   36	## Build Write Guardrail
+   37	
+   38	- Authorized build directory: `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/build/DupFind`
+   39	- Authorized Target directory: `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind`
+   40	- Build agents have permission to create, modify, and remove files required by the active build block inside these authorized directories.
+   41	- No path outside these authorized directories may be modified.
+   42	- Protected Drydock artifacts:
+   43	  - `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/`
+   44	  - `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/MANIFEST.md`
+   45	  - `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/COMPASS.md`
+   46	  - `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/QuarterDeck/`
+   47	  - `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence/`
+   48	&lt;!-- drydock:build-write-guardrail:end --&gt;</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;PLAN_COMPASS.md&quot; role=&quot;amendable&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/PLAN_COMPASS.md&quot;&gt;</p>
+<pre><code>    1	# Plan Compass</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;ANALYZE_COMPASS.md&quot; role=&quot;amendable&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/ANALYZE_COMPASS.md&quot;&gt;</p>
+<pre><code>    1	# Analyze Compass</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;MANIFEST.md&quot; role=&quot;amendable&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/MANIFEST.md&quot;&gt;</p>
+<pre><code>    1	# MANIFEST: DupFind
+    2	updated:     2026-12-24T23:47:15+00:00
+    3	state:       approved
+    4	blocks:      9
+    5	
+    6	applied_specs: |
+    7	  ARCHITECTURE.md sha256=8a3cbac64420324fe0262c36e2d60942ca976c38c8a480925910040eedf7674d commit=50daf65ec56a314012cdb05f2bc69d376b72a64a applied_by=block-1 applied_at=2026-12-24T23:48:37+00:00 build_sha256=7e39ad4b21405ef1ea89e12d5048be2e76e1e00ba26bddb254ece7960257ffe0
+    8	
+    9	## story 1: Establish the Go module and the cmd/dupfind main package skeleton.
+   10	id:           foundation
+   11	finding: ADVISORY: implemented, not verified — no governed acceptance command covers this story. Declare one in ACCEPTANCE.json to gate it.
+   12	evidence: evidence/block-1.md
+   13	summary:      Establish the Go module and the cmd/dupfind main package skeleton.
+   14	type:         foundational
+   15	kind:         capability
+   16	phase:        1
+   17	block:        1
+   18	implements:   ARCHITECTURE.md
+   19	instructions: |
+   20	  Create the root go.mod (Go 1.22 or newer, standard library only) and the cmd/dupfind main package that builds with go build.
+   21	stack:        go.md, common.md
+   22	stack_mode:   builder
+   23	size:         13394
+   24	provides:     go module, cmd/dupfind main package
+   25	acceptance:   yes
+   26	state: closed/implemented
+   27	
+   28	## story 2: Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes.
+   29	id: cli-options
+   30	finding: programmatic acceptance failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175: ValueError: expected one main package under ./cmd, found none; pass package=
+   31	evidence: evidence/block-2.md
+   32	summary: Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes.
+   33	type: service
+   34	kind: capability
+   35	phase: 1
+   36	block: 2
+   37	implements: FEATURE-CLI.md
+   38	covers: CLI-001, CLI-002, CLI-003, CLI-004, CLI-005
+   39	accepts: st-007
+   40	context: ARCHITECTURE_compact.md
+   41	stack: go.md
+   42	stack_mode: consumer
+   43	size: 9415
+   44	provides: dupfind argument parsing, dupfind target resolution
+   45	instructions: Implement option parsing, exactly-one-directory validation, positive-integer --min-size validation, missing or non-directory target exit 1, and relative-to-absolute target resolution.
+   46	acceptance: yes
+   47	depends: foundation
+   48	state: closed/failed
+   49	
+   50	## story 3: Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code.
+   51	id: build-harness
+   52	finding: step block-2 failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+   53	evidence: evidence/block-2.md
+   54	summary: Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code.
+   55	type: service
+   56	kind: test harness
+   57	phase: 1
+   58	block: 2
+   59	implements: FEATURE-BuildHarness.md
+   60	covers: BLD-001, BLD-002, BLD-003
+   61	accepts: st-002, st-003
+   62	context: ARCHITECTURE_compact.md
+   63	stack: go.md, common.md
+   64	stack_mode: consumer
+   65	size: 9178
+   66	provides: bin/test.sh
+   67	instructions: Write the POSIX bin/test.sh that exits zero only when go vet ./... and go test ./... both pass, and cover each rule with tests on real temporary directories.
+   68	acceptance: yes
+   69	depends: foundation
+   70	state: closed/failed
+   71	
+   72	## story 4: Walk the target directory recursively, including hidden entries, considering regular files only and never following or reporting symbolic links.
+   73	id: scan-walk
+   74	summary: Walk the target directory recursively, including hidden entries, considering regular files only and never following or reporting symbolic links.
+   75	type: service
+   76	kind: capability
+   77	phase: 1
+   78	block: 3
+   79	implements: FEATURE-Scan.md
+   80	covers: DUP-001
+   81	accepts: st-005
+   82	context: ARCHITECTURE_compact.md
+   83	stack: go.md
+   84	stack_mode: consumer
+   85	size: 7583
+   86	provides: regular file scan
+   87	consumes: dupfind argument parsing
+   88	instructions: Walk the directory tree recursively, include dot-prefixed names, and skip symbolic links without following them.
+   89	acceptance: yes
+   90	depends: cli-options
+   91	state: pending
+   92	
+   93	## story 5: Exclude files smaller than the minimum size, so zero-byte files are never reported.
+   94	id: min-size-filter
+   95	summary: Exclude files smaller than the minimum size, so zero-byte files are never reported.
+   96	type: service
+   97	kind: capability
+   98	phase: 1
+   99	block: 4
+  100	implements: FEATURE-MinSize.md
+  101	covers: DUP-002
+  102	accepts: st-005
+  103	context: ARCHITECTURE_compact.md
+  104	stack: go.md
+  105	stack_mode: consumer
+  106	size: 7206
+  107	provides: minimum size filter
+  108	consumes: regular file scan
+  109	instructions: Keep files whose size is at least the minimum; the default minimum is 1 byte so zero-byte files are always excluded.
+  110	acceptance: yes
+  111	depends: scan-walk
+  112	state: pending
+  113	
+  114	## story 6: Skip unreadable files before hashing with one stderr warning line, without changing the exit code.
+  115	id: unreadable-skip
+  116	summary: Skip unreadable files before hashing with one stderr warning line, without changing the exit code.
+  117	type: service
+  118	kind: capability
+  119	phase: 1
+  120	block: 5
+  121	implements: FEATURE-Unreadable.md
+  122	covers: DUP-004
+  123	context: ARCHITECTURE_compact.md
+  124	stack: go.md
+  125	stack_mode: consumer
+  126	size: 7439
+  127	provides: unreadable file exclusion
+  128	consumes: minimum size filter
+  129	instructions: When a candidate file cannot be opened or read, write one warning line to stderr, exclude it from its size group, and continue processing.
+  130	acceptance: yes
+  131	depends: min-size-filter
+  132	state: pending
+  133	
+  134	## story 7: Group candidate files by size, read only files that share a size, and group them by SHA-256 digest into duplicate groups.
+  135	id: size-hash-grouping
+  136	summary: Group candidate files by size, read only files that share a size, and group them by SHA-256 digest into duplicate groups.
+  137	type: service
+  138	kind: capability
+  139	phase: 1
+  140	block: 6
+  141	implements: FEATURE-Grouping.md
+  142	covers: DUP-003
+  143	accepts: st-004
+  144	context: ARCHITECTURE_compact.md
+  145	stack: go.md
+  146	stack_mode: consumer
+  147	size: 7480
+  148	provides: duplicate groups
+  149	consumes: minimum size filter, unreadable file exclusion
+  150	instructions: Read a file&#x27;s contents only when another file has the same size; a group is two or more files with identical size and SHA-256 digest.
+  151	acceptance: yes
+  152	depends: min-size-filter, unreadable-skip
+  153	state: pending
+  154	
+  155	## story 8: Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value.
+  156	id: ordering
+  157	summary: Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value.
+  158	type: service
+  159	kind: capability
+  160	phase: 1
+  161	block: 7
+  162	implements: FEATURE-Ordering.md
+  163	covers: LST-002
+  164	accepts: st-004
+  165	context: ARCHITECTURE_compact.md
+  166	stack: go.md
+  167	stack_mode: consumer
+  168	size: 7251
+  169	provides: ordered duplicate groups
+  170	consumes: duplicate groups
+  171	instructions: Sort groups by reclaimable bytes (size times files minus one) descending, then digest ascending; number groups from 1 in that order.
+  172	acceptance: yes
+  173	depends: size-hash-grouping
+  174	state: pending
+  175	
+  176	## story 9: Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting.
+  177	id: path-csv-render
+  178	summary: Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting.
+  179	type: service
+  180	kind: capability
+  181	phase: 1
+  182	block: 7
+  183	implements: FEATURE-PathRendering.md
+  184	covers: LST-003
+  185	context: ARCHITECTURE_compact.md
+  186	stack: go.md
+  187	stack_mode: consumer
+  188	size: 7213
+  189	provides: relative CSV path field
+  190	consumes: duplicate groups
+  191	instructions: Quote fields containing commas, double quotes, or newlines using encoding/csv.
+  192	acceptance: yes
+  193	depends: size-hash-grouping
+  194	state: pending
+  195	
+  196	## story 10: Open examined files read-only and never create, modify, delete, or move any file under the target directory.
+  197	id: read-only-guarantee
+  198	summary: Open examined files read-only and never create, modify, delete, or move any file under the target directory.
+  199	type: service
+  200	kind: capability
+  201	phase: 1
+  202	block: 7
+  203	implements: FEATURE-ReadOnly.md
+  204	covers: RO-001
+  205	accepts: st-008
+  206	context: ARCHITECTURE_compact.md
+  207	stack: go.md
+  208	stack_mode: consumer
+  209	size: 8493
+  210	provides: read-only file access
+  211	consumes: regular file scan
+  212	instructions: Open every examined file with os.Open or equivalent read-only access and perform no write operations under the target.
+  213	acceptance: yes
+  214	depends: size-hash-grouping
+  215	state: pending
+  216	
+  217	## story 11: Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none.
+  218	id: summary-render
+  219	summary: Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none.
+  220	type: service
+  221	kind: capability
+  222	phase: 1
+  223	block: 7
+  224	implements: FEATURE-Summary.md
+  225	covers: SUM-001, SUM-002
+  226	accepts: st-006
+  227	context: ARCHITECTURE_compact.md
+  228	stack: go.md
+  229	stack_mode: consumer
+  230	size: 9298
+  231	provides: dupfind summary output
+  232	consumes: duplicate groups, dupfind argument parsing
+  233	instructions: With --summary, write one data row totalling duplicate_files and reclaimable_bytes from the listing groups.
+  234	acceptance: yes
+  235	depends: size-hash-grouping, cli-options
+  236	state: pending
+  237	
+  238	## story 12: Emit the CSV listing with header group,size,sha256,path, one row per file, and header only when no duplicates exist.
+  239	id: listing-render
+  240	summary: Emit the CSV listing with header group,size,sha256,path, one row per file, and header only when no duplicates exist.
+  241	type: service
+  242	kind: capability
+  243	phase: 1
+  244	block: 8
+  245	implements: FEATURE-Listing.md
+  246	covers: LST-001, LST-004
+  247	accepts: st-004
+  248	context: ARCHITECTURE_compact.md
+  249	stack: go.md
+  250	stack_mode: consumer
+  251	size: 8001
+  252	provides: dupfind listing output
+  253	consumes: ordered duplicate groups, relative CSV path field, dupfind argument parsing
+  254	instructions: Write LF-terminated CSV to stdout using encoding/csv with header group,size,sha256,path.
+  255	acceptance: yes
+  256	depends: ordering, path-csv-render, cli-options
+  257	state: pending
+  258	
+  259	## story 13: Terminal verification that the supplied grader sh sources/run.sh passes on the finished application.
+  260	id:           verify-full
+  261	summary:      Terminal verification that the supplied grader sh sources/run.sh passes on the finished application.
+  262	type:         feature
+  263	kind:         test harness
+  264	phase:        1
+  265	block:        9
+  266	implements:   VERIFICATION.md
+  267	accepts:      st-001
+  268	instructions: |
+  269	  Run sh sources/run.sh from the application root with Suite: full and require exit 0.
+  270	stack:        go.md, common.md
+  271	stack_mode:   consumer
+  272	size:         6884
+  273	provides:     full grader pass
+  274	consumes:     dupfind listing output, dupfind summary output, dupfind argument parsing, bin/test.sh
+  275	depends:      build-harness, listing-render, summary-render, read-only-guarantee, unreadable-skip
+  276	acceptance:   yes
+  277	state:        pending</code></pre>
+<p>&lt;/pblock&gt;</p></article>
+</main>
+</body>
+</html>

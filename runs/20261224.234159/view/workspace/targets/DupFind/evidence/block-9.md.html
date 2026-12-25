@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/evidence/block-9.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/evidence/block-9.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/evidence/block-9.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 9 · Feature (block-9)</h1>
+<ul><li>block type: block</li><li>date: 2026-12-24</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 6930</li><li>execution id: -</li></ul>
+<h2>Stories built</h2>
+<ul><li>Terminal verification that the supplied grader sh sources/run.sh passes on the finished application. (verify-full) [story]</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: go_compact.md (SP 3628)</li><li>compass: COMPASS.md (SP 963)</li><li>implements: VERIFICATION.md (SP 653)</li><li>stack: common_compact.md (SP 1653)</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>GREEN (prepassed): cd360d93-747c-5253-8ed3-0436ab68847a (VERIFICATION.md)</li></ul>
+<p>intent: The finished application passes every check of the supplied grader when the grader is run from the application root. return code: 0 stdout:<br>PASS A1: dupfind tree<br>PASS A2: dupfind /tmp/tmp.axLQ8CIxPv/tree<br>PASS B1: dupfind --summary tree<br>PASS C1: dupfind --min-size 20 tree<br>PASS C2: dupfind --summary --min-size 20 tree<br>PASS C3: dupfind --min-size 200 tree<br>PASS D1: dupfind tree/unique<br>PASS D2: dupfind --summary tree/empty<br>PASS E1: dupfind tree/no-such-directory<br>PASS E2: dupfind tree/env.bak<br>PASS U1: dupfind<br>PASS U2: dupfind tree tree/a<br>PASS U3: dupfind --min-size abc tree<br>PASS U4: dupfind --min-size 0 tree<br>PASS U5: dupfind --frobnicate tree<br>DupFind: 15 passed, 0 failed (of 15)</p>
+<ul><li>GREEN (prepassed): b98237f9-cc1a-58c8-bc1e-c94561935a67 (VERIFICATION.md)</li></ul>
+<p>intent: The application&#x27;s own test script runs go vet and the automated test suite and both pass. return code: 0 stdout: timestamp: 2026-12-24 19:00:38 arguments: working directory: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/build/.drydock-candidates/6c0b5848-3103-4866-b896-a0c3bb8504a0/824ece37-bcf5-4d27-8774-cfb6498e9ed1/application</p>
+<ul><li>go vet ./...</li></ul>
+<p>PASS: go vet ./...</p>
+<ul><li>go test ./...</li></ul>
+<p>?   	dupfind/cmd/dupfind	[no test files] ok  	dupfind/internal/cli	0.010s ?   	dupfind/internal/environment	[no test files] ok  	dupfind/internal/group	0.008s ok  	dupfind/internal/harness	(cached) ok  	dupfind/internal/minsize	0.001s ok  	dupfind/internal/order	0.001s ok  	dupfind/internal/pathrender	0.004s ok  	dupfind/internal/readable	0.003s ok  	dupfind/internal/render	0.001s ok  	dupfind/internal/scan	0.005s<br>PASS: go test ./... completed: go vet and go test passed</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: cd360d93-747c-5253-8ed3-0436ab68847a (VERIFICATION.md)</li></ul>
+<p>intent: The finished application passes every check of the supplied grader when the grader is run from the application root. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not requested return code: 0 stdout:<br>PASS A1: dupfind tree<br>PASS A2: dupfind /tmp/tmp.HDv7BkN4oF/tree<br>PASS B1: dupfind --summary tree<br>PASS C1: dupfind --min-size 20 tree<br>PASS C2: dupfind --summary --min-size 20 tree<br>PASS C3: dupfind --min-size 200 tree<br>PASS D1: dupfind tree/unique<br>PASS D2: dupfind --summary tree/empty<br>PASS E1: dupfind tree/no-such-directory<br>PASS E2: dupfind tree/env.bak<br>PASS U1: dupfind<br>PASS U2: dupfind tree tree/a<br>PASS U3: dupfind --min-size abc tree<br>PASS U4: dupfind --min-size 0 tree<br>PASS U5: dupfind --frobnicate tree<br>DupFind: 15 passed, 0 failed (of 15)</p>
+<ul><li>PASS: b98237f9-cc1a-58c8-bc1e-c94561935a67 (VERIFICATION.md)</li></ul>
+<p>intent: The application&#x27;s own test script runs go vet and the automated test suite and both pass. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not requested return code: 0 stdout: timestamp: 2026-12-24 19:00:41 arguments: working directory: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/build/.drydock-candidates/6c0b5848-3103-4866-b896-a0c3bb8504a0/824ece37-bcf5-4d27-8774-cfb6498e9ed1/application</p>
+<ul><li>go vet ./...</li></ul>
+<p>PASS: go vet ./...</p>
+<ul><li>go test ./...</li></ul>
+<p>?   	dupfind/cmd/dupfind	[no test files] ok  	dupfind/internal/cli	(cached) ?   	dupfind/internal/environment	[no test files] ok  	dupfind/internal/group	(cached) ok  	dupfind/internal/harness	(cached) ok  	dupfind/internal/minsize	(cached) ok  	dupfind/internal/order	(cached) ok  	dupfind/internal/pathrender	(cached) ok  	dupfind/internal/readable	(cached) ok  	dupfind/internal/render	(cached) ok  	dupfind/internal/scan	(cached)<br>PASS: go test ./... completed: go vet and go test passed</p>
+<h2>Build summary</h2>
+<p>(no summary returned)</p></article>
+</main>
+</body>
+</html>

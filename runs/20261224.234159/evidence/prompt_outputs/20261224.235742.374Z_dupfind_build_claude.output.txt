@@ -1,0 +1,33 @@
+I'll start by inspecting the build directory and the existing files.The spec depends on `readable.Candidate`, so I need to read that package and the test harness before writing `internal/group`.The `readable.Candidate` type matches the spec. `cli.go` is not part of this block, so I'll implement only `internal/group`: the package code, a test file that covers the two declared acceptance tests, and extra tests for the edge cases.Next, the tests. The two declared acceptance tests come first, then edge-case tests. The oracle is the digest computed independently with `crypto/sha256` and the group structure read back from the return value.Now I'll run the gofmt, vet, and test checks on the new package, and the existing packages too, to confirm nothing else broke.The `internal/group` package is in place and its tests pass.
+
+Both declared acceptance tests are present and pass: `TestDuplicatesRequireSameSizeAndDigest` and `TestUniqueSizeIsNeverHashed`. The full project suite is also green.
+
+Checks I ran, all in the build directory:
+- `gofmt -l ./internal/group`: no output, so formatting is clean.
+- `go vet ./...`: clean.
+- `go test -race -count=1 -v ./internal/group`: 15 tests, all PASS.
+- `go test -count=1 ./...`: every package passes.
+
+The package groups candidates by `Size`, hashes only sizes shared by two or more files, and keeps digests shared by two or more files. Files are opened read-only, and the test oracle computes digests independently with `crypto/sha256`.
+
+<blueprint-decisions>
+[{"spec":"FEATURE-Grouping.md","severity":"Low","subject":"Hasher failure handling in Duplicates","decision":"The Duplicates signature has no diagnostic writer, and the spec does not say what happens when the hasher returns an error. I left a file whose hash fails out of every group, so a group forms only from files that hashed successfully. The readable feature already filters unreadable files upstream, so this path should be rare. Is silent exclusion acceptable, or should a warning be surfaced through the interface on replan?"}]
+</blueprint-decisions>
+
+FILES CHANGED:
+- internal/group/group.go
+- internal/group/group_test.go
+
+I did not run `git add` or `git commit`.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- internal/group/group.go
+- internal/group/group_test.go
+
+SUMMARY:
+Implemented `internal/group` per FEATURE-Grouping.md: `Hasher`, `Group`, `SHA256File` (crypto/sha256 and encoding/hex, read-only), and `Duplicates(cs []readable.Candidate, hash Hasher) []Group`. Duplicates partition by size, skip unique sizes without hashing, group by digest within each size bucket, and keep groups of two or more. Output is ordered by size then digest, with paths in input order. The 15 tests include both declared acceptance tests and cover empty and single inputs, multiple groups, input-order paths, hash-failure exclusion, unchanged files, and determinism. gofmt, go vet, go test -race, and go test ./... all pass.
+
+BLOCKERS:
+- None.

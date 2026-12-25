@@ -1,0 +1,19 @@
+timestamp: 2026-12-24 19:01:02
+arguments: 
+working directory: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/build/DupFind
++ go vet ./...
+PASS: go vet ./...
++ go test ./...
+?   	dupfind/cmd/dupfind	[no test files]
+ok  	dupfind/internal/cli	0.010s
+?   	dupfind/internal/environment	[no test files]
+ok  	dupfind/internal/group	0.011s
+ok  	dupfind/internal/harness	1.563s
+ok  	dupfind/internal/minsize	0.003s
+ok  	dupfind/internal/order	0.002s
+ok  	dupfind/internal/pathrender	0.003s
+ok  	dupfind/internal/readable	0.003s
+ok  	dupfind/internal/render	0.001s
+ok  	dupfind/internal/scan	0.005s
+PASS: go test ./...
+completed: go vet and go test passed

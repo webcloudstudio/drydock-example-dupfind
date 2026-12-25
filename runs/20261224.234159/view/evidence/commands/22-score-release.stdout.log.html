@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/22-score-release.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/22-score-release.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/22-score-release.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-24 19:00:57 EST  Calling CLAUDE/haiku (score release)...
+  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+
+DupFind: PASSED — 8 of 8
+
+  st-001  MET       [&quot;sh&quot;, &quot;sources/run.sh&quot;] exited 0; governed_gate full: PASS, return_code 0, stdout &#x27;DupFind: 15 passed, 0 failed (of 15)&#x27;; sources/run.sh:117-119 ends with `[ &quot;$FAILED&quot; -eq 0 ]`
+  st-002  MET       bin/test.sh is `#!/bin/sh` with `set -eu` and uses only POSIX constructs (sh functions, `$(...)`, tee, rm -f); ran `sh bin/test.sh`: &#x27;PASS: go vet ./...&#x27;, &#x27;PASS: go test ./...&#x27;, &#x27;completed: go vet and go test passed&#x27;, rc=0; all internal packages reported ok; cmd/dupfind has no test files
+  st-003  MET       go.mod: `module dupfind`, `go 1.22`; go build -o &lt;tmp&gt;/dupfind ./cmd/dupfind returned success; import scan of cmd/ and internal/ non-test files shows only stdlib packages (encoding/csv, crypto/sha256, encoding/hex, flag, io/fs, os/exec, etc.) plus internal dupfind/* packages
+  st-004  MET       governed gate A1/A2 pinned PASS: groups 1..5 ordered 1000, 128, 34, 18, 6 reclaimable bytes with paths sorted (e.g. &#x27;music/song,live.mp3&#x27; before &#x27;music/song.mp3&#x27;); probe in .drydock-probe/t: `dupfind t` listed &#x27;real/B.txt&#x27;, &#x27;real/a.txt&#x27;, &#x27;real/sub/z.txt&#x27;, &#x27;x.txt&#x27; — uppercase &#x27;B&#x27; sorts before lowercase &#x27;a&#x27; as byte order requires; internal/order/order.go:21-33 sorts by reclaimable desc, then Digest asc; internal/group/group.go:58-80 groups only identical size+SHA-256 with ≥2 paths
+  st-005  MET       governed gate A1 pinned PASS: empty/one and empty/two absent, notes/report-link.txt (symlink to a/report.txt) absent from the 3-member group, so the link is not counted; probe: `dupfind t` with t/linkfile.txt -&gt; real/a.txt, t/linkdir -&gt; real/, and t/tie/xlink.txt -&gt; x.txt produced no rows for any link, and the linkdir/ tree was not descended; internal/scan/scan.go:55-60 skips non-regular DirEntry types without following; internal/minsize/minsize.go:14 drops Size==0
+  st-006  MET       governed gate B1, C2, D2 pinned PASS: `--summary tree` -&gt; 5,6,1177; `--summary --min-size 20 tree` -&gt; 2,2,1128; empty tree -&gt; 0,0,0; probe: `dupfind t` listing had 4 rows in one group of 5 bytes; `--summary t` returned 1,3,15 (3 extra files × 5 bytes); internal/render/render.go:13-25 Totals computes from the same groups passed to Listing
+  st-007  MET       governed gate E1, E2 (exit 1) and U1–U5 (exit 2) pinned PASS, each with want-empty stdout; probe: `dupfind t/x.txt` -&gt; &#x27;dupfind: target: &quot;t/x.txt&quot; is not a directory&#x27;, rc=1; `dupfind nosuch` -&gt; &#x27;cannot access ... no such file or directory&#x27;, rc=1; internal/cli/cli.go:31-44 maps usage errors to exit 2 and target errors to exit 1, writing only to stderr
+  st-008  MET       grep for os.Create/Remove/RemoveAll/Rename/WriteFile/Mkdir/Chmod/OpenFile/Symlink/O_CREATE found no matches in non-test code; only os.Open calls exist: internal/group/group.go:31 (SHA256File, read-only) and internal/readable/readable.go:42 (one-byte probe); probe run over a tree with an unreadable file: the tool warned and skipped it without modifying the tree (the probe&#x27;s own files were the only changes)
+
+Scorecard: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/SCORECARD.md
+Evidence: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence/score-release.json
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

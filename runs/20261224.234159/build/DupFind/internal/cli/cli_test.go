@@ -2,6 +2,9 @@ package cli
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/csv"
+	"encoding/hex"
 	"os"
 	"path/filepath"
 	"strings"
@@ -94,12 +97,113 @@ func TestRunValidOptionCombinationsExitZero(t *testing.T) {
 	}
 }
 
-func TestRunValidInvocationWritesNothingToStdout(t *testing.T) {
+func TestRunEmptyTreeSummaryIsHeaderAndZeroRow(t *testing.T) {
 	dir := makeDir(t, t.TempDir(), "tree")
-	_, out, _ := runCLI(t, "--summary", "--min-size", "20", dir)
-	if out != "" {
-		t.Fatalf("stdout = %q, want empty until downstream stories supply output", out)
+	code, out, _ := runCLI(t, "--summary", "--min-size", "20", dir)
+	if code != 0 {
+		t.Fatalf("exit code = %d, want 0", code)
 	}
+	want := "groups,duplicate_files,reclaimable_bytes\n0,0,0\n"
+	if out != want {
+		t.Fatalf("stdout = %q, want %q", out, want)
+	}
+}
+
+func TestRunListingWritesHeaderOnlyWhenNoDuplicates(t *testing.T) {
+	dir := makeDir(t, t.TempDir(), "tree")
+	makeFile(t, dir, "solo.txt")
+	code, out, _ := runCLI(t, dir)
+	if code != 0 {
+		t.Fatalf("exit code = %d, want 0", code)
+	}
+	if want := "group,size,sha256,path\n"; out != want {
+		t.Fatalf("stdout = %q, want %q", out, want)
+	}
+}
+
+func TestRunListingReportsDuplicateGroupRows(t *testing.T) {
+	dir := makeDir(t, t.TempDir(), "tree")
+	for _, name := range []string{"a.txt", "b.txt"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte("same"), 0o644); err != nil {
+			t.Fatalf("write %s: %v", name, err)
+		}
+	}
+	code, out, _ := runCLI(t, dir)
+	if code != 0 {
+		t.Fatalf("exit code = %d, want 0", code)
+	}
+	sum := sha256.Sum256([]byte("same"))
+	wantDigest := hex.EncodeToString(sum[:])
+	rows, err := csv.NewReader(strings.NewReader(out)).ReadAll()
+	if err != nil {
+		t.Fatalf("stdout is not CSV: %v (%q)", err, out)
+	}
+	want := [][]string{
+		{"group", "size", "sha256", "path"},
+		{"1", "4", wantDigest, "a.txt"},
+		{"1", "4", wantDigest, "b.txt"},
+	}
+	if len(rows) != len(want) {
+		t.Fatalf("rows = %v, want %v", rows, want)
+	}
+	for i := range want {
+		for j := range want[i] {
+			if rows[i][j] != want[i][j] {
+				t.Fatalf("row %d field %d = %q, want %q", i, j, rows[i][j], want[i][j])
+			}
+		}
+	}
+}
+
+func TestRunLeavesExaminedTreeUnchanged(t *testing.T) {
+	dir := makeDir(t, t.TempDir(), "tree")
+	for _, name := range []string{"a.txt", "b.txt"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte("same"), 0o644); err != nil {
+			t.Fatalf("write %s: %v", name, err)
+		}
+	}
+	before := readTree(t, dir)
+	if code, _, _ := runCLI(t, dir); code != 0 {
+		t.Fatalf("listing exit code = %d, want 0", code)
+	}
+	if code, _, _ := runCLI(t, "--summary", dir); code != 0 {
+		t.Fatalf("summary exit code = %d, want 0", code)
+	}
+	after := readTree(t, dir)
+	if len(before) != len(after) {
+		t.Fatalf("tree changed: before %v, after %v", before, after)
+	}
+	for path, content := range before {
+		if got, ok := after[path]; !ok || got != content {
+			t.Fatalf("entry %q changed: before %q, after %q (present %v)", path, content, got, ok)
+		}
+	}
+}
+
+// readTree maps each entry under dir to its contents, or to "<dir>" for directories.
+func readTree(t *testing.T, dir string) map[string]string {
+	t.Helper()
+	out := map[string]string{}
+	err := filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, _ := filepath.Rel(dir, path)
+		if d.IsDir() {
+			out[rel] = "<dir>"
+			return nil
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		out[rel] = string(data)
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("read tree %s: %v", dir, err)
+	}
+	return out
 }
 
 func TestParseSummaryAndMinSizeAreRecorded(t *testing.T) {

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/DupFind/bin/test.sh</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/DupFind/bin/test.sh</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/DupFind/bin/test.sh">Raw file</a></div></header>
+<article class="doc"><pre>#!/bin/sh
+# CommandCenter Operation
+# Name: Test
+# Type: batch
+#
+# Project gate: runs `go vet ./...` then `go test ./...` from the application root.
+# Exits 0 only when both succeed; any other status is returned unchanged.
+# Output is teed to the console and to data/logs/test_&lt;timestamp&gt;.log.
+set -eu
+
+SCRIPT_DIR=$(cd &quot;$(dirname &quot;$0&quot;)&quot; &amp;&amp; pwd)
+ROOT=$(cd &quot;$SCRIPT_DIR/..&quot; &amp;&amp; pwd)
+cd &quot;$ROOT&quot;
+
+LOG_DIR=&quot;$ROOT/data/logs&quot;
+mkdir -p &quot;$LOG_DIR&quot;
+LOG=&quot;$LOG_DIR/test_$(date +%Y-%m-%d_%H%M%S).log&quot;
+STEP_OUT=&quot;$LOG_DIR/.test-step.$$&quot;
+
+{
+    echo &quot;timestamp: $(date &#x27;+%Y-%m-%d %H:%M:%S&#x27;)&quot;
+    echo &quot;arguments: $*&quot;
+    echo &quot;working directory: $ROOT&quot;
+} | tee -a &quot;$LOG&quot;
+
+run_step() {
+    echo &quot;+ $*&quot; | tee -a &quot;$LOG&quot;
+    if &quot;$@&quot; &gt; &quot;$STEP_OUT&quot; 2&gt;&amp;1; then
+        rc=0
+    else
+        rc=$?
+    fi
+    tee -a &quot;$LOG&quot; &lt; &quot;$STEP_OUT&quot;
+    rm -f &quot;$STEP_OUT&quot;
+    if [ &quot;$rc&quot; -ne 0 ]; then
+        echo &quot;FAIL (exit $rc): $*&quot; | tee -a &quot;$LOG&quot;
+        exit &quot;$rc&quot;
+    fi
+    echo &quot;PASS: $*&quot; | tee -a &quot;$LOG&quot;
+}
+
+run_step go vet ./...
+run_step go test ./...
+
+echo &quot;completed: go vet and go test passed&quot; | tee -a &quot;$LOG&quot;
+</pre></article>
+</main>
+</body>
+</html>

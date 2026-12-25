@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/FEATURE-PathRendering.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/FEATURE-PathRendering.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/FEATURE-PathRendering.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 05e23dc8-4a8d-411f-b531-aea51ec58622 drydock_core_id: 05e23dc8-4a8d-411f-b531-aea51ec58622</p>
+<hr>
+<h1>FEATURE: Relative Path Rendering</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Renders each examined file&#x27;s path relative to the examined directory with forward slashes and no leading <code>./</code>.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Every path in the output must name the file relative to the directory given on the command line, in the same form whether that directory was given as a relative or an absolute name.</p>
+<h2>Behavior</h2>
+<ul><li>Given the examined directory root and a file path under it, return the path relative to root.</li><li>Use <code>/</code> as the separator on every platform, with no leading <code>./</code> and no leading <code>/</code>.</li><li>The result for a relative root and the result for its absolute form are identical.</li><li>CSV quoting is not performed here. The listing writes the path through <code>encoding/csv</code>, which applies RFC 4180 quoting to any field containing a comma, a double quote, or a newline.</li></ul>
+<h2>Interface</h2>
+<p>Package <code>internal/pathrender</code>:</p>
+<pre><code>// Relative returns the path of abs relative to root, using forward slashes and no leading &quot;./&quot;.
+func Relative(root, abs string) (string, error)</code></pre>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC pathrender-form ===<br>Intent: A file under the examined directory renders as a forward-slash path with no leading dot segment, and the result does not depend on whether the directory was given relatively or absolutely.</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/pathrender&quot;, &quot;TestRelativeForwardSlashNoDotPrefix&quot;) print(result.stdout) print(result.stderr) assert result.passed, (result.status, result.stdout, result.stderr) === END AC pathrender-form ===</p>
+<p>=== AC pathrender-relative-absolute ===<br>Intent: Rendering a file with a relative root and with the root&#x27;s absolute form produces the same path string.</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/pathrender&quot;, &quot;TestRelativeAndAbsoluteRootsAgree&quot;) print(result.stdout) print(result.stderr) assert result.passed, (result.status, result.stdout, result.stderr) === END AC pathrender-relative-absolute ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Standard library only; use <code>path/filepath</code> and <code>filepath.ToSlash</code>.</li><li>Never write any file under the examined directory.</li><li>Do not read <code>sources/run.sh</code> and do not hardcode any path or total.</li></ul></article>
+</main>
+</body>
+</html>

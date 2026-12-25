@@ -1,0 +1,24 @@
+--- llm 1/4 · build · claude claude-haiku-5-5 · 20261224.234819.072Z-e2ce955a ---
+  Claude session: start id=694664e0-54f5-4f74-bf34-60f5d86d57a1
+  Completed CLAUDE/claude-haiku-5-5 (build)  rc=0
+    elapsed=17.8s   provider=17.3s   turns=4   cached=90,865 (100% hit)   uncached=8   write 25,815   out=3,746   cost=$0.0079   tps=209.9
+  tokens: cached=90,865 (100% hit) · uncached=8 · write 25,815 · out=3,746 · cost=$0.0079
+
+--- llm 2/4 · build · claude claude-haiku-5-5 · 20261224.234901.674Z-a5eca965 ---
+  Claude session: start id=40f51ae3-d0c8-4c1c-9974-13ba59493e58
+  Completed CLAUDE/claude-haiku-5-5 (build)  rc=0
+    elapsed=1m 19.3s   provider=1m 18.8s   turns=10   cached=183,257 (100% hit)   uncached=12   write 42,120   out=19,222   cost=$0.0199   tps=242.5
+  tokens: cached=183,257 (100% hit) · uncached=12 · write 42,120 · out=19,222 · cost=$0.0199
+
+--- llm 3/4 · build · claude claude-haiku-5-5 · 20261224.235031.309Z-5221bb16 ---
+  Claude session: resume id=40f51ae3-d0c8-4c1c-9974-13ba59493e58
+  Completed CLAUDE/claude-haiku-5-5 (build)  rc=0
+    elapsed=50.1s   provider=49.6s   turns=11   cached=293,674 (100% hit)   uncached=8   write 41,301   out=12,681   cost=$0.0374   tps=253.2
+  tokens: cached=293,674 (100% hit) · uncached=8 · write 41,301 · out=12,681 · cost=$0.0374
+
+--- llm 4/4 · build · claude claude-sonnet-5-6 · 20261224.235131.780Z-ed08e86d ---
+  upgraded=prompt_limit haiku->sonnet (123,330 > 98% of 100,000)
+  Claude session: resume id=40f51ae3-d0c8-4c1c-9974-13ba59493e58
+  Completed CLAUDE/claude-sonnet-5-6 (build)  rc=0
+    elapsed=1m 11.3s   provider=1m 10.9s   turns=7   cached=532,381 (100% hit)   uncached=10   write 135,541   out=11,801   cost=$0.7508   tps=165.6
+  tokens: cached=532,381 (100% hit) · uncached=10 · write 135,541 · out=11,801 · cost=$0.7508

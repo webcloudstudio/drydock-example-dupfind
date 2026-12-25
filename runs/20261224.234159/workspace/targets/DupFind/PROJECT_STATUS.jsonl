@@ -3,4 +3,7 @@
 {"label": "ANALYZED", "result": "pass", "at": "2026-12-24T23:42:19.537+00:00", "detail": "", "command": "drydock analyze DupFind", "attempts": 1}
 {"label": "PLAN CREATED", "result": "pass", "at": "2026-12-24T23:48:16.635+00:00", "detail": "", "command": "drydock plan DupFind", "attempts": 1}
 {"label": "BUILDING", "result": "pass", "at": "2026-12-24T23:53:54.475+00:00", "detail": "", "command": "drydock build DupFind", "attempts": 2}
-{"state": "BUILDING", "result": "pass", "at": "2026-12-24T23:53:54.475+00:00", "attempts": 2}
+{"label": "BUILT", "result": "pass", "at": "2026-12-25T00:00:42.534+00:00", "detail": "", "command": "drydock build DupFind", "attempts": 1}
+{"label": "SCORE AC", "result": "pass", "at": "2026-12-25T00:00:57.239+00:00", "detail": "", "command": "drydock score ac DupFind", "attempts": 1}
+{"label": "SCORE RELEASE", "result": "pass", "at": "2026-12-25T00:01:30.689+00:00", "detail": "", "command": "drydock score release DupFind", "attempts": 1}
+{"state": "SCORE RELEASE", "result": "pass", "at": "2026-12-25T00:01:30.689+00:00", "attempts": 1}

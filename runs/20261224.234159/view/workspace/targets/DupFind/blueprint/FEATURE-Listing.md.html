@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/FEATURE-Listing.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/FEATURE-Listing.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/FEATURE-Listing.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: c35c9ba8-6fc9-4a02-bef5-9cda596790fe drydock_core_id: c35c9ba8-6fc9-4a02-bef5-9cda596790fe</p>
+<hr>
+<h1>FEATURE: CSV Duplicate Listing</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Writes the default CSV listing to standard output with header <code>group,size,sha256,path</code>, one row per file in each duplicate group, and only the header when no group exists.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>The listing is the default output of <code>dupfind</code>. It is the full record of which files are duplicates, in the deterministic order fixed by the ordering feature.</p>
+<h2>Behavior</h2>
+<ul><li>Runs when <code>--summary</code> is not given. Option parsing, the directory argument, and its resolution come from the accepted CLI feature.</li><li>Pipeline: walk the directory, filter by minimum size, skip unreadable files, group by size and digest, order, then write.</li><li>Writes through <code>encoding/csv</code> with <code>\n</code> line endings to standard output.</li><li>Header row: <code>group,size,sha256,path</code>.</li><li>For each group in order, writes one row per path in that group&#x27;s order: <code>Number</code>, <code>Size</code>, <code>Digest</code>, and the relative path.</li><li>When no duplicate group exists, writes only the header row.</li><li>Exit code <code>0</code> on success. Diagnostic output goes only to standard error.</li></ul>
+<h2>Interface</h2>
+<p>Package <code>internal/listing</code>:</p>
+<pre><code>// WriteListing writes the header and one row per file of each group to w as CSV with &quot;\n&quot; endings.
+func WriteListing(w io.Writer, gs []group.Group) error</code></pre>
+<p>The CLI in <code>internal/cli</code> calls <code>WriteListing</code> for the default mode and connects the upstream walk, filter, skip, grouping, and ordering interfaces as the accepted Blueprints define them. It does not redefine those interfaces.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC listing-csv-exact ===<br>Intent: For a fixture with three duplicate groups and one unique file, the listing equals the CSV rendering of the expected rows, which are derived from the fixture bytes and ordered by reclaimable bytes then digest, with relative paths in byte order within each group.</p>
+<p>import csv import hashlib import io import os import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>root = tempfile.mkdtemp() fixtures = { &quot;a/report.txt&quot;: b&quot;quarterly report\n&quot;, &quot;b/report-copy.txt&quot;: b&quot;quarterly report\n&quot;, &quot;c/deep/x/report.txt&quot;: b&quot;quarterly report\n&quot;, &quot;big/blob-a.bin&quot;: b&quot;z&quot; * 1000, &quot;big/blob-b.bin&quot;: b&quot;z&quot; * 1000, &quot;music/song.mp3&quot;: b&quot;la la la\n&quot;, &quot;music/song,live.mp3&quot;: b&quot;la la la\n&quot;, &quot;unique/solo.txt&quot;: b&quot;only one of me\n&quot;, } for rel, data in fixtures.items(): path = os.path.join(root, rel) os.makedirs(os.path.dirname(path), exist_ok=True) with open(path, &quot;wb&quot;) as fh: fh.write(data)</p>
+<p>by_content = {} for rel, data in fixtures.items(): digest = hashlib.sha256(data).hexdigest() by_content.setdefault((len(data), digest), []).append(rel)</p>
+<p>groups = [] for (size, digest), paths in by_content.items(): if len(paths) &gt;= 2: groups.append((size * (len(paths) - 1), digest, size, sorted(paths))) groups.sort(key=lambda g: (-g[0], g[1]))</p>
+<p>expected = io.StringIO() writer = csv.writer(expected, lineterminator=&quot;\n&quot;) writer.writerow([&quot;group&quot;, &quot;size&quot;, &quot;sha256&quot;, &quot;path&quot;]) for number, (_, digest, size, paths) in enumerate(groups, start=1): for rel in paths: writer.writerow([number, size, digest, rel])</p>
+<p>code, out, err = cli_runner(root) print(out) print(err) assert code == 0 assert out == expected.getvalue() === END AC listing-csv-exact ===</p>
+<p>=== AC listing-header-only ===<br>Intent: When the examined directory contains no duplicate group, the listing is exactly the header row and the exit status is zero.</p>
+<p>import csv import io import os import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>root = tempfile.mkdtemp() with open(os.path.join(root, &quot;solo.txt&quot;), &quot;wb&quot;) as fh: fh.write(b&quot;only one of me\n&quot;)</p>
+<p>expected = io.StringIO() csv.writer(expected, lineterminator=&quot;\n&quot;).writerow([&quot;group&quot;, &quot;size&quot;, &quot;sha256&quot;, &quot;path&quot;])</p>
+<p>code, out, err = cli_runner(root) print(out) print(err) assert code == 0 assert out == expected.getvalue() === END AC listing-header-only ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Standard library only; use <code>encoding/csv</code> with <code>\n</code> line endings.</li><li>Output is CSV on standard output only. Diagnostics go to standard error and are never compared.</li><li>Never write, create, modify, delete, or move any file under the examined directory.</li><li>Do not read <code>sources/run.sh</code> and do not hardcode any digest, path, or total.</li></ul></article>
+</main>
+</body>
+</html>

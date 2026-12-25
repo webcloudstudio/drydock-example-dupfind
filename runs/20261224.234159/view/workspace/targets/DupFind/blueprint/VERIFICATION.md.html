@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/VERIFICATION.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/VERIFICATION.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/VERIFICATION.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: cdc4f1b8-7e36-4ab4-9820-2b309876a67c drydock_core_id: cdc4f1b8-7e36-4ab4-9820-2b309876a67c</p>
+<hr>
+<h1>FEATURE: Verification</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Terminal verification that the supplied grader passes on the finished application.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>This is the terminal verification story. It runs after every other story. It runs the supplied grader <code>sources/run.sh</code> from the application root, which is the sole acceptance verdict for conformance, and it runs the application&#x27;s own test script <code>bin/test.sh</code>.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC verify-grader-passes ===<br>Intent: The finished application passes every check of the supplied grader when the grader is run from the application root.<br>Suite: full</p>
+<p>import subprocess import sys</p>
+<p>result = subprocess.run([&quot;sh&quot;, &quot;sources/run.sh&quot;], capture_output=True, text=True) print(result.stdout) print(result.stderr, file=sys.stderr) assert result.returncode == 0, result.returncode === END AC verify-grader-passes ===</p>
+<p>=== AC verify-test-script-passes ===<br>Intent: The application&#x27;s own test script runs go vet and the automated test suite and both pass.</p>
+<p>import subprocess import sys</p>
+<p>result = subprocess.run([&quot;sh&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True) print(result.stdout) print(result.stderr, file=sys.stderr) assert result.returncode == 0, result.returncode === END AC verify-test-script-passes ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>The supplied grader <code>sources/run.sh</code> is the sole acceptance verdict and is never modified, replaced, or regenerated.</li><li>No check in this story replaces the grader&#x27;s exit status with a substring of its output.</li></ul></article>
+</main>
+</body>
+</html>

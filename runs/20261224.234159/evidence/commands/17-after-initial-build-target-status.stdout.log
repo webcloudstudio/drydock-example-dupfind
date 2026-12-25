@@ -1,0 +1,39 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind
+  Name            drydock DupFind Uat Case
+  Description     Drydock uat - DupFind is the simplest Go kit and exercises go build end to end. The source is an
+                  original brief for a command-line duplicate file finder that groups regular files by size and SHA-256…
+  Phase           Loop
+  State           13 closed/implemented
+  Build evidence  Build 6c0b5848-3103-4866-b896-a0c3bb8504a0: passing=f3324c9ce38249ac4d30b1e4d2e63377082e3dd5 applied=13 superseded=0 workspace=/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/build/DupFind
+  Build evidence  Criteria: terminal=0; executions=69
+  Build evidence  Measurement: 112 criterion runs; unknown=0; coverage is a lower bound
+  Build evidence  Coverage dimensions: child_processes=partial, file_writes=partial, native=unavailable, python=observed, services=unknown, threads=observed
+  Build evidence  Core 05e23dc8-4a8d-411f-b531-aea51ec58622: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core 37e7ee7a-9c22-42fe-b5f3-0822872faeda: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core 81f07c0d-e50c-4fa2-a84a-2c78d4343b0b: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core 9a461953-59a6-4a80-9f60-e776603deea9: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core b842db16-c050-4728-9683-6c4c64c4cba9: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core bdda6853-ecf0-4137-91dd-5427f28e2f48: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core c35c9ba8-6fc9-4a02-bef5-9cda596790fe: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core cdc4f1b8-7e36-4ab4-9820-2b309876a67c: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core ce540516-2c94-444b-83d9-b060f425c662: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core f45cc040-dc01-40ef-b148-e659ce4582b6: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core f84ad1e7-60f5-495f-934a-7c8bed17beaa: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Build evidence  Core f95b0fb6-b731-4f8a-80b6-c6c4419762cc: active measured radius=0; build=6c0b5848-3103-4866-b896-a0c3bb8504a0
+  Metadata        built · complete
+  Sources         2 imported · 13 authored blueprint files
+  Analysis        Ready · 17 stories · 0 questions · 0 blockers
+  Blueprint       ✓  0 errors · 0 warnings
+  Plan            13 closed/implemented
+  Frontier        (none)
+  Workflow        5 steps
+                  Initialize         complete at 2026-12-24T23:41:59.212+00:00
+                  Import             complete at 2026-12-24T23:41:59.320+00:00
+                  Analyze            complete at 2026-12-24T23:42:19.537+00:00
+                  Plan               complete at 2026-12-24T23:48:16.635+00:00
+                  Build              complete at 2026-12-25T00:00:42.534+00:00
+  Next step       drydock refit DupFind BOTH <Scope> <Change>

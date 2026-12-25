@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/FEATURE-Summary.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/FEATURE-Summary.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/FEATURE-Summary.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 37e7ee7a-9c22-42fe-b5f3-0822872faeda drydock_core_id: 37e7ee7a-9c22-42fe-b5f3-0822872faeda</p>
+<hr>
+<h1>FEATURE: Summary Output</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>The CSV summary emitted by <code>--summary</code>, totalling the duplicate groups that the listing reports.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>With <code>--summary</code>, dupfind writes one header row and exactly one data row. The header is <code>groups,duplicate_files,reclaimable_bytes</code>. The data row gives the number of duplicate groups, the sum of <code>files - 1</code> over those groups, and the sum of each group&#x27;s reclaimable bytes, where a group&#x27;s reclaimable bytes are <code>size * (files - 1)</code>. The totals come from the same groups, computed with the same options, as the listing. With no duplicates the data row is zeros.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC summary-header-and-totals ===<br>Intent: With --summary, the output has the summary header and one data row whose totals match the duplicate groups derived from the fixture files.<br>Cite: sources/INSTRUCTIONS.md:66-95</p>
+<p>import csv import hashlib import io import os import shutil import sys import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>HEADER = [&quot;groups&quot;, &quot;duplicate_files&quot;, &quot;reclaimable_bytes&quot;]</p>
+<p>def write_file(root, rel, data): path = os.path.join(root, rel) os.makedirs(os.path.dirname(path), exist_ok=True) with open(path, &quot;wb&quot;) as handle: handle.write(data)</p>
+<p>def expected_groups(root): buckets = {} for dirpath, _dirs, names in os.walk(root): for name in names: path = os.path.join(dirpath, name) with open(path, &quot;rb&quot;) as handle: data = handle.read() if len(data) == 0: continue key = (len(data), hashlib.sha256(data).hexdigest()) buckets.setdefault(key, []).append(path) return [(size, len(paths)) for (size, _digest), paths in buckets.items() if len(paths) &gt;= 2]</p>
+<p>def totals(groups): return ( len(groups), sum(count - 1 for _size, count in groups), sum(size * (count - 1) for size, count in groups), )</p>
+<p>root = tempfile.mkdtemp(prefix=&quot;dupfind-summary-&quot;) try: write_file(root, &quot;a/one.txt&quot;, b&quot;alpha-alpha&quot;) write_file(root, &quot;b/two.txt&quot;, b&quot;alpha-alpha&quot;) write_file(root, &quot;c/three.txt&quot;, b&quot;alpha-alpha&quot;) write_file(root, &quot;x.bin&quot;, b&quot;0123456&quot;) write_file(root, &quot;sub/y.bin&quot;, b&quot;0123456&quot;) write_file(root, &quot;z.txt&quot;, b&quot;unique-solo&quot;) expected = totals(expected_groups(root)) code, out, err = cli_runner(&quot;--summary&quot;, root) print(out) print(err, file=sys.stderr) assert code == 0, (code, out, err) rows = list(csv.reader(io.StringIO(out))) assert rows[0] == HEADER, rows assert len(rows) == 2, rows assert [int(cell) for cell in rows[1]] == list(expected), (rows, expected) finally: shutil.rmtree(root, ignore_errors=True) === END AC summary-header-and-totals ===</p>
+<p>=== AC summary-matches-listing ===<br>Intent: The summary totals equal the totals of the listing produced for the same directory, and both equal the totals derived from the fixture files.</p>
+<p>import csv import hashlib import io import os import shutil import sys import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>def write_file(root, rel, data): path = os.path.join(root, rel) os.makedirs(os.path.dirname(path), exist_ok=True) with open(path, &quot;wb&quot;) as handle: handle.write(data)</p>
+<p>def expected_groups(root): buckets = {} for dirpath, _dirs, names in os.walk(root): for name in names: path = os.path.join(dirpath, name) with open(path, &quot;rb&quot;) as handle: data = handle.read() if len(data) == 0: continue key = (len(data), hashlib.sha256(data).hexdigest()) buckets.setdefault(key, []).append(path) return [(size, len(paths)) for (size, _digest), paths in buckets.items() if len(paths) &gt;= 2]</p>
+<p>def totals(groups): return ( len(groups), sum(count - 1 for _size, count in groups), sum(size * (count - 1) for size, count in groups), )</p>
+<p>def listing_totals(text): body = list(csv.reader(io.StringIO(text)))[1:] sizes = {} counts = {} for row in body: group = row[0] sizes[group] = int(row[1]) counts[group] = counts.get(group, 0) + 1 groups = list(counts) return ( len(groups), sum(counts[g] - 1 for g in groups), sum(sizes[g] * (counts[g] - 1) for g in groups), )</p>
+<p>root = tempfile.mkdtemp(prefix=&quot;dupfind-summary-match-&quot;) try: write_file(root, &quot;a/one.txt&quot;, b&quot;alpha-alpha&quot;) write_file(root, &quot;b/two.txt&quot;, b&quot;alpha-alpha&quot;) write_file(root, &quot;c/three.txt&quot;, b&quot;alpha-alpha&quot;) write_file(root, &quot;x.bin&quot;, b&quot;0123456&quot;) write_file(root, &quot;sub/y.bin&quot;, b&quot;0123456&quot;) write_file(root, &quot;z.txt&quot;, b&quot;unique-solo&quot;) expected = totals(expected_groups(root)) code, out, err = cli_runner(root) print(out) print(err, file=sys.stderr) assert code == 0, (code, out, err) assert listing_totals(out) == expected, (out, expected) code, out, err = cli_runner(&quot;--summary&quot;, root) print(out) print(err, file=sys.stderr) assert code == 0, (code, out, err) rows = list(csv.reader(io.StringIO(out))) assert len(rows) == 2, rows assert [int(cell) for cell in rows[1]] == list(expected), (rows, expected) finally: shutil.rmtree(root, ignore_errors=True) === END AC summary-matches-listing ===</p>
+<p>=== AC summary-zero-without-duplicates ===<br>Intent: With --summary over a directory whose files share no content, the header is written and the single data row reports zero groups, zero duplicate files, and zero reclaimable bytes.<br>Cite: sources/INSTRUCTIONS.md:66-95</p>
+<p>import csv import hashlib import io import os import shutil import sys import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>HEADER = [&quot;groups&quot;, &quot;duplicate_files&quot;, &quot;reclaimable_bytes&quot;]</p>
+<p>def write_file(root, rel, data): path = os.path.join(root, rel) os.makedirs(os.path.dirname(path), exist_ok=True) with open(path, &quot;wb&quot;) as handle: handle.write(data)</p>
+<p>def expected_groups(root): buckets = {} for dirpath, _dirs, names in os.walk(root): for name in names: path = os.path.join(dirpath, name) with open(path, &quot;rb&quot;) as handle: data = handle.read() if len(data) == 0: continue key = (len(data), hashlib.sha256(data).hexdigest()) buckets.setdefault(key, []).append(path) return [(size, len(paths)) for (size, _digest), paths in buckets.items() if len(paths) &gt;= 2]</p>
+<p>def totals(groups): return ( len(groups), sum(count - 1 for _size, count in groups), sum(size * (count - 1) for size, count in groups), )</p>
+<p>root = tempfile.mkdtemp(prefix=&quot;dupfind-summary-zero-&quot;) try: write_file(root, &quot;p/one.bin&quot;, b&quot;first&quot;) write_file(root, &quot;q/two.bin&quot;, b&quot;second-different&quot;) write_file(root, &quot;r/three.bin&quot;, b&quot;third&quot;) expected = totals(expected_groups(root)) assert expected == (0, 0, 0), expected code, out, err = cli_runner(&quot;--summary&quot;, root) print(out) print(err, file=sys.stderr) assert code == 0, (code, out, err) rows = list(csv.reader(io.StringIO(out))) assert rows[0] == HEADER, rows assert len(rows) == 2, rows assert [int(cell) for cell in rows[1]] == list(expected), (rows, expected) finally: shutil.rmtree(root, ignore_errors=True) === END AC summary-zero-without-duplicates ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>The summary output contains exactly one data row and no listing rows.</li><li>The summary totals are computed from the same duplicate groups as the listing for the same options.</li><li>Standard error is never part of the summary output.</li></ul></article>
+</main>
+</body>
+</html>

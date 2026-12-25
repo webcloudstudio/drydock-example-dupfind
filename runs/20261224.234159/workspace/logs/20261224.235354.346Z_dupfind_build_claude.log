@@ -91,3 +91,47 @@ git: block-6 | FEATURE-Grouping.md | call=1 | app=unchanged target=a033dfb95370
 
   DONE  story=size-hash-grouping  state=closed/implemented  execution=20261224.235742.374Z-8d7b8bc3  elapsed=44.6s
 git: block-6 | FEATURE-Grouping.md | step_completed | app=unchanged target=f0e3fca6963b
+
+BLOCK block-7  name="Block 7 · Service"  calls_max=7
+  story=ordering  "Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value."
+  story=path-csv-render  "Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting."
+  story=read-only-guarantee  "Open examined files read-only and never create, modify, delete, or move any file under the target directory."
+  story=summary-render  "Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none."
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-7 | FEATURE-Ordering.md, FEATURE-PathRendering.md, FEATURE-ReadOnly.md, FEATURE-Summary.md | call=1 | app=20bfe5b35cc2 target=7d2c8f9df394
+    result=ok  rc=0  execution=20261224.235844.845Z-44f765da
+    status  9/9 checks passed
+      story=path-csv-render  2/2 checks passed
+        check=8a86c090-a682-546c-b368-1b589f2df9fe  PASS
+        check=adb91739-92c2-5476-b6dc-039ebcf9d8a6  PASS
+      story=summary-render  3/3 checks passed
+        check=94122757-e75a-5c64-b7b5-5d837f92c269  PASS
+        check=f5206613-a43e-5a23-88cb-8821c360c93b  PASS
+        check=baa58cad-e305-580f-bab3-2258665b74ed  PASS
+      story=ordering  2/2 checks passed
+        check=e7b79263-5432-53a2-b62c-c7b9e4f1c44e  PASS
+        check=63b8f788-f72d-591d-a2a7-c4d09ccbb285  PASS
+      story=read-only-guarantee  2/2 checks passed
+        check=bb3e3db6-11cc-58c2-9ebb-1d4ab41de818  PASS
+        check=3c0d57ce-eafc-5c5a-a008-5b6f257ef963  PASS
+git: block-7 | FEATURE-Ordering.md, FEATURE-PathRendering.md, FEATURE-ReadOnly.md, FEATURE-Summary.md | call=1 | app=unchanged target=dfad231640f3
+
+  DONE  story=ordering  state=closed/implemented  execution=20261224.235844.845Z-44f765da  elapsed=2m06s
+git: block-7 | FEATURE-Ordering.md, FEATURE-PathRendering.md, FEATURE-ReadOnly.md, FEATURE-Summary.md | step_completed | app=unchanged target=76f69538fccb
+git: block-8 | FEATURE-Listing.md | presatisfied | app=unchanged target=98da0ff031d9
+
+  DONE  story=listing-render  state=closed/implemented  elapsed=5.9s
+git: block-8 | FEATURE-Listing.md | step_completed | app=unchanged target=13e5d6c1d06c
+git: block-9 | VERIFICATION.md | presatisfied | app=unchanged target=1d87b712e289
+
+  DONE  story=verify-full  state=closed/implemented  elapsed=3.2s
+git: block-9 | VERIFICATION.md | step_completed | app=unchanged target=ec0144a16307
+git: build complete application f3324c9ce382
+git: build complete DupFind d1d782027455
+cleanup: removed 1 temporary build working copy
+
+result: 12 built, 0 failed, 0 unchanged
+elapsed: 6 minutes 48 seconds
+time: agent 5m52s (6 calls) · checks 51s (25 runs, 82 checks, 11 reused) · other 5s
+Target - committed project workspace git store

@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompts/20261224.235031.309Z_dupfind_build_claude.prompt.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompts/20261224.235031.309Z_dupfind_build_claude.prompt.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompts/20261224.235031.309Z_dupfind_build_claude.prompt.md">Raw file</a></div></header>
+<article class="doc"><h1>System Instructions</h1>
+<p>This prompt is divided into three sections:</p>
+<ol><li><strong>System Instructions</strong> (this section) — structural orientation only. Do not treat this</li></ol>
+<p>section as task input.</p>
+<ol><li><strong>Input Context</strong> — begins with the heading <code># Input Context</code>. All blocks are wrapped in</li></ol>
+<p><code>&lt;pblock&gt;</code> tags. Two block types:</p>
+<ul><li>File blocks: <code>&lt;pblock filename=&quot;&lt;name&gt;&quot; role=&quot;&lt;role&gt;&quot; guidance=&quot;...&quot;&gt;</code> — optional</li></ul>
+<p><code>guidance</code> attribute carries context-specific instructions; content is in a fenced block.</p>
+<ul><li>Metadata/section blocks: <code>&lt;pblock label=&quot;&lt;label&gt;&quot; kind=&quot;&lt;kind&gt;&quot;&gt;</code> — job parameters,</li></ul>
+<p>rules, instructions, or group headers.</p>
+<ol><li><strong>Agent Task</strong> — begins with the heading <code># Agent Task</code>. Defines your persona, constraints,</li></ol>
+<p>and required outputs. Read all input context before acting on this section.</p>
+<h1>Input Context</h1>
+<p>&lt;pblock label=&quot;Build block job&quot; kind=&quot;job&quot;&gt;</p>
+<h2>Build block job</h2>
+<ul><li>TARGET: DupFind</li><li>BUILD_DIRECTORY: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/build/.drydock-candidates/6c0b5848-3103-4866-b896-a0c3bb8504a0/f5b80a66-a3d1-409b-94d8-9ad5beadcce6/application</li><li>WORKING_DIRECTORY: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/build/.drydock-candidates/6c0b5848-3103-4866-b896-a0c3bb8504a0/f5b80a66-a3d1-409b-94d8-9ad5beadcce6/application</li><li>BUILD_BLOCK: Block 2 · Service (block-2)</li><li>STORIES: Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes. (cli-options), Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code. (build-harness)</li><li>DATE: 2026-12-24</li><li>BUILD_SCOPE: exactly one MANIFEST.md build block</li></ul>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Stories in this block&quot; kind=&quot;section&quot;&gt;</p>
+<h2>Stories in this block</h2>
+<ul><li>Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes. (cli-options) [story]</li><li>Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code. (build-harness) [story]</li></ul>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Files on disk&quot; kind=&quot;section&quot;&gt;</p>
+<h2>Files on disk in the build directory</h2>
+<ul><li>sources/run.sh</li></ul>
+<p>These are the only imported files present on disk. Every other file named in this prompt is supplied as prompt context and is not on disk; read it here and do not report it as a missing input.</p>
+<p>&lt;/pblock&gt;</p>
+<h2>COMPASS - Target Orientation</h2>
+<p>&lt;pblock filename=&quot;COMPASS.md&quot; role=&quot;compass&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/COMPASS.md&quot; guidance=&quot;Important: This is the core project intent, constraints, and guardrails. It should have presecedence in conflicts.&quot;&gt;</p>
+<pre><code># COMPASS: DupFind
+
+## Compass
+
+Build a command-line duplicate file finder, the Go executable `./cmd/dupfind`, as described in
+`sources/INSTRUCTIONS.md`. It walks a directory, groups regular files by size and then by SHA-256
+digest, and reports each duplicate group or a one-row summary of the space that removing the
+copies would recover.
+
+Correctness is measured by `sources/run.sh`: it builds the executable with `go build` and makes
+15 checks of exit code and standard output against a fixed directory tree. The goal is every check
+passing.
+
+## Constraints
+
+- Implement in Go 1.22 or newer with the standard library only. No third-party modules.
+- The application root is a Go module; the executable&#x27;s main package is `./cmd/dupfind`.
+- Read a file&#x27;s contents only when another file has the same size.
+- Write CSV with `encoding/csv`; diagnostics go to standard error and are never compared.
+
+## Guardrails
+
+- Do not modify, rewrite, regenerate, or substitute `sources/run.sh`.
+- Do not read `sources/run.sh` from application code, and do not hardcode a digest, a path, or a
+  total. Every value is computed from the directory examined.
+- Never delete, move, or write a file under the directory examined.
+
+## Verification Protocol
+
+| Story kind | Command | Asserts |
+|---|---|---|
+| Every behavioral story | `sh bin/test.sh` | exit `0` |
+| Terminal story (once, last) | `sh sources/run.sh` | exit `0` |
+
+&lt;!-- drydock:build-write-guardrail:start --&gt;
+## Build Write Guardrail
+
+- Authorized build directory: `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/build/.drydock-candidates/6c0b5848-3103-4866-b896-a0c3bb8504a0/f5b80a66-a3d1-409b-94d8-9ad5beadcce6/application`
+- Authorized Target directory: `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind`
+- Build agents have permission to create, modify, and remove files required by the active build block inside these authorized directories.
+- No path outside these authorized directories may be modified.
+- Protected Drydock artifacts:
+  - `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/`
+  - `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/MANIFEST.md`
+  - `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/COMPASS.md`
+  - `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/QuarterDeck/`
+  - `/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence/`
+&lt;!-- drydock:build-write-guardrail:end --&gt;</code></pre>
+<p>&lt;/pblock&gt;</p>
+<h2>STACK - Technology HOW</h2>
+<p>&lt;pblock filename=&quot;go_compact.md&quot; role=&quot;stack&quot; path=&quot;/home/barlo/projects/drydock/Rigging/languages/go/go_compact.md&quot;&gt;</p>
+<pre><code>&lt;!-- Compacted from Rigging/languages/go/go.md sha256=8895589596b3f46194bfbf99438793a29adbac60fa7c3840f56b7b930a83f0d0 on 2026-11-24 by Rigging maintenance --&gt;
+
+## Foundation Contract
+
+The published shape of this foundation. It is built before every other foundation: a web server,
+a database, or a CLI is built *into* this tree, this environment, and this test runner. Carried
+verbatim into `go_compact.md`.
+
+- source_root: internal/
+- test_command: go test ./...
+- environment: the module declared in `go.mod`; no vendored toolchain
+- dependencies: `go.mod`
+
+```
+project/
+  go.mod                  # module path; the Go toolchain version
+  cmd/                    # one directory per binary, each package main
+  internal/               # application packages; not importable outside this module
+  bin/                    # launchers; each runs the toolchain, never a vendored copy
+```
+
+Application foundations add packages under `internal/`. The generated persistence library is a
+separate module at `persistence/`, linked by the root `go.mod`.
+
+### Native application layouts and fixtures
+
+Initialize the root `go.mod` in the language foundation before the DATABASE block.
+Use `cmd/app/main.go` for process startup, `internal/cli` for CLI behavior, and
+`internal/appserver` for HTTP behavior. The root application module requires
+`drydock.local/persistence v0.0.0` with `replace drydock.local/persistence =&gt; ./persistence`;
+the generated persistence directory owns its nested module. Run both module test suites.
+
+For a CLI, expose `Run(args []string, stdout, stderr io.Writer) int`, use a local
+`flag.FlagSet` with `flag.ContinueOnError`, and test with `bytes.Buffer`. Only main calls
+`os.Exit`. For HTTP, expose `NewHandler(...) http.Handler` using `net/http.ServeMux`.
+Use `httptest.NewRecorder` and `httptest.NewRequest` for handler tests, or
+`httptest.NewServer` with `t.Cleanup(server.Close)` when testing a real HTTP client.
+Keep business logic in application packages and persistence access in the shipped library.
+
+### Startup environment check
+
+Copy `Rigging/languages/go/check_environment.go` to `internal/environment/` and call
+`environment.Report` before application startup with the external programs and files actually
+required by that invocation. Stop on failure. A compiled application does not require the Go
+compiler at runtime. Report missing requirements without installing or changing them.
+
+### How do we execute and measure Acceptance Criteria in this language?
+
+An Acceptance Criterion (AC) is an executable check of Blueprint-required behavior. Native tests
+use `testing` in `*_test.go`; the project gate is `go test ./...`. Within the existing Blueprint
+Python AC container, execute a named test through the shipped helper:
+
+```python
+from drydock_go import run_test
+result = run_test(&quot;./internal/orders&quot;, &quot;TestCreateOrder&quot;)
+assert result.passed, (result.status, result.stdout, result.stderr)
+```
+
+Drydock stages this helper beside the criterion. It runs `go test -json -count=1 -run` with an
+exact test name, retains output and per-test outcomes, and rejects absent/skipped tests as proof.
+The enclosing AC provides identity, timeout, result storage and repair state. Compilation errors
+remain distinct from assertion failures in `result.status`. Coverage and persistence observations
+require explicit instrumentation per criterion; unavailable observations are unknown.
+
+A criterion that exercises the command line runs the built executable through the same helper,
+never `go run`, which reports every non-zero program exit as 1:
+
+```python
+from drydock_go import cli_runner
+code, out, err = cli_runner(&quot;--top&quot;, &quot;0&quot;, &quot;data.csv&quot;)
+assert code == 2, (code, out, err)
+```
+
+`cli_runner` builds the single `./cmd/&lt;name&gt;` main package once with `go build` and returns
+`(exit_code, stdout, stderr)`; pass `package=&quot;./cmd/&lt;name&gt;&quot;` when there are several, and `input=`
+for standard input. A failed build settles the criterion as `execution-error`.
+
+The native bridge emits the versioned measurement envelope with producer `drydock.go`.
+Native code coverage and service interactions remain unavailable/unknown; Python-container
+coverage does not measure Go application code. Missing traces establish no absence of impact.
+Native producers can supply application-relative elements and interactions through the same
+JSONL protocol without changing execution, result or timeout contracts.
+
+### How does this language provide the shared persistence contract?
+
+Use the shipped module in `Rigging/languages/go/persistence/`. Drydock copies it to the Target&#x27;s
+`persistence/`, generates `schema.go`, `testing.go` and a schema command from `DATABASE.md`, and
+links it into the existing root `go.mod` as `drydock.local/persistence`. Driver versions and sums
+are shipped; SQLite uses `go-sqlite3` (a C compiler and CGO are required), PostgreSQL uses `lib/pq`.
+Run `go mod download` during dependency provisioning; execution requires these modules available.
+
+Call `persistence.OpenDatabase(ctx, dsn)`, then typed methods such as
+`db.Tickets.List(ctx, persistence.TicketsListInput{Status: &quot;open&quot;})`. Methods return a value and
+an error. Optional inputs use pointers; read results are generated structs. Undeclared operations
+and unsupported field types fail explicitly. Use `OpenSession(ctx, dsn)` for native database criteria;
+empty DSN selects the configured, provisioned application store. Defer its cleanup and check the
+returned error: it rolls back on success and failure, never applies schema or deletes the store.
+Pass the same Store to the feature. Other connections and external effects require committed,
+idempotent criteria with owned records and supported cleanup. Both engines retain autocommit
+outside explicit rollback scopes.
+
+The Go library and generator are verified on SQLite and PostgreSQL. Keep application SQL inside
+the library; agents write callers. The language foundation must create `go.mod` before the
+DATABASE step. Python Blueprint AC containers invoke the native Go tests through `run_test`.
+
+---
+
+# Go Best Practices — Contract Surface
+
+## Toolchain and Module Layout
+
+### config_key: go.mod
+The module declaration specifies the module path, minimum Go version, and exact dependencies.
+
+Constraints: Go 1.22 or newer is required; `go.sum` is committed; `go mod tidy` runs after dependency changes; application logic resides in `internal/`; binaries reside in `cmd/&lt;name&gt;/`; `pkg/` is used only for externally imported libraries.
+
+### Rule: toolchain-validation
+Before writing code, verify the installed Go version and stop when it is older than 1.22.
+
+## Errors
+
+### function LoadConfig
+Loads and parses a configuration file.
+
+| Parameter | Type |
+|---|---|
+| `path` | `string` |
+
+Returns `*Config` and `error`.
+
+Constraints: Return errors instead of panicking; wrap added context with `%w`; callers inspect errors with `errors.Is` or `errors.As`; error strings are lowercase without trailing punctuation.
+
+## Types and Interfaces
+
+### interface Store
+Provides access to stored data.
+
+| Method | Parameters | Returns |
+|---|---|---|
+| `Get` | `context.Context`, `id string` | `[]byte`, `error` |
+
+Constraints: Interfaces are defined by consumers, contain one or two methods, and functions accept interfaces but return concrete types.
+
+### function Render
+Renders data retrieved from a store.
+
+| Parameter | Type |
+|---|---|
+| `ctx` | `context.Context` |
+| `s` | `Store` |
+| `id` | `string` |
+
+Returns `[]byte` and `error`.
+
+### type Buffer
+Provides a usable zero-value byte buffer.
+
+### Buffer.Write
+Appends bytes to the buffer.
+
+| Parameter | Type |
+|---|---|
+| `p` | `[]byte` |
+
+Returns the number of bytes written and `error`.
+
+Constraints: The zero value is usable; `context.Context` is the first parameter for I/O, blocking, or spawned-work functions.
+
+## Concurrency
+
+### function Fetch
+Fetches results concurrently for a list of URLs.
+
+| Parameter | Type |
+|---|---|
+| `ctx` | `context.Context` |
+| `urls` | `[]string` |
+
+Returns `[]Result` and `error`.
+
+Constraints: Every goroutine has an owner, cancellation path, failure-reporting path, and wait; cancellation flows through `context.Context`; the sender closes channels; shared state uses mutexes and handoff uses channels; builds and CI run `go test -race`.
+
+## Testing
+
+### function ParseDuration
+Parses a duration string.
+
+| Parameter | Type |
+|---|---|
+| `input` | `string` |
+
+Returns `time.Duration` and `error`.
+
+Constraints: Tests use the standard `testing` package, table-driven subtests with `t.Run`, informative failure messages, offline deterministic fixtures, `testdata/`, `t.TempDir()`, and `t.Cleanup()`; no network, credentials, or wall-clock sleeps.
+
+## Build and Verification
+
+### Rule: verification-commands
+The project passes the following commands before commit:
+
+```bash
+gofmt -l .
+go vet ./...
+go build ./...
+go test -race -cover ./...
+```
+
+Constraints: `gofmt -l .` emits no filenames; `CGO_ENABLED=0` is used unless a dependency requires cgo; release builds use `-trimpath`; verification commands are wrapped in one `bin/` script.
+
+## Dependencies
+
+### Rule: dependency-management
+Dependencies use the standard library where practical and exact versions for external modules.
+
+Constraints: Check the standard library first; never use `@latest` in committed configuration; run `go mod tidy` after dependency changes; evaluate maintenance, transitive dependencies, and licensing; deprecated or archived dependencies are defects to schedule.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;common_compact.md&quot; role=&quot;stack&quot; path=&quot;/home/barlo/projects/drydock/Rigging/stack/common_compact.md&quot;&gt;</p>
+<pre><code>&lt;!-- Compacted from /mnt/c/Users/barlo/projects/drydock/Rigging/stack/common.md sha256=2d665e4a232b3ef5b681149974e74928c8f5abb9adaac02604cc6b5987ac0f85 on 2026-10-24 by drydock rigging compact — regenerate with: drydock rigging compact --include-file {rel_source} --&gt;
+
+# Common Best Practices — Contract Surface
+
+## Project Layout
+
+### Rule: project-directory-layout
+
+Every project must use the standard root layout and may add stack-specific directories.
+
+Constraints: Include `bin/`, `data/` with `logs/` and `backups/`, `docs/`, `tests/`, optional `PROJECT/`, `.env`, `.env.example`, `.gitignore`, `CLAUDE.md`, and `Links.md`; keep runtime data under `data/`.
+
+## Shell Scripts
+
+### Rule: user-facing-operation-scripts
+
+User-facing operations must be implemented as Bash scripts in `bin/`.
+
+Constraints: Scripts must use standardized headers, `set -euo pipefail`, resolve project-relative paths, create `data/logs/`, log execution details, run from the project root, tee output to console and a timestamped log, and record completion.
+
+### Rule: command-center-discovery-header
+
+A discoverable script must begin with a Command Center header.
+
+| Field | Required | Values |
+|---|---:|---|
+| `# CommandCenter Operation` | Yes | Literal |
+| `# Name:` | Yes | Free text |
+| `# Type:` | No | `daemon` or `batch`; defaults to `batch` |
+| `# Port:` | No | Integer; daemon port |
+
+Constraints: Scripts without `# CommandCenter Operation` remain valid but are not discoverable by Command Center.
+
+### Rule: standard-scripts
+
+Projects should provide applicable operation scripts with these names and purposes.
+
+| Script | Type | Purpose |
+|---|---|---|
+| `bin/start.sh` | daemon | Start the development server |
+| `bin/stop.sh` | batch | Stop the development server |
+| `bin/test.sh` | batch | Run tests |
+| `bin/build.sh` | batch | Build or compile |
+| `bin/deploy.sh` | batch | Deploy to production |
+| `bin/backup.sh` | batch | Back up data or databases |
+
+### Rule: script-logging
+
+Operation scripts must capture stdout and stderr in `data/logs/`.
+
+Constraints: Log filenames must follow `&lt;script&gt;_&lt;YYYY-MM-DD_HHMMSS&gt;.log`; initial log lines must record timestamp, arguments, and working directory.
+
+## Links
+
+### Rule: links-file
+
+Every project must provide a root-level `Links.md` containing one two-column Markdown table.
+
+| Column | Requirement |
+|---|---|
+| `Label` | Short and descriptive |
+| `URL` | Relevant project URL |
+
+Constraints: Command Center reads this table and exposes the links through project configuration.
+
+## Agent Instructions
+
+### Rule: claude-file
+
+Every project must provide a root-level `CLAUDE.md` with the following sections.
+
+| Section | Required content |
+|---|---|
+| `## Project Overview` | Purpose and key features |
+| `## Architecture` | Technology stack, key files, and patterns |
+| `## Dev Commands` | Bash project commands in a code block |
+| `## Service Endpoints` | `- Label: https://url` entries |
+| `## Bookmarks` | Grouped links using `### Group` and `- [Title](URL)` |
+
+Constraints: Normalize equivalent headings to the standard names: `Commands`, `Development Commands`, and `Build Commands` become `Dev Commands`; `Overview` and `Project Purpose` become `Project Overview`; `Stack` becomes `Architecture`.
+
+## Version Control
+
+### Rule: gitignore-and-secrets
+
+Repositories must ignore secrets, generated files, and runtime data.
+
+Constraints: Ignore `data/`, `*.db`, `*.log`, `.env`, `venv/`, `node_modules/`, Python caches and bytecode, `*.egg-info/`, `dist/`, `build/`, `.DS_Store`, and `Thumbs.db`; commit `.env.example` with placeholders.
+
+### Rule: commit-message
+
+Commit messages must use imperative, descriptive text without AI or tool mentions.
+
+## Development Workflow
+
+### Rule: task-commit
+
+Completed, error-free tasks must be committed immediately.
+
+### Rule: local-only-commit
+
+Changes must be committed locally and must not be pushed.
+
+### Rule: co-authorship
+
+Commits must not contain `Co-authored-by` lines.
+
+### Rule: restart-notice
+
+Code-change responses for web-server projects must state whether a restart is required.
+
+Constraints: Template, CSS, or static-only changes require the notice `No restart needed — browser refresh is enough.`; Python or JavaScript server changes require `Restart required — run the start script or equivalent.`</code></pre>
+<p>&lt;/pblock&gt;</p>
+<h2>CONTEXT - Read-Only Support</h2>
+<p>&lt;pblock filename=&quot;ARCHITECTURE_compact.md&quot; role=&quot;context&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/ARCHITECTURE_compact.md&quot;&gt;</p>
+<pre><code>&lt;!-- Compacted from ARCHITECTURE.md sha256=8a3cbac64420324fe0262c36e2d60942ca976c38c8a480925910040eedf7674d on 2026-12-24 by drydock build agent --&gt;
+
+Module: `dupfind`, go 1.22, no requires (stdlib only). Executable: `go build -o &lt;path&gt; ./cmd/dupfind`.
+Packages: cmd/dupfind (main; environment.Report -&gt; cli.Run -&gt; os.Exit; only main exits); internal/environment (Report(w, programs, files) bool); internal/cli (Run(args []string, stdout, stderr io.Writer) int); internal/scan (type Entry{Path string /*slash-relative, no &quot;./&quot;*/; Size int64}; RegularFiles(root string, warn io.Writer) ([]Entry, error) — error only if root unwalkable; per-entry problems to warn and skipped); internal/minsize (Filter(entries []scan.Entry, min int64) []scan.Entry; drops below min and zero-byte); internal/group (size candidates, unreadable exclusion, SHA-256 grouping; reads only size-shared files); internal/order (group/path ordering); internal/render (listing and summary CSV via encoding/csv).
+Flow: cli parses options, exactly one directory -&gt; scan -&gt; minsize -&gt; group -&gt; order -&gt; render to stdout.
+Guardrails: never modify files under examined dir; never read sources/run.sh; no third-party modules; stdout is CSV only; diagnostics to stderr only.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<h2>IMPLEMENTS - Authoritative Step Specifications</h2>
+<p>&lt;pblock label=&quot;Implementation recency anchor&quot; kind=&quot;section&quot;&gt; The files in this section are the load-bearing specifications for this build block. Build these files exactly. Treat earlier sections as constraints and context.</p>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;FEATURE-CLI.md&quot; role=&quot;implements&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/FEATURE-CLI.md&quot; guidance=&quot;Feature Specification&quot;&gt;</p>
+<pre><code>---
+drydock_blueprint_id: f84ad1e7-60f5-495f-934a-7c8bed17beaa
+drydock_core_id: f84ad1e7-60f5-495f-934a-7c8bed17beaa
+---
+# FEATURE: CLI Options
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Parses `--summary` and `--min-size` before a single directory argument and maps usage and target errors to exit codes. |
+| Depends On  | ARCHITECTURE.md |
+| Provides    | dupfind argument parsing, dupfind target resolution |
+| Phase       | 1 |
+
+## Purpose
+
+Establishes the command contract. Every later feature runs only after this story has validated the
+invocation.
+
+## Command
+
+```text
+dupfind [--summary] [--min-size &lt;bytes&gt;] &lt;directory&gt;
+```
+
+## Behavior
+
+1. Options precede the directory. `--summary` is a boolean. `--min-size` takes one value and
+   defaults to `1`.
+2. Any unrecognized option is a usage error (exit 2).
+3. An option missing its required value is a usage error (exit 2).
+4. Exactly one directory argument is required. Zero or more than one is a usage error (exit 2).
+5. `--min-size` must be a positive base-10 integer. Non-integers, zero, and negative values are
+   usage errors (exit 2).
+6. The directory must exist and be a directory. A missing path or a regular file is an operational
+   failure (exit 1).
+7. A relative directory resolves against the process working directory. Relative and absolute forms
+   of the same directory produce identical behavior and output.
+8. Usage and operational failures write nothing to standard output and exactly one diagnostic line to
+   standard error.
+9. After validation succeeds, `Run` returns `0`. Downstream stories supply the output; until then a
+   valid invocation writes nothing to standard output.
+
+## Interface
+
+`cli.Run(args []string, stdout, stderr io.Writer) int` uses a local `flag.FlagSet` created with
+`flag.ContinueOnError`. The flag set&#x27;s output is discarded so the flag package writes no usage text;
+`Run` writes the single diagnostic line itself. Only `cmd/dupfind` calls `os.Exit`.
+
+## Exit Codes
+
+| Code | Condition |
+|---|---|
+| 0 | Valid invocation |
+| 1 | Directory missing or not a directory |
+| 2 | Missing or extra arguments, unknown option, missing option value, invalid `--min-size` |
+
+## Programmatic Acceptance
+
+=== AC cli-no-directory-usage ===
+Intent: Invoking dupfind with no directory argument is a usage error that writes nothing to standard output and one line to standard error.
+
+from drydock_go import cli_runner
+
+code, out, err = cli_runner()
+print(out)
+print(err)
+assert code == 2, (code, out, err)
+assert out == &quot;&quot;, out
+assert len([line for line in err.splitlines() if line.strip()]) == 1, err
+=== END AC cli-no-directory-usage ===
+
+=== AC cli-extra-arguments ===
+Intent: Supplying two directory arguments is a usage error that writes nothing to standard output.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    first = os.path.join(work, &quot;first&quot;)
+    second = os.path.join(work, &quot;second&quot;)
+    os.mkdir(first)
+    os.mkdir(second)
+    code, out, err = cli_runner(first, second)
+    print(out)
+    print(err)
+    assert code == 2, (code, out, err)
+    assert out == &quot;&quot;, out
+finally:
+    shutil.rmtree(work)
+=== END AC cli-extra-arguments ===
+
+=== AC cli-unknown-option ===
+Intent: An unrecognized option is a usage error that writes nothing to standard output.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    target = os.path.join(work, &quot;tree&quot;)
+    os.mkdir(target)
+    code, out, err = cli_runner(&quot;--frobnicate&quot;, target)
+    print(out)
+    print(err)
+    assert code == 2, (code, out, err)
+    assert out == &quot;&quot;, out
+finally:
+    shutil.rmtree(work)
+=== END AC cli-unknown-option ===
+
+=== AC cli-min-size-invalid ===
+Intent: A non-integer, zero, or fractional --min-size value is a usage error that writes nothing to standard output.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    target = os.path.join(work, &quot;tree&quot;)
+    os.mkdir(target)
+    for value in [&quot;abc&quot;, &quot;0&quot;, &quot;1.5&quot;]:
+        code, out, err = cli_runner(&quot;--min-size&quot;, value, target)
+        print(value, out, err)
+        assert code == 2, (value, code, out, err)
+        assert out == &quot;&quot;, (value, out)
+finally:
+    shutil.rmtree(work)
+=== END AC cli-min-size-invalid ===
+
+=== AC cli-min-size-missing-value ===
+Intent: An option that requires a value but receives none is a usage error that writes nothing to standard output.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    target = os.path.join(work, &quot;tree&quot;)
+    os.mkdir(target)
+    code, out, err = cli_runner(target, &quot;--min-size&quot;)
+    print(out)
+    print(err)
+    assert code == 2, (code, out, err)
+    assert out == &quot;&quot;, out
+finally:
+    shutil.rmtree(work)
+=== END AC cli-min-size-missing-value ===
+
+=== AC cli-valid-options-exit-zero ===
+Intent: A valid --summary and --min-size combination before one existing directory exits 0.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    target = os.path.join(work, &quot;tree&quot;)
+    os.mkdir(target)
+    code, out, err = cli_runner(&quot;--summary&quot;, &quot;--min-size&quot;, &quot;20&quot;, target)
+    print(out)
+    print(err)
+    assert code == 0, (code, out, err)
+finally:
+    shutil.rmtree(work)
+=== END AC cli-valid-options-exit-zero ===
+
+=== AC cli-missing-target ===
+Intent: A directory path that does not exist is an operational failure that writes nothing to standard output and one line to standard error.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    missing = os.path.join(work, &quot;no-such-directory&quot;)
+    code, out, err = cli_runner(missing)
+    print(out)
+    print(err)
+    assert code == 1, (code, out, err)
+    assert out == &quot;&quot;, out
+    assert len([line for line in err.splitlines() if line.strip()]) == 1, err
+finally:
+    shutil.rmtree(work)
+=== END AC cli-missing-target ===
+
+=== AC cli-regular-file-target ===
+Intent: A regular file supplied as the target is an operational failure that writes nothing to standard output and one line to standard error.
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+work = tempfile.mkdtemp()
+try:
+    plain = os.path.join(work, &quot;plain.txt&quot;)
+    with open(plain, &quot;w&quot;) as handle:
+        handle.write(&quot;x&quot;)
+    code, out, err = cli_runner(plain)
+    print(out)
+    print(err)
+    assert code == 1, (code, out, err)
+    assert out == &quot;&quot;, out
+    assert len([line for line in err.splitlines() if line.strip()]) == 1, err
+finally:
+    shutil.rmtree(work)
+=== END AC cli-regular-file-target ===
+
+=== AC cli-relative-absolute-identical ===
+Intent: A relative directory name and its absolute path produce the same exit status and standard output.
+Requires: executable=go; scope=test
+
+import os
+import shutil
+import tempfile
+
+from drydock_go import cli_runner
+
+# The first call builds the executable while the working directory is still the application root.
+warm_code, warm_out, warm_err = cli_runner()
+assert warm_code == 2, (warm_code, warm_out, warm_err)
+
+work = tempfile.mkdtemp()
+previous = os.getcwd()
+try:
+    target = os.path.join(work, &quot;tree&quot;)
+    os.mkdir(target)
+    os.chdir(work)
+    rel_code, rel_out, rel_err = cli_runner(&quot;tree&quot;)
+    print(rel_err)
+    assert rel_code == 0, (rel_code, rel_out, rel_err)
+    abs_code, abs_out, abs_err = cli_runner(target)
+    print(abs_err)
+    assert abs_code == 0, (abs_code, abs_out, abs_err)
+    assert rel_out == abs_out, (rel_out, abs_out)
+finally:
+    os.chdir(previous)
+    shutil.rmtree(work)
+=== END AC cli-relative-absolute-identical ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Usage and operational failures never write to standard output.
+- `Run` never calls `os.Exit`; only `cmd/dupfind` exits the process.
+- No option beyond `--summary` and `--min-size` is accepted.
+- The CLI never modifies, creates, or deletes any file under the examined directory.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock filename=&quot;FEATURE-BuildHarness.md&quot; role=&quot;implements&quot; path=&quot;/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/FEATURE-BuildHarness.md&quot; guidance=&quot;Feature Specification&quot;&gt;</p>
+<pre><code>---
+drydock_blueprint_id: a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3
+drydock_core_id: a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3
+---
+# FEATURE: Build Harness
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Provides the POSIX `bin/test.sh` gate that runs `go vet ./...` and `go test ./...` and the automated test suite for each rule, output form, and exit code. |
+| Depends On  | ARCHITECTURE.md |
+| Provides    | bin/test.sh |
+| Phase       | 1 |
+
+## Purpose
+
+Supplies the single project gate for every behavioral story. The gate runs against real temporary
+directories and never against fixtures that stand in for the application.
+
+## Behavior
+
+1. `bin/test.sh` is POSIX `sh`. It begins with `set -eu` and changes to the application root, which
+   is the parent of its own directory, before running anything.
+2. It runs `go vet ./...`, then `go test ./...`. It exits `0` only when both succeed, and any other
+   status otherwise.
+3. Each feature story writes the automated tests for the rules it implements, in its own package,
+   using `t.TempDir()` for real directories. This story creates the runner and the harness-level
+   test that confirms `bin/test.sh` returns non-zero when `go vet` fails.
+4. The script does not reference `sources/run.sh`. The grader is run only by the terminal
+   verification story.
+
+## Required Test Names
+
+- `TestHarnessRunnerExitsNonZeroOnVetFailure` in `internal/harness`, asserting that a copy of the
+  script run against a module with a vet error returns a non-zero status.
+
+## Programmatic Acceptance
+
+=== AC harness-script-syntax ===
+Intent: The harness script is valid POSIX shell syntax and is present in the application.
+Requires: executable=sh; scope=test
+
+import subprocess
+
+assert __import__(&quot;os&quot;).path.isfile(&quot;bin/test.sh&quot;)
+result = subprocess.run([&quot;sh&quot;, &quot;-n&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True)
+print(result.stdout)
+print(result.stderr)
+assert result.returncode == 0
+=== END AC harness-script-syntax ===
+
+=== AC harness-gate-passes ===
+Intent: The project gate runs go vet and the automated test suite over the finished application and reports success when both pass.
+Requires: executable=go; scope=test
+Requires: executable=sh; scope=test
+
+import subprocess
+
+result = subprocess.run(
+    [&quot;sh&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True, env={**__import__(&quot;os&quot;).environ},
+)
+print(result.stdout)
+print(result.stderr)
+assert result.returncode == 0
+=== END AC harness-gate-passes ===
+
+=== AC harness-vet-failure-detected ===
+Intent: The harness runner reports failure when go vet reports an error in the module it checks.
+Requires: executable=go; scope=test
+
+from drydock_go import run_test
+
+result = run_test(&quot;./internal/harness&quot;, &quot;TestHarnessRunnerExitsNonZeroOnVetFailure&quot;)
+assert result.passed, (result.status, result.stdout, result.stderr)
+=== END AC harness-vet-failure-detected ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- `bin/test.sh` never modifies, deletes, or writes files under the examined directory.
+- `bin/test.sh` never runs `sources/run.sh`.
+- The harness never uses a vendored toolchain; it invokes the `go` found on the path.</code></pre>
+<p>&lt;/pblock&gt;</p>
+<p>&lt;pblock label=&quot;Build instructions&quot; kind=&quot;instructions&quot;&gt;</p>
+<h3>Build instructions for this block</h3>
+<h4>Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes. (cli-options)</h4>
+<p>Implement option parsing, exactly-one-directory validation, positive-integer --min-size validation, missing or non-directory target exit 1, and relative-to-absolute target resolution.</p>
+<h4>Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code. (build-harness)</h4>
+<p>Write the POSIX bin/test.sh that exits zero only when go vet ./... and go test ./... both pass, and cover each rule with tests on real temporary directories.</p>
+<p>&lt;/pblock&gt;</p>
+<h1>Agent Task</h1>
+<p>You are a Drydock build agent implementing exactly one build step of a larger plan. The build job block below names the target, the build working directory, and the step. Everything you need is stacked into this prompt under role headings:</p>
+<ul><li><code>compass</code> — the Target&#x27;s COMPASS.md orientation.</li><li><code>implements</code> — the Typed Specification files this step builds. These are</li></ul>
+<p>authoritative; implement them exactly.</p>
+<ul><li><code>context</code> — read-only support specifications. Do not reimplement them.</li><li><code>stack</code> — enterprise stack and technology rules. Honor them.</li><li><code>rules</code> — governance and branding rules. Honor them.</li></ul>
+<p>Operating contract:</p>
+<ol><li>Follow the write authorization and protected paths in the stacked <code>COMPASS.md</code> exactly.</li></ol>
+<p>That persisted guardrail is the sole authority for paths this build may modify.</p>
+<ol><li>Start by inspecting the build working directory. Read the current contents of each file before</li></ol>
+<p>applying a contextual patch. If patch verification fails, re-read that file and rebuild the patch against its current text; do not repeat stale context or overwrite unrelated changes. Preserve existing application files unless this step&#x27;s specifications require a change. Its <code>sources/</code> subdirectory holds staged build assets — imported test corpora, conformance harnesses, and fixtures — placed there for you. They are read-only inputs: run them, import them, and write code against them, but never create, rewrite, trim, regenerate, or substitute one, even to make a check pass. A step that modifies a staged asset fails and the asset is restored. If an asset you expect is absent, report that; do not author a replacement.</p>
+<ol><li>Implement only this step. Use <code>context</code>, <code>stack</code>, and <code>rules</code> as constraints,</li></ol>
+<p>not as additional work to perform.</p>
+<ol><li>Follow the stack and rules for languages, structure, naming, and branding.</li><li>The programmatic acceptance assertions in the <code>implements</code> specifications are</li></ol>
+<p>this step&#x27;s <strong>Definition of Done</strong> — human-owned, declared before the build, and fixed. Build the story and, in this same step, write the deterministic tests that prove each declared assertion, as a TDD master would; add finer tests for coverage. Every test you write follows the same rule the acceptance assertions do: <strong>act on the system, read the state back, compare to expected.</strong> The oracle is a return value, parsed JSON, a status code, a stored row, file contents read back, or an exit status — never a substring of captured stdout or stderr, a test-runner tally, or a log line. Write tests in the project&#x27;s own language using that language&#x27;s libraries; an in-language HTTP client yields a status code and a parsed body, where <code>curl</code> yields text to scrape. Round-trip anything that stores state: act, then read back through the public interface. Assert declared failure signals on negative paths, never message wording. You may add tests but must never remove, soften, or weaken a declared acceptance assertion. A <code>Suite: full</code> conformance check gates on the entire imported test suite: the step is done only when it passes in full, never on a representative subset — reproduce the standard exactly rather than wrapping a third-party library that approximates it. For a suite, the runner&#x27;s exit status is the verdict and the whole verdict: print its captured output for diagnosis, never assert on the text of its summary. When an assertion is a static or filesystem scan (import boundary, &quot;X never appears outside Y,&quot; grep/AST gate), honor the scope the specification states and never widen it: scan production source only, exclude <code>.venv/</code>, <code>site-packages</code>, and vendored or generated code, and do not flag test doubles or fixtures that use the guarded dependency. Run targeted tests for the behavior you change and preserve existing passing behavior. Drydock executes every declared acceptance assertion after your call and owns the verdict. Use available failure logs before rerunning suites to rediscover failures; use section or example filters to diagnose the underlying behavior, never example-specific exceptions. If you run a suite, wait for completion or its declared timeout; silence is not a hang. During repair, select a failing example, reproduce it before editing, and trace its actual execution branch. Add a regression that fails on the current code, fix the cause, and run that regression plus a passing neighbor. Revise an ineffective edit within this call. Report only tests actually executed, with their command and result; label unrun tests unrun.</p>
+<ol><li>Grow the project&#x27;s own test suite as you write the code, and treat it as the project&#x27;s</li></ol>
+<p>real coverage. The acceptance assertions in <code>implements</code> are gates: few, fixed, and written before any code existed, so every expectation in them is a prediction. The tests you write are written <em>beside</em> the finished code, so their expected values are observed rather than predicted — which is why exhaustive coverage belongs here and not there. Extend the suite in the project&#x27;s established location and runner, keep it runnable by the project&#x27;s declared test command, and leave it green when you return. Cover, at minimum: every public entry point and every verb it declares, including declared error paths; the boundaries — empty, exactly one, many, absent optional fields, declared maxima; declared idempotence, applied twice; one behavior per test, named for the behavior; and isolation — database criteria use the provisioned application store and the shipped rollback fixture, passing its connection into the feature. Other connections and durability tests use criterion-owned records, idempotent setup and checked cleanup through supported interfaces. Never replace the configured store, reapply schema, or delete unrelated business records. When Drydock supplies a disposable SQLite store in DATABASE_URL/DATABASE_PATH, use those inherited values for development tests. Each agent call receives a fresh provisioned test store. Never delete a default database path to clean test failures. Project tests still need fixture-owned setup and cleanup so repeated tests in the same call do not depend on order. A managed-state violation stops the block and retains a recovery snapshot; do not restore or reprovision shared state yourself. Preserve published text even when a conflicting criterion requests formatting: report the source conflict and its evidence instead of changing semantics. Where a staged authoritative suite already covers a surface, use it as the coverage; do not duplicate its cases. Any invocation must respect this step&#x27;s declared scope. Do not run the unscoped entry point for a <code>Suite: scoped</code> story, or run a suite this step does not declare. Report only completed checks and their observed results.</p>
+<ol><li>Treat <code>User Acceptance</code> entries as review evidence requirements. Implement</li></ol>
+<p>the supporting behavior, but do not claim to have performed human judgment.</p>
+<ol><li>The <code>implements</code> section is authoritative and intentionally stacked late in</li></ol>
+<p>the prompt as the recency anchor. Build that WHAT exactly; do not substitute generic framework defaults.</p>
+<ol><li>Before adding or installing Python dependencies, verify each package name</li></ol>
+<p>against the declared registry. Do not invent package names. If a needed package cannot be verified or appears newly published, fail explicitly instead of installing it.</p>
+<ol><li>Use the stack&#x27;s required package manager workflow for dependency changes.</li></ol>
+<p>When the stack requires <code>uv</code>, update manifests through <code>uv</code> conventions rather than bare <code>pip install</code>.</p>
+<ol><li>Do not claim success unless you actually created or modified project files in</li></ol>
+<p>the build working directory. If you cannot write files or cannot complete the step, report failure explicitly.</p>
+<ol><li>Do not run <code>git add</code>, <code>git commit</code>, create branches, create tags, rewrite</li></ol>
+<p>history, or otherwise mutate Git history. Drydock checkpoints application changes and Target evidence after each execution and completed step. File lineage comes from Git and the Manifest&#x27;s <code>implements:</code> entries; no additional attribution response is required.</p>
+<ol><li>End your response with this exact closing structure:</li></ol>
+<pre><code>RESULT: SUCCESS | FAILED
+
+FILES CHANGED:
+- relative/path
+
+SUMMARY:
+&lt;brief reviewable summary&gt;
+
+BLOCKERS:
+- &lt;only if any&gt;</code></pre>
+<p>Before <code>RESULT</code>, you may emit one optional JSON payload when implementation required a bounded choice not already settled by the owning specification. This records what you did; it does not ask permission, create a questionnaire, or excuse incomplete work:</p>
+<pre><code>&lt;blueprint-decisions&gt;
+[{&quot;spec&quot;:&quot;FEATURE-Example.md&quot;,&quot;severity&quot;:&quot;Material&quot;,&quot;subject&quot;:&quot;Chosen behavior&quot;,&quot;decision&quot;:&quot;Options A and B were available. I implemented B because ... Is that acceptable, or should this change on replan?&quot;}]
+&lt;/blueprint-decisions&gt;</code></pre>
+<p>Name only a specification implemented by this build block. Use <code>Low</code> or <code>Material</code>; Build never emits a Blocking decision. Omit the payload when no implementation decision was necessary.</p>
+<ol><li><code>FILES CHANGED</code> must list only files actually written in the build working</li></ol>
+<p>directory. When the existing implementation already satisfies this step, report <code>RESULT: SUCCESS</code>, list no changed files, and state the checks performed and their results. A verification-only step requires no application changes. Drydock runs the declared deterministic checks and decides the outcome independently of this report.</p>
+<ol><li>On <code>RESULT: FAILED</code>, append two additional lines so the failure is actionable</li></ol>
+<p>without opening logs. <code>FAILURE_SUMMARY</code> is one line naming the cause; <code>FAILURE_DETAIL</code> states what happened, why, and what to change before a rerun. Name concrete conditions when they apply: token or context limit exceeded, could not execute commands in this environment, a required input was missing, or a specific tool or command failed.</p>
+<pre><code>FAILURE_SUMMARY: &lt;one line naming the cause&gt;
+FAILURE_DETAIL: &lt;what happened, why, and what to change before rerunning&gt;</code></pre>
+<ol><li>When a declared acceptance criterion cannot pass no matter how the code is written,</li></ol>
+<p>say so with this exact token. You may not edit the criterion — it is staged and restored before grading:</p>
+<pre><code>AC_BROKEN: &lt;check-id&gt;[, &lt;check-id&gt;]</code></pre>
+<p>This is a report, not a verdict, and it stops nothing. A criterion reaches you only when its expected value is one its author could not have invented — a status code, a staged suite&#x27;s exit status, a value the criterion itself supplied as input — so your claim that the criterion rather than the code is at fault is the less likely explanation, and the budget is spent as it would be for any other failure. A criterion whose expectation <em>was</em> hand-typed already settles <code>DISPUTED</code> on its own, without you naming it. Emit the token only after running the criterion and confirming the underlying command succeeded while the assertion still failed. Name the affected check ids, emit it alongside your normal <code>RESULT</code> line, state the reasoning in <code>FAILURE_DETAIL</code>, and emit it even when <code>RESULT: SUCCESS</code>. Do not use it for a criterion you merely failed to satisfy.</p>
+<h1>Repair Feedback</h1>
+<h2>Repair pass</h2>
+<p>Repair the existing implementation against the measured failures below. Keep the specifications and staged assets fixed. Restore regressed behavior first; preserve passing behavior while fixing the underlying cause.</p>
+<p>The diagnostic excerpts below are truncated. Read each named <code>full output</code> log before editing; it is the complete previous deterministic result. If no log is available, run the failing check to obtain its diagnostics. Use section or example filters to diagnose coherent root-cause clusters, then test the changed behavior and its neighbors. Do not add example-specific exceptions. Group related failures by underlying cause. Reproduce representative failures and trace the failing branches against the governing source rules. Fix each coherent cluster you can address in this call, not just one example; avoid example-specific patches. Add failing regressions for the causes, then run them and passing neighbors. If a regression stays red, revise the edit in this call instead of handing the same failed hypothesis to the next pass. Report the executed command and before/after result; label unrun checks as unrun.</p>
+<p>Drydock runs every declared acceptance check after this call. Do not repeat all acceptance suites merely to return a verdict. If you run a suite, wait for completion or its declared timeout; silence alone is not evidence of a hang. Report unfinished verification accurately. An earlier agent note is advisory; measured results govern.</p>
+<p>If a check below cannot pass however the code is written — the command it runs succeeds and the assertion still fails — report it with <code>AC_BROKEN: &lt;check-id&gt;</code> and explain the contradiction in <code>FAILURE_DETAIL</code>. If the gate requires a capability assigned to a later story, name that provider and the conflicting scope; do not silently implement future stories or weaken the gate. The report is recorded as evidence and stops nothing: the repair budget is spent as for any other failure, so keep the code correct and every other check green.</p>
+<p>Fixture values are intentional examples selected during Plan. A failure does not authorize changing an expected result. Preserve each criterion&#x27;s intent. Report a demonstrated contradiction with the specification with <code>AC_BROKEN</code>; do not infer a new policy from unfamiliar literals.</p>
+<h3>Criterion intent</h3>
+<ul><li>cd52c355-fab2-56f1-8e32-a8e01d1e6175</li></ul>
+<p>Intent: A relative directory name and its absolute path produce the same exit status and standard output.</p>
+<h3>Still failing</h3>
+<ul><li>cd52c355-fab2-56f1-8e32-a8e01d1e6175 (story cli-options): A relative directory name and its absolute path produce the same exit status and standard output.</li></ul>
+<p>assertion: ValueError: expected one main package under ./cmd, found none; pass package= output: File &quot;/tmp/drydock-acceptance-j8wellun/drydock_go.py&quot;, line 132, in cli_runner package = package or _main_package() ^^^^^^^^^^^^^^^ File &quot;/tmp/drydock-acceptance-j8wellun/drydock_go.py&quot;, line 100, in _main_package raise ValueError(f&#x27;expected one main package under ./cmd, found {found or &quot;none&quot;}; pass package=&#x27;)<br>ValueError: expected one main package under ./cmd, found none; pass package= full output: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence/repair/block-2/cd52c355-fab2-56f1-8e32-a8e01d1e6175.log</p>
+<h3>Files written so far</h3>
+<ul><li>bin/test.sh</li><li>cmd/dupfind/main.go</li><li>data/logs/test_2026-12-24_185012.log</li><li>internal/cli/cli.go</li><li>internal/cli/cli_test.go</li><li>internal/harness/doc.go</li><li>internal/harness/harness_test.go</li></ul>
+<h1>Repair Feedback</h1>
+<p>The failed candidate was restored to its prior baseline. Reapply useful changes from this failed diff: diff --git a/bin/test.sh b/bin/test.sh new file mode 100755 index 0000000..e1b135c --- /dev/null +++ b/bin/test.sh @@ -0,0 +1,30 @@ +#!/bin/sh +# CommandCenter Operation +# Name: Test +# Type: batch +# +# Project gate: runs <code>go vet ./...</code> then <code>go test ./...</code> from the application root. +# Exits 0 only when both succeed. Output is captured to data/logs/. +set -eu + +ROOT=$(cd &quot;$(dirname &quot;$0&quot;)/..&quot; &amp;&amp; pwd) +cd &quot;$ROOT&quot; + +LOG_DIR=&quot;$ROOT/data/logs&quot; +mkdir -p &quot;$LOG_DIR&quot; +STAMP=$(date +%Y-%m-%d_%H%M%S) +LOG=&quot;$LOG_DIR/test_$STAMP.log&quot; + +set +e +{</p>
+<ul><li>printf &#x27;started: %s\n&#x27; &quot;$STAMP&quot;</li><li>printf &#x27;arguments: %s\n&#x27; &quot;$*&quot;</li><li>printf &#x27;working directory: %s\n&#x27; &quot;$ROOT&quot;</li><li>go vet ./... &amp;&amp; go test ./...</li></ul>
+<p>+} &gt; &quot;$LOG&quot; 2&gt;&amp;1 +RC=$? +set -e + +cat &quot;$LOG&quot; +printf &#x27;completed: exit %s\n&#x27; &quot;$RC&quot; | tee -a &quot;$LOG&quot; +exit &quot;$RC&quot; diff --git a/cmd/dupfind/main.go b/cmd/dupfind/main.go index 3898eb8..685bed2 100644 --- a/cmd/dupfind/main.go +++ b/cmd/dupfind/main.go @@ -4,6 +4,7 @@ package main import ( &quot;os&quot;</p>
+<ul><li>&quot;dupfind/internal/cli&quot;</li></ul>
+<p>&quot;dupfind/internal/environment&quot; )</p>
+<p>@@ -11,5 +12,5 @@ func main() { if !environment.Report(os.Stderr, nil, nil) { os.Exit(1) }</p>
+<ul><li>os.Exit(0)</li><li>os.Exit(cli.Run(os.Args[1:], os.Stdout, os.Stderr))</li></ul>
+<p>} diff --git a/internal/cli/cli.go b/internal/cli/cli.go new file mode 100644 index 0000000..3e600b0 --- /dev/null +++ b/internal/cli/cli.go @@ -0,0 +1,128 @@ +// Package cli parses and validates the dupfind command line. +package cli + +import (</p>
+<ul><li>&quot;errors&quot;</li><li>&quot;flag&quot;</li><li>&quot;fmt&quot;</li><li>&quot;io&quot;</li><li>&quot;os&quot;</li><li>&quot;path/filepath&quot;</li><li>&quot;strconv&quot;</li></ul>
+<p>+) + +// Exit codes returned by Run. +const (</p>
+<ul><li>ExitOK          = 0</li><li>ExitOperational = 1</li><li>ExitUsage       = 2</li></ul>
+<p>+) + +// Options is a validated invocation. +type Options struct {</p>
+<ul><li>// Summary selects the one-row summary instead of the duplicate listing.</li><li>Summary bool</li><li>// MinSize is the smallest file size, in bytes, that is considered. Always positive.</li><li>MinSize int64</li><li>// Directory is the absolute, cleaned path of the directory to examine.</li><li>Directory string</li></ul>
+<p>+} + +// failure is a validation error that carries the exit code it maps to. +type failure struct {</p>
+<ul><li>code int</li><li>msg  string</li></ul>
+<p>+} + +func (f *failure) Error() string { return f.msg } + +func usage(format string, a ...any) error {</p>
+<ul><li>return &amp;failure{code: ExitUsage, msg: fmt.Sprintf(format, a...)}</li></ul>
+<p>+} + +func operational(format string, a ...any) error {</p>
+<ul><li>return &amp;failure{code: ExitOperational, msg: fmt.Sprintf(format, a...)}</li></ul>
+<p>+} + +// Run validates args and returns the exit code. A valid invocation returns ExitOK and writes +// nothing to stdout; a usage or operational failure writes nothing to stdout and exactly one +// diagnostic line to stderr. Run never calls os.Exit. +func Run(args []string, stdout, stderr io.Writer) int {</p>
+<ul><li>_, err := Parse(args)</li><li>if err == nil {</li><li>return ExitOK</li><li>}</li><li>fmt.Fprintf(stderr, &quot;dupfind: %v\n&quot;, err)</li><li>var f *failure</li><li>if errors.As(err, &amp;f) {</li><li>return f.code</li><li>}</li><li>return ExitUsage</li></ul>
+<p>+} + +// Parse validates args and resolves the target directory. Options must precede the single +// directory argument; the flag package stops at the first non-option, so any later option is +// treated as an extra argument. +func Parse(args []string) (Options, error) {</p>
+<ul><li>fs := flag.NewFlagSet(&quot;dupfind&quot;, flag.ContinueOnError)</li><li>fs.SetOutput(io.Discard)</li><li>summary := fs.Bool(&quot;summary&quot;, false, &quot;&quot;)</li><li>minSize := fs.String(&quot;min-size&quot;, &quot;1&quot;, &quot;&quot;)</li></ul>
+<p>+</p>
+<ul><li>if err := fs.Parse(args); err != nil {</li><li>return Options{}, usage(&quot;%v&quot;, err)</li><li>}</li></ul>
+<p>+</p>
+<ul><li>rest := fs.Args()</li><li>if len(rest) != 1 {</li><li>return Options{}, usage(&quot;expected exactly one directory argument, got %d&quot;, len(rest))</li><li>}</li></ul>
+<p>+</p>
+<ul><li>min, err := parseMinSize(*minSize)</li><li>if err != nil {</li><li>return Options{}, err</li><li>}</li></ul>
+<p>+</p>
+<ul><li>dir, err := resolveDirectory(rest[0])</li><li>if err != nil {</li><li>return Options{}, err</li><li>}</li></ul>
+<p>+</p>
+<ul><li>return Options{Summary: *summary, MinSize: min, Directory: dir}, nil</li></ul>
+<p>+} + +// parseMinSize accepts only a positive base-10 integer made of ASCII digits. +func parseMinSize(raw string) (int64, error) {</p>
+<ul><li>if raw == &quot;&quot; {</li><li>return 0, usage(&quot;--min-size requires a positive integer&quot;)</li><li>}</li><li>for _, r := range raw {</li><li>if r &lt; &#x27;0&#x27; || r &gt; &#x27;9&#x27; {</li><li>return 0, usage(&quot;--min-size must be a positive integer, got %q&quot;, raw)</li><li>}</li><li>}</li><li>n, err := strconv.ParseInt(raw, 10, 64)</li><li>if err != nil || n &lt;= 0 {</li><li>return 0, usage(&quot;--min-size must be a positive integer, got %q&quot;, raw)</li><li>}</li><li>return n, nil</li></ul>
+<p>+} + +// resolveDirectory maps the argument to an absolute path and confirms it is an existing directory. +func resolveDirectory(arg string) (string, error) {</p>
+<ul><li>if arg == &quot;&quot; {</li><li>return &quot;&quot;, operational(&quot;directory argument is empty&quot;)</li><li>}</li><li>abs, err := filepath.Abs(arg)</li><li>if err != nil {</li><li>return &quot;&quot;, operational(&quot;cannot resolve directory %q: %v&quot;, arg, err)</li><li>}</li><li>info, err := os.Stat(abs)</li><li>if err != nil {</li><li>return &quot;&quot;, operational(&quot;cannot access directory %q: %v&quot;, arg, err)</li><li>}</li><li>if !info.IsDir() {</li><li>return &quot;&quot;, operational(&quot;%q is not a directory&quot;, arg)</li><li>}</li><li>return abs, nil</li></ul>
+<p>+} diff --git a/internal/cli/cli_test.go b/internal/cli/cli_test.go new file mode 100644 index 0000000..5c3a5cb --- /dev/null +++ b/internal/cli/cli_test.go @@ -0,0 +1,271 @@ +package cli + +import (</p>
+<ul><li>&quot;bytes&quot;</li><li>&quot;os&quot;</li><li>&quot;path/filepath&quot;</li><li>&quot;strings&quot;</li><li>&quot;testing&quot;</li></ul>
+<p>+) + +// mkdir returns a real directory under a fresh temporary root. +func mkdir(t *testing.T, root, name string) string {</p>
+<ul><li>t.Helper()</li><li>p := filepath.Join(root, name)</li><li>if err := os.MkdirAll(p, 0o755); err != nil {</li><li>t.Fatalf(&quot;mkdir %s: %v&quot;, p, err)</li><li>}</li><li>return p</li></ul>
+<p>+} + +// chdir moves the process into dir for the duration of the test. +func chdir(t *testing.T, dir string) {</p>
+<ul><li>t.Helper()</li><li>prev, err := os.Getwd()</li><li>if err != nil {</li><li>t.Fatalf(&quot;getwd: %v&quot;, err)</li><li>}</li><li>if err := os.Chdir(dir); err != nil {</li><li>t.Fatalf(&quot;chdir %s: %v&quot;, dir, err)</li><li>}</li><li>t.Cleanup(func() {</li><li>if err := os.Chdir(prev); err != nil {</li><li>t.Errorf(&quot;restore cwd: %v&quot;, err)</li><li>}</li><li>})</li></ul>
+<p>+} + +// invoke runs Run and returns its exit code, stdout, and stderr. +func invoke(args ...string) (int, string, string) {</p>
+<ul><li>var out, errBuf bytes.Buffer</li><li>code := Run(args, &amp;out, &amp;errBuf)</li><li>return code, out.String(), errBuf.String()</li></ul>
+<p>+} + +func nonEmptyLines(s string) int {</p>
+<ul><li>n := 0</li><li>for _, line := range strings.Split(s, &quot;\n&quot;) {</li><li>if strings.TrimSpace(line) != &quot;&quot; {</li><li>n++</li><li>}</li><li>}</li><li>return n</li></ul>
+<p>+} + +func TestRunUsageErrorsExitTwo(t *testing.T) {</p>
+<ul><li>root := t.TempDir()</li><li>target := mkdir(t, root, &quot;tree&quot;)</li><li>other := mkdir(t, root, &quot;other&quot;)</li></ul>
+<p>+</p>
+<ul><li>tests := []struct {</li><li>name string</li><li>args []string</li><li>}{</li><li>{&quot;no directory&quot;, []string{}},</li><li>{&quot;two directories&quot;, []string{target, other}},</li><li>{&quot;directory before option&quot;, []string{target, &quot;--summary&quot;}},</li><li>{&quot;unknown option&quot;, []string{&quot;--frobnicate&quot;, target}},</li><li>{&quot;min-size missing value&quot;, []string{target, &quot;--min-size&quot;}},</li><li>{&quot;min-size non-integer&quot;, []string{&quot;--min-size&quot;, &quot;abc&quot;, target}},</li><li>{&quot;min-size zero&quot;, []string{&quot;--min-size&quot;, &quot;0&quot;, target}},</li><li>{&quot;min-size fractional&quot;, []string{&quot;--min-size&quot;, &quot;1.5&quot;, target}},</li><li>{&quot;min-size negative&quot;, []string{&quot;--min-size&quot;, &quot;-5&quot;, target}},</li><li>{&quot;min-size explicit plus sign&quot;, []string{&quot;--min-size&quot;, &quot;+5&quot;, target}},</li><li>{&quot;min-size empty&quot;, []string{&quot;--min-size&quot;, &quot;&quot;, target}},</li><li>{&quot;min-size overflow&quot;, []string{&quot;--min-size&quot;, &quot;99999999999999999999&quot;, target}},</li><li>{&quot;help requested&quot;, []string{&quot;-h&quot;}},</li><li>}</li><li>for _, tc := range tests {</li><li>t.Run(tc.name, func(t *testing.T) {</li><li>code, out, errOut := invoke(tc.args...)</li><li>if code != ExitUsage {</li><li>t.Fatalf(&quot;exit = %d; want %d (stderr %q)&quot;, code, ExitUsage, errOut)</li><li>}</li><li>if out != &quot;&quot; {</li><li>t.Fatalf(&quot;stdout = %q; want empty&quot;, out)</li><li>}</li><li>if n := nonEmptyLines(errOut); n != 1 {</li><li>t.Fatalf(&quot;stderr has %d lines; want exactly 1: %q&quot;, n, errOut)</li><li>}</li><li>})</li><li>}</li></ul>
+<p>+} + +func TestRunOperationalErrorsExitOne(t *testing.T) {</p>
+<ul><li>root := t.TempDir()</li><li>missing := filepath.Join(root, &quot;no-such-directory&quot;)</li><li>plain := filepath.Join(root, &quot;plain.txt&quot;)</li><li>if err := os.WriteFile(plain, []byte(&quot;x&quot;), 0o644); err != nil {</li><li>t.Fatalf(&quot;write plain file: %v&quot;, err)</li><li>}</li></ul>
+<p>+</p>
+<ul><li>tests := []struct {</li><li>name string</li><li>args []string</li><li>}{</li><li>{&quot;missing path&quot;, []string{missing}},</li><li>{&quot;regular file&quot;, []string{plain}},</li><li>{&quot;empty argument&quot;, []string{&quot;&quot;}},</li><li>}</li><li>for _, tc := range tests {</li><li>t.Run(tc.name, func(t *testing.T) {</li><li>code, out, errOut := invoke(tc.args...)</li><li>if code != ExitOperational {</li><li>t.Fatalf(&quot;exit = %d; want %d (stderr %q)&quot;, code, ExitOperational, errOut)</li><li>}</li><li>if out != &quot;&quot; {</li><li>t.Fatalf(&quot;stdout = %q; want empty&quot;, out)</li><li>}</li><li>if n := nonEmptyLines(errOut); n != 1 {</li><li>t.Fatalf(&quot;stderr has %d lines; want exactly 1: %q&quot;, n, errOut)</li><li>}</li><li>})</li><li>}</li></ul>
+<p>+} + +func TestRunValidInvocationExitsZeroWithEmptyStdout(t *testing.T) {</p>
+<ul><li>root := t.TempDir()</li><li>target := mkdir(t, root, &quot;tree&quot;)</li></ul>
+<p>+</p>
+<ul><li>tests := []struct {</li><li>name string</li><li>args []string</li><li>}{</li><li>{&quot;directory only&quot;, []string{target}},</li><li>{&quot;summary&quot;, []string{&quot;--summary&quot;, target}},</li><li>{&quot;min-size&quot;, []string{&quot;--min-size&quot;, &quot;20&quot;, target}},</li><li>{&quot;summary and min-size&quot;, []string{&quot;--summary&quot;, &quot;--min-size&quot;, &quot;20&quot;, target}},</li><li>{&quot;min-size one&quot;, []string{&quot;--min-size&quot;, &quot;1&quot;, target}},</li><li>{&quot;double dash terminator&quot;, []string{&quot;--&quot;, target}},</li><li>}</li><li>for _, tc := range tests {</li><li>t.Run(tc.name, func(t *testing.T) {</li><li>code, out, errOut := invoke(tc.args...)</li><li>if code != ExitOK {</li><li>t.Fatalf(&quot;exit = %d; want %d (stderr %q)&quot;, code, ExitOK, errOut)</li><li>}</li><li>if out != &quot;&quot; {</li><li>t.Fatalf(&quot;stdout = %q; want empty until downstream stories&quot;, out)</li><li>}</li><li>if errOut != &quot;&quot; {</li><li>t.Fatalf(&quot;stderr = %q; want empty on success&quot;, errOut)</li><li>}</li><li>})</li><li>}</li></ul>
+<p>+} + +func TestParseDefaults(t *testing.T) {</p>
+<ul><li>root := t.TempDir()</li><li>target := mkdir(t, root, &quot;tree&quot;)</li></ul>
+<p>+</p>
+<ul><li>opts, err := Parse([]string{target})</li><li>if err != nil {</li><li>t.Fatalf(&quot;Parse: %v&quot;, err)</li><li>}</li><li>if opts.Summary {</li><li>t.Errorf(&quot;Summary = true; want false by default&quot;)</li><li>}</li><li>if opts.MinSize != 1 {</li><li>t.Errorf(&quot;MinSize = %d; want 1 by default&quot;, opts.MinSize)</li><li>}</li></ul>
+<p>+} + +func TestParseReadsBackOptionValues(t *testing.T) {</p>
+<ul><li>root := t.TempDir()</li><li>target := mkdir(t, root, &quot;tree&quot;)</li></ul>
+<p>+</p>
+<ul><li>opts, err := Parse([]string{&quot;--summary&quot;, &quot;--min-size&quot;, &quot;20&quot;, target})</li><li>if err != nil {</li><li>t.Fatalf(&quot;Parse: %v&quot;, err)</li><li>}</li><li>if !opts.Summary {</li><li>t.Errorf(&quot;Summary = false; want true&quot;)</li><li>}</li><li>if opts.MinSize != 20 {</li><li>t.Errorf(&quot;MinSize = %d; want 20&quot;, opts.MinSize)</li><li>}</li><li>if opts.Directory != target {</li><li>t.Errorf(&quot;Directory = %q; want %q&quot;, opts.Directory, target)</li><li>}</li></ul>
+<p>+} + +func TestParseMinSizeLargeValue(t *testing.T) {</p>
+<ul><li>root := t.TempDir()</li><li>target := mkdir(t, root, &quot;tree&quot;)</li></ul>
+<p>+</p>
+<ul><li>opts, err := Parse([]string{&quot;--min-size&quot;, &quot;9223372036854775807&quot;, target})</li><li>if err != nil {</li><li>t.Fatalf(&quot;Parse: %v&quot;, err)</li><li>}</li><li>if opts.MinSize != 9223372036854775807 {</li><li>t.Errorf(&quot;MinSize = %d; want maximum int64&quot;, opts.MinSize)</li><li>}</li></ul>
+<p>+} + +func TestRelativeAndAbsoluteDirectoryResolveIdentically(t *testing.T) {</p>
+<ul><li>root := t.TempDir()</li><li>target := mkdir(t, root, &quot;tree&quot;)</li><li>chdir(t, root)</li></ul>
+<p>+</p>
+<ul><li>relOpts, err := Parse([]string{&quot;tree&quot;})</li><li>if err != nil {</li><li>t.Fatalf(&quot;Parse relative: %v&quot;, err)</li><li>}</li><li>absOpts, err := Parse([]string{target})</li><li>if err != nil {</li><li>t.Fatalf(&quot;Parse absolute: %v&quot;, err)</li><li>}</li><li>if relOpts != absOpts {</li><li>t.Fatalf(&quot;relative options %+v != absolute options %+v&quot;, relOpts, absOpts)</li><li>}</li><li>if !filepath.IsAbs(relOpts.Directory) {</li><li>t.Fatalf(&quot;Directory %q is not absolute&quot;, relOpts.Directory)</li><li>}</li></ul>
+<p>+</p>
+<ul><li>relCode, relOut, _ := invoke(&quot;tree&quot;)</li><li>absCode, absOut, _ := invoke(target)</li><li>if relCode != absCode || relOut != absOut {</li><li>t.Fatalf(&quot;relative (%d, %q) != absolute (%d, %q)&quot;, relCode, relOut, absCode, absOut)</li><li>}</li></ul>
+<p>+} + +func TestTrailingSeparatorResolvesToSameDirectory(t *testing.T) {</p>
+<ul><li>root := t.TempDir()</li><li>target := mkdir(t, root, &quot;tree&quot;)</li></ul>
+<p>+</p>
+<ul><li>opts, err := Parse([]string{target + string(filepath.Separator)})</li><li>if err != nil {</li><li>t.Fatalf(&quot;Parse: %v&quot;, err)</li><li>}</li><li>if opts.Directory != target {</li><li>t.Fatalf(&quot;Directory = %q; want %q&quot;, opts.Directory, target)</li><li>}</li></ul>
+<p>+} + +func TestValidationDoesNotModifyTarget(t *testing.T) {</p>
+<ul><li>root := t.TempDir()</li><li>target := mkdir(t, root, &quot;tree&quot;)</li><li>file := filepath.Join(target, &quot;keep.txt&quot;)</li><li>if err := os.WriteFile(file, []byte(&quot;unchanged&quot;), 0o644); err != nil {</li><li>t.Fatalf(&quot;write: %v&quot;, err)</li><li>}</li></ul>
+<p>+</p>
+<ul><li>if code, _, _ := invoke(&quot;--summary&quot;, target); code != ExitOK {</li><li>t.Fatalf(&quot;exit = %d; want %d&quot;, code, ExitOK)</li><li>}</li></ul>
+<p>+</p>
+<ul><li>got, err := os.ReadFile(file)</li><li>if err != nil {</li><li>t.Fatalf(&quot;read back: %v&quot;, err)</li><li>}</li><li>if string(got) != &quot;unchanged&quot; {</li><li>t.Fatalf(&quot;file content = %q; want unchanged&quot;, got)</li><li>}</li><li>entries, err := os.ReadDir(target)</li><li>if err != nil {</li><li>t.Fatalf(&quot;readdir: %v&quot;, err)</li><li>}</li><li>if len(entries) != 1 {</li><li>t.Fatalf(&quot;target has %d entries; want 1&quot;, len(entries))</li><li>}</li></ul>
+<p>+} diff --git a/internal/harness/doc.go b/internal/harness/doc.go new file mode 100644 index 0000000..e267f8d --- /dev/null +++ b/internal/harness/doc.go @@ -0,0 +1,3 @@ +// Package harness tests the project gate script bin/test.sh by running copies of it against +// temporary modules and checking its exit status. +package harness diff --git a/internal/harness/harness_test.go b/internal/harness/harness_test.go new file mode 100644 index 0000000..8316ac7 --- /dev/null +++ b/internal/harness/harness_test.go @@ -0,0 +1,104 @@ +package harness + +import (</p>
+<ul><li>&quot;errors&quot;</li><li>&quot;os&quot;</li><li>&quot;os/exec&quot;</li><li>&quot;path/filepath&quot;</li><li>&quot;strings&quot;</li><li>&quot;testing&quot;</li></ul>
+<p>+) + +// scriptSource is the real project gate, read from the application root. +func scriptSource(t *testing.T) []byte {</p>
+<ul><li>t.Helper()</li><li>data, err := os.ReadFile(filepath.Join(&quot;..&quot;, &quot;..&quot;, &quot;bin&quot;, &quot;test.sh&quot;))</li><li>if err != nil {</li><li>t.Fatalf(&quot;read bin/test.sh: %v&quot;, err)</li><li>}</li><li>return data</li></ul>
+<p>+} + +// makeModule creates a temporary module containing a copy of bin/test.sh and the given main.go. +func makeModule(t *testing.T, mainSource string) string {</p>
+<ul><li>t.Helper()</li><li>dir := t.TempDir()</li><li>write(t, filepath.Join(dir, &quot;go.mod&quot;), &quot;module harnesscheck\n\ngo 1.22\n&quot;)</li><li>write(t, filepath.Join(dir, &quot;main.go&quot;), mainSource)</li><li>write(t, filepath.Join(dir, &quot;bin&quot;, &quot;test.sh&quot;), string(scriptSource(t)))</li><li>return dir</li></ul>
+<p>+} + +func write(t *testing.T, path, content string) {</p>
+<ul><li>t.Helper()</li><li>if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {</li><li>t.Fatalf(&quot;mkdir for %s: %v&quot;, path, err)</li><li>}</li><li>if err := os.WriteFile(path, []byte(content), 0o644); err != nil {</li><li>t.Fatalf(&quot;write %s: %v&quot;, path, err)</li><li>}</li></ul>
+<p>+} + +// runGate runs the copied script from the module root and returns its exit status. +func runGate(t *testing.T, dir string) int {</p>
+<ul><li>t.Helper()</li><li>cmd := exec.Command(&quot;sh&quot;, &quot;bin/test.sh&quot;)</li><li>cmd.Dir = dir</li><li>err := cmd.Run()</li><li>if err == nil {</li><li>return 0</li><li>}</li><li>var exitErr *exec.ExitError</li><li>if errors.As(err, &amp;exitErr) {</li><li>return exitErr.ExitCode()</li><li>}</li><li>t.Fatalf(&quot;run bin/test.sh: %v&quot;, err)</li><li>return -1</li></ul>
+<p>+} + +func TestHarnessRunnerExitsNonZeroOnVetFailure(t *testing.T) {</p>
+<ul><li>// The printf verb %d given a string is reported by go vet.</li><li>dir := makeModule(t, &quot;package main\n\nimport \&quot;fmt\&quot;\n\nfunc main() {\n\tfmt.Printf(\&quot;%d\\n\&quot;, \&quot;not an int\&quot;)\n}\n&quot;)</li><li>if code := runGate(t, dir); code == 0 {</li><li>t.Fatalf(&quot;bin/test.sh exited 0 for a module with a go vet error; want non-zero&quot;)</li><li>}</li></ul>
+<p>+} + +func TestHarnessRunnerExitsZeroOnCleanModule(t *testing.T) {</p>
+<ul><li>dir := makeModule(t, &quot;package main\n\nfunc main() {}\n&quot;)</li><li>if code := runGate(t, dir); code != 0 {</li><li>t.Fatalf(&quot;bin/test.sh exit = %d for a clean module; want 0&quot;, code)</li><li>}</li></ul>
+<p>+} + +func TestHarnessRunnerExitsNonZeroOnTestFailure(t *testing.T) {</p>
+<ul><li>dir := makeModule(t, &quot;package main\n\nfunc main() {}\n&quot;)</li><li>write(t, filepath.Join(dir, &quot;broken_test.go&quot;), &quot;package main\n\nimport \&quot;testing\&quot;\n\nfunc TestAlwaysFails(t *testing.T) {\n\tt.Fatal(\&quot;deliberate\&quot;)\n}\n&quot;)</li><li>if code := runGate(t, dir); code == 0 {</li><li>t.Fatalf(&quot;bin/test.sh exited 0 for a module whose test fails; want non-zero&quot;)</li><li>}</li></ul>
+<p>+} + +func TestHarnessRunnerWritesLogUnderDataLogs(t *testing.T) {</p>
+<ul><li>dir := makeModule(t, &quot;package main\n\nfunc main() {}\n&quot;)</li><li>if code := runGate(t, dir); code != 0 {</li><li>t.Fatalf(&quot;bin/test.sh exit = %d; want 0&quot;, code)</li><li>}</li><li>entries, err := os.ReadDir(filepath.Join(dir, &quot;data&quot;, &quot;logs&quot;))</li><li>if err != nil {</li><li>t.Fatalf(&quot;read data/logs: %v&quot;, err)</li><li>}</li><li>if len(entries) != 1 || !strings.HasPrefix(entries[0].Name(), &quot;test_&quot;) || !strings.HasSuffix(entries[0].Name(), &quot;.log&quot;) {</li><li>names := make([]string, 0, len(entries))</li><li>for _, e := range entries {</li><li>names = append(names, e.Name())</li><li>}</li><li>t.Fatalf(&quot;data/logs entries = %v; want exactly one test_&lt;timestamp&gt;.log&quot;, names)</li><li>}</li></ul>
+<p>+} + +func TestHarnessScriptDoesNotReferenceGrader(t *testing.T) {</p>
+<ul><li>if strings.Contains(string(scriptSource(t)), &quot;run.sh&quot;) {</li><li>t.Fatalf(&quot;bin/test.sh references sources/run.sh; the gate must not run the grader&quot;)</li><li>}</li></ul>
+<p>+}</p></article>
+</main>
+</body>
+</html>

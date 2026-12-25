@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261224.234901.674Z_dupfind_build_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261224.234901.674Z_dupfind_build_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261224.234901.674Z_dupfind_build_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>The block-1 scaffold is in place, but `main.go` never calls a CLI yet. I&#x27;ll add `internal/cli`, wire `main` to it, and write `bin/test.sh` plus the harness test.Now the CLI tests. They read back `Parse` results and check `Run`&#x27;s exit code, stdout, and stderr line count.Both stories are implemented and the declared checks pass. I also ran the grader `sources/run.sh` once, which this block did not declare (it is the terminal-story check), so I&#x27;m reporting that run for transparency. The 8 failing grader checks are listing and summary output, which belong to later blocks.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- internal/cli/cli.go
+- internal/cli/cli_test.go
+- internal/harness/doc.go
+- internal/harness/harness_test.go
+- bin/test.sh
+- cmd/dupfind/main.go
+
+SUMMARY:
+- **cli-options:** `internal/cli` exposes `Run(args, stdout, stderr) int` and `Parse(args) (Options, error)`. It uses a `flag.FlagSet` with `ContinueOnError` and discarded output. Options must precede the single directory. The exit codes are 2 for usage errors (extra or missing directory, unknown option, missing value, `--min-size` not a positive base-10 integer) and 1 for operational errors (missing path, regular file, empty path argument). Each failure writes nothing to stdout and one `dupfind: ...` line to stderr. A valid invocation returns 0 with empty stdout. The directory is resolved to an absolute, cleaned path.
+- `cmd/dupfind/main.go` now calls `cli.Run` after `environment.Report`, and is the only place that calls `os.Exit`.
+- **build-harness:** `bin/test.sh` is POSIX `sh` with `set -eu`. It changes to the application root, runs `go vet ./...` and then `go test ./...`, and exits with the first non-zero status. It logs to `data/logs/test_&lt;timestamp&gt;.log`, following the project&#x27;s script-logging rule. It never references `sources/run.sh`.
+
+Commands run and results:
+- `gofmt -l .`: no output.
+- `go vet ./...`: clean.
+- `go test -count=1 ./...`: `internal/cli` ok, `internal/harness` ok.
+- `sh bin/test.sh`: exit 0.
+- `sh sources/run.sh` (outside this block&#x27;s declared scope): 7 of 15 checks pass, all the usage and operational-error checks (E1, E2, U1–U5). The 8 failures are listing and summary output (A1, A2, B1, C1, C2, C3, D1, D2), which need the scan, group, and render blocks. Exit 1.
+
+Choices I made that you may want to redirect:
+- `-h` and `--help` are treated as usage errors (exit 2), since the spec does not define help.
+- A leading `+` in `--min-size` is rejected, because the spec requires a plain positive integer.
+- An empty directory argument is an operational error (exit 1).
+- The test harness has four tests. Besides the required vet-failure test, it covers a clean module, a failing test, the log file, and the rule that the script never references the grader.
+
+Not done: there is no `.gitignore` in the application root yet, so the `data/` directory created by the gate will show up as untracked until a later block adds one.</pre></article>
+</main>
+</body>
+</html>

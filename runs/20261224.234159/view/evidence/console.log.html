@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/console.log</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/console.log</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../evidence/console.log">Raw file</a></div></header>
+<article class="doc"><pre class="console full">
+<span class="c34">── DRYDOCK INIT DUPFIND ──────────────────────────────────────────────────────────── 18:41:59 ──</span>
+<span class="d">   drydock init DupFind
+</span><span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind
+<span class="d"> │ </span>  CREATED  METADATA.md
+<span class="d"> │ </span>  CREATED  QuarterDeck/console.yaml
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/.claude/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/.agents/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="c32">── DRYDOCK INIT DUPFIND ─────────────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK IMPORT DUPFIND /HOME/BARLO/PROJECTS/DRYDOCK/UAT/DUPFIND/RUNS/20261224.234159/SOURCES ─ 18:41:59 ──</span>
+<span class="d">   drydock import DupFind /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/sources --format markdown
+</span><span class="d"> │ </span>Source: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/sources
+<span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/blueprint/sources/
+<span class="d"> │ </span>INSTRUCTIONS.md
+<span class="d"> │ </span>run.sh
+<span class="c32">── DRYDOCK IMPORT DUPFIND /HOME/BARLO/PROJECTS/DRYDOCK/UAT/DUPFIND/RUNS/20261224.234159/SOURCES ─ OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK ANALYZE DUPFIND ───────────────────────────────────────────────────────── 18:41:59 ──</span>
+<span class="d">   drydock analyze DupFind
+</span><span class="d"> │ </span>Analyzing Blueprint: DupFind
+<span class="d"> │ </span>Running analysis...
+<span class="d"> │ </span>2026-12-24 18:41:59 EST  Calling CLAUDE/haiku (analyze)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (analyze)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ANALYSIS.md   →  ANALYSIS.md
+<span class="d"> │ </span>  SEA_TRIALS.md →  SEA_TRIALS.md
+<span class="d"> │ </span>  commanders_chair  →  QuarterDeck/commanders_chair.html  (lifecycle: analyzed)
+<span class="d"> │ </span>
+<span class="d"> │ </span>Quality: ✓  Ready  (5 features · 17 stories · 0 questionnaires · 0 blockers)
+<span class="d"> │ </span>
+<span class="d"> │ </span>Next step: drydock plan DupFind
+<span class="c32">── DRYDOCK ANALYZE DUPFIND ─────────────────────────────────────────────────────── OK   20.2s ──</span>
+
+<span class="c34">── DRYDOCK PLAN DUPFIND ──────────────────────────────────────────────────────────── 18:42:19 ──</span>
+<span class="d">   drydock plan DupFind --override
+</span><span class="d"> │ </span>2026-12-24 18:42:19 EST  Calling CLAUDE/haiku (plan · topology)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (plan · topology)  rc=0
+<span class="d"> │ </span>2026-12-24 18:42:23 EST  Calling CLAUDE/haiku (plan · topology retry)...
+<span class="d"> │ </span>  Claude session: resume id=c826783d-4b80-4c23-9854-5495b4c9325c
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (plan · topology retry)  rc=0
+<span class="d"> │ </span><span class="c34">Plan: STAGE 1 · TOPOLOGY | Blueprints 0 / 13 | Topology accepted
+</span><span class="d c34"> │ </span>[plan] blueprint prompt: 53,564 estimated tokens (target 50,000)
+<span class="d"> │ </span>2026-12-24 18:43:00 EST  Calling CLAUDE/haiku (plan · blueprint batch 1)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (plan · blueprint batch 1)  rc=0
+<span class="d"> │ </span><span class="c34">Plan: STAGE 2 · BLUEPRINT BATCH 1 | Blueprints 5 / 13 | Accepted 5 Blueprint(s)
+</span><span class="d c34"> │ </span>[plan] blueprint prompt: 53,669 estimated tokens (target 50,000)
+<span class="d"> │ </span>2026-12-24 18:44:33 EST  Calling CLAUDE/haiku (plan · blueprint batch 2)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (plan · blueprint batch 2)  rc=0
+<span class="d"> │ </span><span class="c34">Plan: STAGE 2 · BLUEPRINT BATCH 2 | Blueprints 10 / 13 | Accepted 5 Blueprint(s)
+</span><span class="d c34"> │ </span>[plan] blueprint prompt: 53,467 estimated tokens (target 50,000)
+<span class="d"> │ </span>2026-12-24 18:45:50 EST  Calling CLAUDE/haiku (plan · blueprint batch 3)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (plan · blueprint batch 3)  rc=0
+<span class="d"> │ </span><span class="c34">Plan: STAGE 2 · BLUEPRINT BATCH 3 | Blueprints 13 / 13 | Accepted 3 Blueprint(s)
+</span><span class="d c34"> │ </span><span class="c34">Plan: STAGE 3 · MANIFEST | Blueprints 13 / 13 | Manifest validated and serialized
+</span><span class="d c34"> │ </span>2026-12-24 18:47:15 EST  Calling CLAUDE/haiku (lineage_attribute)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+<span class="d"> │ </span>2026-12-24 18:47:41 EST  Calling CLAUDE/haiku (lineage_attribute)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>Mode: OVERWRITE (Blueprint specs regenerated from analysis)
+<span class="d"> │ </span>Provider: claude / haiku
+<span class="d"> │ </span>Graph: 0 features, 13 stories, 0 spikes, 0 acceptance gates
+<span class="d"> │ </span>Warnings: 5
+<span class="d"> │ </span>Outcome: updated
+<span class="d"> │ </span>Execution: 20261224.234223.550Z-7a38ef4f
+<span class="d"> │ </span>Elapsed: 5 minutes 56 seconds
+<span class="d"> │ </span>Review: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/QuarterDeck
+<span class="d"> │ </span>
+<span class="d"> │ </span>Planning warnings:
+<span class="d"> │ </span>  - VERIFICATION.md [verify-test-script-passes] uses undeclared executable=sh; no per-criterion Requires declaration; project selection in Rigging or TECHNOLOGY_STACK.md is separate
+<span class="d"> │ </span>  - cli-options: covers 5 analyzed stories (CLI-001, CLI-002, CLI-003, CLI-004, CLI-005); confirm they are one behavior, or decompose the story
+<span class="d"> │ </span>  - build-harness: covers 3 analyzed stories (BLD-001, BLD-002, BLD-003); confirm they are one behavior, or decompose the story
+<span class="d"> │ </span>  - summary-render: covers 2 analyzed stories (SUM-001, SUM-002); confirm they are one behavior, or decompose the story
+<span class="d"> │ </span>  - listing-render: covers 2 analyzed stories (LST-001, LST-004); confirm they are one behavior, or decompose the story
+<span class="c32">── DRYDOCK PLAN DUPFIND ─────────────────────────────────────────────────────── OK   5m 57.1s ──</span>
+
+<span class="c34">── DRYDOCK PLAN VERIFY DUPFIND ───────────────────────────────────────────────────── 18:48:16 ──</span>
+<span class="d">   drydock plan verify DupFind
+</span><span class="d"> │ </span>plan verify: DupFind
+<span class="d"> │ </span>  35 acceptance criteria in 13 files: every one can run
+<span class="c32">── DRYDOCK PLAN VERIFY DUPFIND ──────────────────────────────────────────────────── OK   0.4s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS DUPFIND ──────────────────────────────────────────────────── 18:48:17 ──</span>
+<span class="d">   drydock build status DupFind
+</span><span class="d"> │ </span>  <span class="d">· pending</span> story  Establish the Go module and the cmd/dupfind main package skeleton.  [foundation]  &lt;- next
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes.  [cli-options]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code.  [build-harness]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Walk the target directory recursively, including hidden entries, considering regular files only and never following or reporting symbolic links.  [scan-walk]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Exclude files smaller than the minimum size, so zero-byte files are never reported.  [min-size-filter]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Skip unreadable files before hashing with one stderr warning line, without changing the exit code.  [unreadable-skip]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Group candidate files by size, read only files that share a size, and group them by SHA-256 digest into duplicate groups.  [size-hash-grouping]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value.  [ordering]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting.  [path-csv-render]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Open examined files read-only and never create, modify, delete, or move any file under the target directory.  [read-only-guarantee]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none.  [summary-render]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Emit the CSV listing with header group,size,sha256,path, one row per file, and header only when no duplicates exist.  [listing-render]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Terminal verification that the supplied grader sh sources/run.sh passes on the finished application.  [verify-full]
+<span class="d"> │ </span>Steps: 13 total — 0 done, 0 built (await verify), 0 in review, 13 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: block-1
+<span class="c32">── DRYDOCK BUILD STATUS DUPFIND ─────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS DUPFIND ────────────────────────────────────────────────────────── 18:48:17 ──</span>
+<span class="d">   drydock status DupFind --ready
+</span><span class="d"> │ </span>READY TO BUILD: DupFind  (frontier: block-1)
+<span class="c32">── DRYDOCK STATUS DUPFIND ───────────────────────────────────────────── READY TO BUILD   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD DUPFIND ─────────────────────────────────────────────────────────── 18:48:17 ──</span>
+<span class="d">   drydock build DupFind --override --repair-attempts 6
+</span><span class="d"> │ </span>Build: DupFind
+<span class="d"> │ </span>scope: entire project
+<span class="d"> │ </span>frontier: foundation
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-1  name=&quot;Block 1 · Foundational&quot;  calls_max=7
+<span class="d"> │ </span>  story=foundation  &quot;Establish the Go module and the cmd/dupfind main package skeleton.&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261224.234819.072Z-e2ce955a
+<span class="d"> │ </span>    status  1/1 checks passed
+<span class="d"> │ </span>      story=foundation  1/1 checks passed
+<span class="d"> │ </span>        check=9194bc5e-0fba-5509-96f7-64d7f0cd4043  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=foundation  state=closed/implemented  execution=20261224.234819.072Z-e2ce955a  elapsed=19.6s
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-2  name=&quot;Block 2 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=cli-options  &quot;Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes.&quot;
+<span class="d"> │ </span>  story=build-harness  &quot;Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code.&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261224.234901.674Z-a5eca965
+<span class="d"> │ </span>    status  11/12 checks passed
+<span class="d"> │ </span>      story=build-harness  3/3 checks passed
+<span class="d"> │ </span>        check=0558f337-0c1a-519d-95f7-99fdc31e3f8f  PASS
+<span class="d"> │ </span>        check=1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  PASS
+<span class="d"> │ </span>        check=4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  PASS
+<span class="d"> │ </span>      story=cli-options  8/9 checks passed
+<span class="d"> │ </span>        check=90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  PASS
+<span class="d"> │ </span>        check=87c1bce8-7e1f-520b-b358-ec089f0bf634  PASS
+<span class="d"> │ </span>        check=c6c399d7-ce8c-5120-8318-6d319b89214d  PASS
+<span class="d"> │ </span>        check=a3909d5e-e80e-57ff-bb0d-b86ef548eb99  PASS
+<span class="d"> │ </span>        check=08a63b72-3dd1-537f-abb7-3b870a22a8ef  PASS
+<span class="d"> │ </span>        check=acbced9c-d220-568c-8ebf-b61d967db54a  PASS
+<span class="d"> │ </span>        check=3c96fcdb-b87a-5909-8675-90ec0c16bc1d  PASS
+<span class="d"> │ </span>        check=05be3d38-ab30-5358-b389-89cd1b1791c0  PASS
+<span class="d"> │ </span>        check=cd52c355-fab2-56f1-8e32-a8e01d1e6175  FAIL
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 2/7]  kind=repair(1/6)  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261224.235031.309Z-5221bb16
+<span class="d"> │ </span>    status  11/12 checks passed
+<span class="d"> │ </span>      story=build-harness  3/3 checks passed
+<span class="d"> │ </span>        check=0558f337-0c1a-519d-95f7-99fdc31e3f8f  PASS
+<span class="d"> │ </span>        check=1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  PASS
+<span class="d"> │ </span>        check=4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  PASS
+<span class="d"> │ </span>      story=cli-options  8/9 checks passed
+<span class="d"> │ </span>        check=90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  PASS
+<span class="d"> │ </span>        check=87c1bce8-7e1f-520b-b358-ec089f0bf634  PASS
+<span class="d"> │ </span>        check=c6c399d7-ce8c-5120-8318-6d319b89214d  PASS
+<span class="d"> │ </span>        check=a3909d5e-e80e-57ff-bb0d-b86ef548eb99  PASS
+<span class="d"> │ </span>        check=08a63b72-3dd1-537f-abb7-3b870a22a8ef  PASS
+<span class="d"> │ </span>        check=acbced9c-d220-568c-8ebf-b61d967db54a  PASS
+<span class="d"> │ </span>        check=3c96fcdb-b87a-5909-8675-90ec0c16bc1d  PASS
+<span class="d"> │ </span>        check=05be3d38-ab30-5358-b389-89cd1b1791c0  PASS
+<span class="d"> │ </span>        check=cd52c355-fab2-56f1-8e32-a8e01d1e6175  FAIL
+<span class="d"> │ </span>    Agent disputes these failed acceptance checks; the claim is unverified: cd52c355-fab2-56f1-8e32-a8e01d1e6175 — in FEATURE-CLI.md
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 3/7]  kind=repair(2/6)  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261224.235131.780Z-ed08e86d  upgraded=prompt_limit haiku-&gt;sonnet (123,330 &gt; 98% of 100,000)
+<span class="d"> │ </span>    status  11/12 checks passed
+<span class="d"> │ </span>      story=build-harness  3/3 checks passed
+<span class="d"> │ </span>        check=0558f337-0c1a-519d-95f7-99fdc31e3f8f  PASS
+<span class="d"> │ </span>        check=1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  PASS
+<span class="d"> │ </span>        check=4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  PASS
+<span class="d"> │ </span>      story=cli-options  8/9 checks passed
+<span class="d"> │ </span>        check=90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  PASS
+<span class="d"> │ </span>        check=87c1bce8-7e1f-520b-b358-ec089f0bf634  PASS
+<span class="d"> │ </span>        check=c6c399d7-ce8c-5120-8318-6d319b89214d  PASS
+<span class="d"> │ </span>        check=a3909d5e-e80e-57ff-bb0d-b86ef548eb99  PASS
+<span class="d"> │ </span>        check=08a63b72-3dd1-537f-abb7-3b870a22a8ef  PASS
+<span class="d"> │ </span>        check=acbced9c-d220-568c-8ebf-b61d967db54a  PASS
+<span class="d"> │ </span>        check=3c96fcdb-b87a-5909-8675-90ec0c16bc1d  PASS
+<span class="d"> │ </span>        check=05be3d38-ab30-5358-b389-89cd1b1791c0  PASS
+<span class="d"> │ </span>        check=cd52c355-fab2-56f1-8e32-a8e01d1e6175  FAIL
+<span class="d"> │ </span>    Agent disputes these failed acceptance checks; the claim is unverified: cd52c355-fab2-56f1-8e32-a8e01d1e6175 — in FEATURE-CLI.md
+<span class="d"> │ </span>  STOP: no acceptance improvement in 2 consecutive repair attempts
+<span class="d"> │ </span>
+<span class="d"> │ </span>  FAILED  block=block-2  state=closed/failed  execution=20261224.235131.780Z-ed08e86d  elapsed=4m15s
+<span class="d"> │ </span>cleanup: removed 1 temporary build working copy
+<span class="d"> │ </span>
+<span class="d"> │ </span>result: 1 built, 2 failed, 0 unchanged
+<span class="d"> │ </span>elapsed: 4 minutes 35 seconds
+<span class="d"> │ </span>time: agent 3m38s (4 calls) · checks 56s (11 runs, 66 checks) · other 1s
+<span class="d"> │ </span>
+<span class="d"> │ </span>========================================================================
+<span class="d"> │ </span>BUILD FAILED: DupFind  (1 step)
+<span class="d"> │ </span>========================================================================
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Failure
+<span class="d"> │ </span>    Provenance
+<span class="d"> │ </span>      Target: DupFind
+<span class="d"> │ </span>      Block: Block 2 · Service [block-2]
+<span class="d"> │ </span>      Story: Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes. [cli-options]
+<span class="d"> │ </span>    Cause: programmatic acceptance failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+<span class="d"> │ </span>    stopped early: 3 of 7 calls · deterministic acceptance score did not improve on 2 consecutive calls
+<span class="d"> │ </span>    acceptance: 11/12 passing · baseline 1/12 · improved
+<span class="d"> │ </span>    Acceptance checks:
+<span class="d"> │ </span>      Acceptance: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+<span class="d"> │ </span>      Intent: A relative directory name and its absolute path produce the same exit status and standard output.
+<span class="d"> │ </span>      Source: FEATURE-CLI.md
+<span class="d"> │ </span>      Code: (assertion not captured)
+<span class="d"> │ </span>    Result
+<span class="d"> │ </span>      Process exit code: 1
+<span class="d"> │ </span>      Error: ValueError: expected one main package under ./cmd, found none; pass package=
+<span class="d"> │ </span>      Stderr:
+<span class="d"> │ </span>                                 ^^^^^^^^^^^^^^^
+<span class="d"> │ </span>          File &quot;/tmp/drydock-acceptance-6o20bmfz/drydock_go.py&quot;, line 100, in _main_package
+<span class="d"> │ </span>            raise ValueError(f&#x27;expected one main package under ./cmd, found {found or &quot;none&quot;}; pass package=&#x27;)
+<span class="d"> │ </span>        ValueError: expected one main package under ./cmd, found none; pass package=
+<span class="d"> │ </span>    Recovery
+<span class="d"> │ </span>      The agent disputes failing acceptance criteria; the claim is unverified.
+<span class="d"> │ </span>      Run: drydock plan verify DupFind
+<span class="d"> │ </span>        Inspect the criteria and evidence before rebuilding.
+<span class="d"> │ </span>      Run: drydock plan repair DupFind
+<span class="d"> │ </span>        Repair confirmed mechanical defects, then verify before rebuilding.
+<span class="d"> │ </span>    agent blockers:
+<span class="d"> │ </span>      - `cd52c355-fab2-56f1-8e32-a8e01d1e6175` cannot pass as
+<span class="d"> │ </span>      written, for the reason below.
+<span class="d"> │ </span>    execution: 20261224.235131.780Z-ed08e86d
+<span class="d"> │ </span>    evidence: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence/block-2.md
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Next
+<span class="d"> │ </span>    The agent disputes failing acceptance criteria; the claim is unverified.
+<span class="d"> │ </span>    Run: drydock plan verify DupFind
+<span class="d"> │ </span>      Inspect the criteria and evidence before rebuilding.
+<span class="d"> │ </span>    Run: drydock plan repair DupFind
+<span class="d"> │ </span>      Repair confirmed mechanical defects, then verify before rebuilding.
+<span class="d"> │ </span>========================================================================
+<span class="d"> │ </span>
+<span class="d"> │ </span>========================================================================
+<span class="d"> │ </span>POST-LLM FAILURE  ·  build  ·  programmatic acceptance failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+<span class="d"> │ </span>========================================================================
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Block &quot;Block 2 · Service&quot; [block-2] failed its acceptance criteria.
+<span class="d"> │ </span>    Story &quot;Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes.&quot; [cli-options] does not meet its own acceptance criteria:
+<span class="d"> │ </span>      - AC cd52c355-fab2-56f1-8e32-a8e01d1e6175 — A relative directory name and its absolute path produce the same exit status and standard output.
+<span class="d"> │ </span>          assertion: ValueError: expected one main package under ./cmd, found none; pass package=
+<span class="d"> │ </span>          raised at: drydock_go.py:100
+<span class="d"> │ </span>          process exit code: 1
+<span class="d"> │ </span>          error: ValueError: expected one main package under ./cmd, found none; pass package=
+<span class="d"> │ </span>          values at failure:
+<span class="d"> │ </span>            found = []
+<span class="d"> │ </span>          check stderr:
+<span class="d"> │ </span>            Traceback (most recent call last):
+<span class="d"> │ </span>  … (9 more lines truncated)
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Recovery
+<span class="d"> │ </span>    The agent disputes failing acceptance criteria; the claim is
+<span class="d"> │ </span>    unverified.
+<span class="d"> │ </span>    Run: drydock plan verify DupFind
+<span class="d"> │ </span>      Inspect the criteria and evidence before rebuilding.
+<span class="d"> │ </span>    Run: drydock plan repair DupFind
+<span class="d"> │ </span>      Repair confirmed mechanical defects, then verify before rebuilding.
+<span class="d"> │ </span>
+<span class="d"> │ </span>========================================================================
+<span class="d"> │ </span>Run Failed - Next Steps
+<span class="d"> │ </span>  Target   DupFind
+<span class="d"> │ </span>  Failed   cli-options — closed/failed: programmatic acceptance failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+<span class="d"> │ </span>  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace drydock diagnose DupFind --no-apply
+<span class="c31"> ! </span>error: build failed for DupFind: 2 step(s)
+<span class="c31"> ! </span>  Run Failed - Next Steps
+<span class="c31"> ! </span>  Target   DupFind
+<span class="c31"> ! </span>  Failed   cli-options — closed/failed: programmatic acceptance failed: cd52c355-fab2-56f1-8e32-a8e01d1e6175
+<span class="c31"> ! </span>  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace drydock diagnose DupFind --no-apply
+<span class="c31">╭─ STEP ERROR: DRYDOCK BUILD DUPFIND ──────────────────────────────────────────────────╮</span>
+<span class="c31">│ Command exited 1 | 4m 35.8s                                                          │</span>
+<span class="c31">│ error: build failed for DupFind: 2 step(s)                                           │</span>
+<span class="c31">│ Run Failed - Next Steps                                                              │</span>
+<span class="c31">│ Target   DupFind                                                                     │</span>
+<span class="c31">│ Failed   cli-options — closed/failed: programmatic acceptance failed:                │</span>
+<span class="c31">│ cd52c355-fab2-56f1-8e32-a8e01d1e6175                                                 │</span>
+<span class="c31">╰──────────────────────────────────────────────────────────────────────────────────────╯</span>
+
+<span class="c34">── DRYDOCK DIAGNOSE DUPFIND ──────────────────────────────────────────────────────── 18:52:53 ──</span>
+<span class="d">   drydock diagnose DupFind --apply
+</span><span class="d"> │ </span>══ Run Diagnosis · DRYDOCK DIAGNOSE · DupFind ══════════════════════════════════════════════════════
+<span class="d"> │ </span>  ✗ Drydock failed at BUILD
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [OK]   INIT      2026-12-24 18:41
+<span class="d"> │ </span>  [OK]   ANALYZE   2026-12-24 18:42
+<span class="d"> │ </span>  [OK]   PLAN      2026-12-24 18:48
+<span class="d"> │ </span>  [FAIL] BUILD     2026-12-24 18:52   2 step(s) failed
+<span class="d"> │ </span>  [--]   SCORE     not run
+<span class="d"> │ </span>
+<span class="d"> │ </span>── Diagnosing ──────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>2026-12-24 18:52:53 EST  Calling CLAUDE/haiku (diagnose)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (diagnose)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>── Root Cause ──────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  Stage: build, block-2, story `cli-options`, criterion `cd52c355-fab2-56f1-8e32-a8e01d1e6175`
+<span class="d"> │ </span>  (`cli-relative-absolute-identical`) in `blueprint/FEATURE-CLI.md`. Classification: specification
+<span class="d"> │ </span>  defect. The criterion calls `os.chdir(work)` and then `cli_runner(&quot;tree&quot;)`, so the harness
+<span class="d"> │ </span>  resolves its main package from a working directory with no `./cmd`, and raises
+<span class="d"> │ </span>  `ValueError: expected one main package under ./cmd, found none` at `drydock_go.py:100`. The
+<span class="d"> │ </span>  criterion&#x27;s comment assumes the executable is built once from the application root and reused, but
+<span class="d"> │ </span>  the criterion never makes that reuse explicit, so it depends on helper behavior it does not state.
+<span class="d"> │ </span>  The exact calling line is not recoverable from the run&#x27;s record; line 250 is the first call after
+<span class="d"> │ </span>  the `chdir`.
+<span class="d"> │ </span>
+<span class="d"> │ </span>── Details ─────────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  • `blueprint/FEATURE-CLI.md:240` comment assumes the first call builds the executable from the
+<span class="d"> │ </span>    application root; no later line states that reuse.
+<span class="d"> │ </span>  • `blueprint/FEATURE-CLI.md:249` `os.chdir(work)` changes the working directory before any further
+<span class="d"> │ </span>    harness call.
+<span class="d"> │ </span>  • `blueprint/FEATURE-CLI.md:250` `cli_runner(&quot;tree&quot;)` is the first call after the `chdir`; the
+<span class="d"> │ </span>    recorded traceback does not show the calling line.
+<span class="d"> │ </span>  • Evidence (`block-2.md`):
+<span class="d"> │ </span>    `raise ValueError(f&#x27;expected one main package under ./cmd, found {found or &quot;none&quot;}; pass package=&#x27;)`
+<span class="d"> │ </span>    at `drydock_go.py:100`, with `found = []` at failure.
+<span class="d"> │ </span>  • Failure classes: `FEATURE-CLI.md [cli-relative-absolute-identical]` recorded as `mismatch` with
+<span class="d"> │ </span>    no log text, so it is not `refused`; no criterion move is permitted.
+<span class="d"> │ </span>  • Only `cli-relative-absolute-identical` failed: build-harness 3/3, cli-options 8/9, acceptance
+<span class="d"> │ </span>    11/12 (baseline 1/12).
+<span class="d"> │ </span>  • Stop: `STOP: no acceptance improvement in 2 consecutive repair attempts` at call 3 of 7.
+<span class="d"> │ </span>  • If `drydock_go.py` is meant to cache the built executable, that cache is a Drydock defect; the
+<span class="d"> │ </span>    repair below removes the dependency on it either way.
+<span class="d"> │ </span>  • The agent&#x27;s dispute of `cd52c355` is unverified and is not used as evidence here.
+<span class="d"> │ </span>  • The repair was checked against the file text only; it was not executed.
+<span class="d"> │ </span>  • Decisions Q-001 through Q-005 are `recommended`, pending review, and did not contribute to the
+<span class="d"> │ </span>    stop.
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Not a defect: `[FAIL] BUILD` in the stage ladder is the stop marker, not an independent failure.
+<span class="d"> │ </span>  Not a defect: `step block-2 failed: cd52c355...` on `build-harness` (`MANIFEST.md:52`) is the same
+<span class="d"> │ </span>  block failure reported against a sibling story; that story&#x27;s own 3/3 checks passed. Not a defect:
+<span class="d"> │ </span>  `[FAIL] 2026-12-24 23:52 drydock build` in the command history is the recorded exit of the stopped
+<span class="d"> │ </span>  build, not a product error. Not a defect: `Agent disputes these failed acceptance checks` lines
+<span class="d"> │ </span>  are the agent&#x27;s unverified narrative, not evidence. Not a defect: `Process exit code: 1` in the
+<span class="d"> │ </span>  failure block is the acceptance harness exception, raised before the product answered. Not a
+<span class="d"> │ </span>  defect: `Recovery` and `Next` advice (`drydock plan verify`, `drydock plan repair`) is guidance,
+<span class="d"> │ </span>  not a failure. Not a defect: `Missing evidence: SCORECARD.md` is expected because the score stage
+<span class="d"> │ </span>  never ran. Not a defect: `upgraded=prompt_limit haiku-&gt;sonnet` is a provider context-limit
+<span class="d"> │ </span>  upgrade, not a failure. Not a defect: `[failed]` commits in the git log are historical records of
+<span class="d"> │ </span>  earlier attempts.
+<span class="d"> │ </span>
+<span class="d"> │ </span>── Commander Feedback Requested ────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  None.
+<span class="d"> │ </span>
+<span class="d"> │ </span>── Code/Blueprint Repair ───────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  1. Build and run the CLI binary directly in the criterion instead of relying on the harness cwd
+<span class="d"> │ </span>     blueprint/FEATURE-CLI.md  +32 -26
+<span class="d"> │ </span>    --- a/blueprint/FEATURE-CLI.md
+<span class="d"> │ </span>    +++ b/blueprint/FEATURE-CLI.md
+<span class="d"> │ </span>    @@ -230,33 +230,38 @@
+<span class="d"> │ </span>     === AC cli-relative-absolute-identical ===
+<span class="d"> │ </span>     Intent: A relative directory name and its absolute path produce the same exit status and standard output.
+<span class="d"> │ </span>     Requires: executable=go; scope=test
+<span class="d"> │ </span>
+<span class="d"> │ </span>    -import os
+<span class="d"> │ </span>    -import shutil
+<span class="d"> │ </span>    -import tempfile
+<span class="d"> │ </span>    -
+<span class="d"> │ </span>    -from drydock_go import cli_runner
+<span class="d"> │ </span>    -
+<span class="d"> │ </span>    -# The first call builds the executable while the working directory is still the application root.
+<span class="d"> │ </span>    -warm_code, warm_out, warm_err = cli_runner()
+<span class="d"> │ </span>    -assert warm_code == 2, (warm_code, warm_out, warm_err)
+<span class="d"> │ </span>    -
+<span class="d"> │ </span>    -work = tempfile.mkdtemp()
+<span class="d"> │ </span>    -previous = os.getcwd()
+<span class="d"> │ </span>    -try:
+<span class="d"> │ </span>    -    target = os.path.join(work, &quot;tree&quot;)
+<span class="d"> │ </span>    -    os.mkdir(target)
+<span class="d"> │ </span>    -    os.chdir(work)
+<span class="d"> │ </span>    -    rel_code, rel_out, rel_err = cli_runner(&quot;tree&quot;)
+<span class="d"> │ </span>    -    print(rel_err)
+<span class="d"> │ </span>    -    assert rel_code == 0, (rel_code, rel_out, rel_err)
+<span class="d"> │ </span>    -    abs_code, abs_out, abs_err = cli_runner(target)
+<span class="d"> │ </span>    -    print(abs_err)
+<span class="d"> │ </span>    -    assert abs_code == 0, (abs_code, abs_out, abs_err)
+<span class="d"> │ </span>    -    assert rel_out == abs_out, (rel_out, abs_out)
+<span class="d"> │ </span>    -finally:
+<span class="d"> │ </span>    -    os.chdir(previous)
+<span class="d"> │ </span>    -    shutil.rmtree(work)
+<span class="d"> │ </span>    +import os
+<span class="d"> │ </span>    +import shutil
+<span class="d"> │ </span>    +import subprocess
+<span class="d"> │ </span>    +import tempfile
+<span class="d"> │ </span>    +
+<span class="d"> │ </span>    +# Build from the application root so ./cmd/dupfind resolves; the working directory is not yet changed.
+<span class="d"> │ </span>    +app_root = os.getcwd()
+<span class="d"> │ </span>    +out_dir = tempfile.mkdtemp()
+<span class="d"> │ </span>    +binary = os.path.join(out_dir, &quot;dupfind&quot;)
+<span class="d"> │ </span>    +build = subprocess.run(
+<span class="d"> │ </span>    +    [&quot;go&quot;, &quot;build&quot;, &quot;-o&quot;, binary, &quot;./cmd/dupfind&quot;],
+<span class="d"> │ </span>    +    capture_output=True, text=True, cwd=app_root,
+<span class="d"> │ </span>    +)
+<span class="d"> │ </span>    +print(build.stderr)
+<span class="d"> │ </span>    +assert build.returncode == 0, (build.returncode, build.stdout, build.stderr)
+<span class="d"> │ </span>    +warm = subprocess.run([binary], capture_output=True, text=True, cwd=app_root)
+<span class="d"> │ </span>    +assert warm.returncode == 2, (warm.returncode, warm.stdout, warm.stderr)
+<span class="d"> │ </span>    +
+<span class="d"> │ </span>    +work = tempfile.mkdtemp()
+<span class="d"> │ </span>    +try:
+<span class="d"> │ </span>    +    target = os.path.join(work, &quot;tree&quot;)
+<span class="d"> │ </span>    +    os.mkdir(target)
+<span class="d"> │ </span>    +    rel = subprocess.run([binary, &quot;tree&quot;], capture_output=True, text=True, cwd=work)
+<span class="d"> │ </span>    +    print(rel.stderr)
+<span class="d"> │ </span>    +    assert rel.returncode == 0, (rel.returncode, rel.stdout, rel.stderr)
+<span class="d"> │ </span>    +    absolute = subprocess.run([binary, target], capture_output=True, text=True, cwd=work)
+<span class="d"> │ </span>    +    print(absolute.stderr)
+<span class="d"> │ </span>    … 8 more lines in the report
+<span class="d"> │ </span>
+<span class="d"> │ </span>── Missing Evidence ────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  Conclusions were reached without:
+<span class="d"> │ </span>  SCORECARD.md
+<span class="d"> │ </span>
+<span class="d"> │ </span>── Report ──────────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  Markdown  /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/DIAGNOSE_20261224.235354.116Z.md
+<span class="d"> │ </span>  Page      /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/DIAGNOSE_20261224.235354.116Z.html
+<span class="d"> │ </span>
+<span class="d"> │ </span>── Code/Blueprint Repair ───────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  ✓ Applied 1 amendment(s) to blueprint/FEATURE-CLI.md.
+<span class="d"> │ </span>  1 routine repair(s) annotated in /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/DIAGNOSE_20261224.235354.116Z.md; no review needed.
+<span class="d"> │ </span>  ✓ Reset 1 Manifest block(s) to pending for rebuild:
+<span class="d"> │ </span>      cli-options.
+<span class="d"> │ </span>  Repair outcome: buildable — frontier: block-2.
+<span class="d"> │ </span>  ✓ Committed repairs to the Target repository as 345d000.
+<span class="d"> │ </span>
+<span class="c32">── DRYDOCK DIAGNOSE DUPFIND ──────────────────────────────────────────────────── OK   1m 0.8s ──</span>
+
+<span class="c34">── DRYDOCK STATUS DUPFIND [2] ────────────────────────────────────────────────────── 18:53:54 ──</span>
+<span class="d">   drydock status DupFind --ready
+</span><span class="d"> │ </span>READY TO BUILD: DupFind  (frontier: block-2)
+<span class="c32">── DRYDOCK STATUS DUPFIND [2] ───────────────────────────────────────── READY TO BUILD   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD DUPFIND [2] ─────────────────────────────────────────────────────── 18:53:54 ──</span>
+<span class="d">   drydock build DupFind --override --repair-attempts 6
+</span><span class="d"> │ </span>Build: DupFind
+<span class="d"> │ </span>scope: entire project
+<span class="d"> │ </span>frontier: resume block-2
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-2  name=&quot;Block 2 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=cli-options  &quot;Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes.&quot;
+<span class="d"> │ </span>  story=build-harness  &quot;Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code.&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261224.235356.494Z-d81d10f5
+<span class="d"> │ </span>    status  12/12 checks passed
+<span class="d"> │ </span>      story=build-harness  3/3 checks passed
+<span class="d"> │ </span>        check=0558f337-0c1a-519d-95f7-99fdc31e3f8f  PASS
+<span class="d"> │ </span>        check=1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  PASS
+<span class="d"> │ </span>        check=4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  PASS
+<span class="d"> │ </span>      story=cli-options  9/9 checks passed
+<span class="d"> │ </span>        check=90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  PASS
+<span class="d"> │ </span>        check=87c1bce8-7e1f-520b-b358-ec089f0bf634  PASS
+<span class="d"> │ </span>        check=c6c399d7-ce8c-5120-8318-6d319b89214d  PASS
+<span class="d"> │ </span>        check=a3909d5e-e80e-57ff-bb0d-b86ef548eb99  PASS
+<span class="d"> │ </span>        check=08a63b72-3dd1-537f-abb7-3b870a22a8ef  PASS
+<span class="d"> │ </span>        check=acbced9c-d220-568c-8ebf-b61d967db54a  PASS
+<span class="d"> │ </span>        check=3c96fcdb-b87a-5909-8675-90ec0c16bc1d  PASS
+<span class="d"> │ </span>        check=05be3d38-ab30-5358-b389-89cd1b1791c0  PASS
+<span class="d"> │ </span>        check=cd52c355-fab2-56f1-8e32-a8e01d1e6175  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=cli-options  state=closed/implemented  execution=20261224.235356.494Z-d81d10f5  elapsed=1m55s
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-3  name=&quot;Block 3 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=scan-walk  &quot;Walk the target directory recursively, including hidden entries, considering regular files only and never following or reporting symbolic links.&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261224.235552.451Z-ac0ceb82
+<span class="d"> │ </span>    status  3/3 checks passed
+<span class="d"> │ </span>      story=scan-walk  3/3 checks passed
+<span class="d"> │ </span>        check=e9f1d88d-cfcb-5abc-88a8-c8f96597582b  PASS
+<span class="d"> │ </span>        check=67a0392f-9d1a-50b5-a389-cebf620c69fa  PASS
+<span class="d"> │ </span>        check=87737e8b-31d3-563e-a3e3-3a72bd771526  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=scan-walk  state=closed/implemented  execution=20261224.235552.451Z-ac0ceb82  elapsed=46.8s
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-4  name=&quot;Block 4 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=min-size-filter  &quot;Exclude files smaller than the minimum size, so zero-byte files are never reported.&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261224.235639.731Z-6fa2c86c
+<span class="d"> │ </span>    status  2/2 checks passed
+<span class="d"> │ </span>      story=min-size-filter  2/2 checks passed
+<span class="d"> │ </span>        check=0446f672-3319-54ad-a28a-cc3dccd742ff  PASS
+<span class="d"> │ </span>        check=5664a1e4-339e-584a-95bd-f3cf323b8ef6  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=min-size-filter  state=closed/implemented  execution=20261224.235639.731Z-6fa2c86c  elapsed=25.3s
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-5  name=&quot;Block 5 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=unreadable-skip  &quot;Skip unreadable files before hashing with one stderr warning line, without changing the exit code.&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261224.235704.211Z-ed976173
+<span class="d"> │ </span>    status  2/2 checks passed
+<span class="d"> │ </span>      story=unreadable-skip  2/2 checks passed
+<span class="d"> │ </span>        check=b0ac045a-f416-56cc-8d63-c90648d1b93d  PASS
+<span class="d"> │ </span>        check=6e6f9605-e25b-5b94-9b0b-a247154e5bb7  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=unreadable-skip  state=closed/implemented  execution=20261224.235704.211Z-ed976173  elapsed=37.5s
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-6  name=&quot;Block 6 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=size-hash-grouping  &quot;Group candidate files by size, read only files that share a size, and group them by SHA-256 digest into duplicate groups.&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261224.235742.374Z-8d7b8bc3
+<span class="d"> │ </span>    status  2/2 checks passed
+<span class="d"> │ </span>      story=size-hash-grouping  2/2 checks passed
+<span class="d"> │ </span>        check=c3f0837a-baa6-5719-96da-994c0f9e5662  PASS
+<span class="d"> │ </span>        check=feed2b73-ab88-50ea-b3bf-1fd6d811c13a  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=size-hash-grouping  state=closed/implemented  execution=20261224.235742.374Z-8d7b8bc3  elapsed=44.6s
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-7  name=&quot;Block 7 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=ordering  &quot;Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value.&quot;
+<span class="d"> │ </span>  story=path-csv-render  &quot;Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting.&quot;
+<span class="d"> │ </span>  story=read-only-guarantee  &quot;Open examined files read-only and never create, modify, delete, or move any file under the target directory.&quot;
+<span class="d"> │ </span>  story=summary-render  &quot;Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none.&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261224.235844.845Z-44f765da
+<span class="d"> │ </span>    status  9/9 checks passed
+<span class="d"> │ </span>      story=path-csv-render  2/2 checks passed
+<span class="d"> │ </span>        check=8a86c090-a682-546c-b368-1b589f2df9fe  PASS
+<span class="d"> │ </span>        check=adb91739-92c2-5476-b6dc-039ebcf9d8a6  PASS
+<span class="d"> │ </span>      story=summary-render  3/3 checks passed
+<span class="d"> │ </span>        check=94122757-e75a-5c64-b7b5-5d837f92c269  PASS
+<span class="d"> │ </span>        check=f5206613-a43e-5a23-88cb-8821c360c93b  PASS
+<span class="d"> │ </span>        check=baa58cad-e305-580f-bab3-2258665b74ed  PASS
+<span class="d"> │ </span>      story=ordering  2/2 checks passed
+<span class="d"> │ </span>        check=e7b79263-5432-53a2-b62c-c7b9e4f1c44e  PASS
+<span class="d"> │ </span>        check=63b8f788-f72d-591d-a2a7-c4d09ccbb285  PASS
+<span class="d"> │ </span>      story=read-only-guarantee  2/2 checks passed
+<span class="d"> │ </span>        check=bb3e3db6-11cc-58c2-9ebb-1d4ab41de818  PASS
+<span class="d"> │ </span>        check=3c0d57ce-eafc-5c5a-a008-5b6f257ef963  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=ordering  state=closed/implemented  execution=20261224.235844.845Z-44f765da  elapsed=2m06s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=listing-render  state=closed/implemented  elapsed=5.9s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=verify-full  state=closed/implemented  elapsed=3.2s
+<span class="d"> │ </span>cleanup: removed 1 temporary build working copy
+<span class="d"> │ </span>
+<span class="d"> │ </span>result: 12 built, 0 failed, 0 unchanged
+<span class="d"> │ </span>elapsed: 6 minutes 48 seconds
+<span class="d"> │ </span>time: agent 5m52s (6 calls) · checks 51s (25 runs, 82 checks, 11 reused) · other 5s
+<span class="c32">── DRYDOCK BUILD DUPFIND [2] ────────────────────────────────────────────────── OK   6m 48.3s ──</span>
+
+<span class="c34">── DRYDOCK STATUS DUPFIND [3] ────────────────────────────────────────────────────── 19:00:42 ──</span>
+<span class="d">   drydock status DupFind --ready
+</span><span class="d"> │ </span>NOT READY: DupFind  (no buildable frontier)
+<span class="c32">── DRYDOCK STATUS DUPFIND [3] ────────────────────────────────────────────── NOT READY   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS DUPFIND [4] ────────────────────────────────────────────────────── 19:00:42 ──</span>
+<span class="d">   drydock status DupFind --check
+</span><span class="d"> │ </span>INCOMPLETE: DupFind  (13 closed/implemented)
+<span class="c32">── DRYDOCK STATUS DUPFIND [4] ───────────────────────────────────────────── INCOMPLETE   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS DUPFIND [2] ──────────────────────────────────────────────── 19:00:42 ──</span>
+<span class="d">   drydock build status DupFind
+</span><span class="d"> │ </span>Block: Build Block 1 · Foundational  [block-1]   — <span class="c32">✓ built</span> story Establish the Go module and the cmd/dupfind main package skeleton.  [foundation] — complete
+<span class="d"> │ </span>  <span class="c32">✓ built</span>   story  Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes.  [cli-options]
+<span class="d"> │ </span>  <span class="c32">✓ built</span>   story  Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code.  [build-harness]
+<span class="d"> │ </span>Block: Build Block 3 · Service  [block-3]   — <span class="c32">✓ built</span> story Walk the target directory recursively, including hidden entries, considering regular files only and never following or reporting symbolic links.  [scan-walk] — complete
+<span class="d"> │ </span>Block: Build Block 4 · Service  [block-4]   — <span class="c32">✓ built</span> story Exclude files smaller than the minimum size, so zero-byte files are never reported.  [min-size-filter] — complete
+<span class="d"> │ </span>Block: Build Block 5 · Service  [block-5]   — <span class="c32">✓ built</span> story Skip unreadable files before hashing with one stderr warning line, without changing the exit code.  [unreadable-skip] — complete
+<span class="d"> │ </span>Block: Build Block 6 · Service  [block-6]   — <span class="c32">✓ built</span> story Group candidate files by size, read only files that share a size, and group them by SHA-256 digest into duplicate groups.  [size-hash-grouping] — complete
+<span class="d"> │ </span>  <span class="c32">✓ built</span>   story  Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value.  [ordering]
+<span class="d"> │ </span>  <span class="c32">✓ built</span>   story  Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting.  [path-csv-render]
+<span class="d"> │ </span>  <span class="c32">✓ built</span>   story  Open examined files read-only and never create, modify, delete, or move any file under the target directory.  [read-only-guarantee]
+<span class="d"> │ </span>  <span class="c32">✓ built</span>   story  Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none.  [summary-render]
+<span class="d"> │ </span>Block: Build Block 8 · Service  [block-8]   — <span class="c32">✓ built</span> story Emit the CSV listing with header group,size,sha256,path, one row per file, and header only when no duplicates exist.  [listing-render] — complete
+<span class="d"> │ </span>Block: Build Block 9 · Feature  [block-9]   — <span class="c32">✓ built</span> story Terminal verification that the supplied grader sh sources/run.sh passes on the finished application.  [verify-full] — complete
+<span class="d"> │ </span>Steps: 13 total — 0 done, 13 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: (none)
+<span class="c32">── DRYDOCK BUILD STATUS DUPFIND [2] ─────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── SH SOURCES/RUN.SH ─────────────────────────────────────────────────────────────── 19:00:43 ──</span>
+<span class="d">   sh sources/run.sh
+</span><span class="d"> │ </span>PASS A1: dupfind tree
+<span class="d"> │ </span>PASS A2: dupfind /tmp/tmp.HMPLLiQqoS/tree
+<span class="d"> │ </span>PASS B1: dupfind --summary tree
+<span class="d"> │ </span>PASS C1: dupfind --min-size 20 tree
+<span class="d"> │ </span>PASS C2: dupfind --summary --min-size 20 tree
+<span class="d"> │ </span>PASS C3: dupfind --min-size 200 tree
+<span class="d"> │ </span>PASS D1: dupfind tree/unique
+<span class="d"> │ </span>PASS D2: dupfind --summary tree/empty
+<span class="d"> │ </span>PASS E1: dupfind tree/no-such-directory
+<span class="d"> │ </span>PASS E2: dupfind tree/env.bak
+<span class="d"> │ </span>PASS U1: dupfind 
+<span class="d"> │ </span>PASS U2: dupfind tree tree/a
+<span class="d"> │ </span>PASS U3: dupfind --min-size abc tree
+<span class="d"> │ </span>PASS U4: dupfind --min-size 0 tree
+<span class="d"> │ </span>PASS U5: dupfind --frobnicate tree
+<span class="d"> │ </span>DupFind: 15 passed, 0 failed (of 15)
+<span class="c32">── SH SOURCES/RUN.SH ────────────────────────────────────────────────────────────── OK   0.3s ──</span>
+
+<span class="c34">── DRYDOCK SCORE AC DUPFIND ──────────────────────────────────────────────────────── 19:00:43 ──</span>
+<span class="d">   drydock score ac DupFind
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Acceptance verification: DupFind  (2026-12-25T00:00:43+00:00)
+<span class="d"> │ </span>  PASS 29   FAIL 0   UNVERIFIED 0   PREPASSED 6   (35 AC)
+<span class="d"> │ </span>  Recorded passing commit f3324c9ce382 for Refit
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ✓ PASS        8a86c090-a682-546c-b368-1b589f2df9fe  path-csv-render      FEATURE-PathRendering.md
+<span class="d"> │ </span>  ✓ PASS        adb91739-92c2-5476-b6dc-039ebcf9d8a6  path-csv-render      FEATURE-PathRendering.md
+<span class="d"> │ </span>  ✓ PASS        94122757-e75a-5c64-b7b5-5d837f92c269  summary-render       FEATURE-Summary.md
+<span class="d"> │ </span>  ✓ PASS        f5206613-a43e-5a23-88cb-8821c360c93b  summary-render       FEATURE-Summary.md
+<span class="d"> │ </span>  ✓ PASS        baa58cad-e305-580f-bab3-2258665b74ed  summary-render       FEATURE-Summary.md
+<span class="d"> │ </span>  ✓ PASS        e7b79263-5432-53a2-b62c-c7b9e4f1c44e  ordering             FEATURE-Ordering.md
+<span class="d"> │ </span>  ✓ PASS        63b8f788-f72d-591d-a2a7-c4d09ccbb285  ordering             FEATURE-Ordering.md
+<span class="d"> │ </span>  ✓ PASS        0446f672-3319-54ad-a28a-cc3dccd742ff  min-size-filter      FEATURE-MinSize.md
+<span class="d"> │ </span>  ✓ PASS        5664a1e4-339e-584a-95bd-f3cf323b8ef6  min-size-filter      FEATURE-MinSize.md
+<span class="d"> │ </span>  ✓ PASS        0558f337-0c1a-519d-95f7-99fdc31e3f8f  build-harness        FEATURE-BuildHarness.md
+<span class="d"> │ </span>  ✓ PASS        1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  build-harness        FEATURE-BuildHarness.md
+<span class="d"> │ </span>  ✓ PASS        4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  build-harness        FEATURE-BuildHarness.md
+<span class="d"> │ </span>  ~ PREPASSED   bb3e3db6-11cc-58c2-9ebb-1d4ab41de818  read-only-guarantee  FEATURE-ReadOnly.md
+<span class="d"> │ </span>  ~ PREPASSED   3c0d57ce-eafc-5c5a-a008-5b6f257ef963  read-only-guarantee  FEATURE-ReadOnly.md
+<span class="d"> │ </span>  ✓ PASS        b0ac045a-f416-56cc-8d63-c90648d1b93d  unreadable-skip      FEATURE-Unreadable.md
+<span class="d"> │ </span>  ✓ PASS        6e6f9605-e25b-5b94-9b0b-a247154e5bb7  unreadable-skip      FEATURE-Unreadable.md
+<span class="d"> │ </span>  ~ PREPASSED   d1e53b9e-8efa-53e9-b4fd-f498753bc703  listing-render       FEATURE-Listing.md
+<span class="d"> │ </span>  ~ PREPASSED   d3b9ac9c-8045-59d8-aaca-faa3e3a5c81a  listing-render       FEATURE-Listing.md
+<span class="d"> │ </span>  ~ PREPASSED   cd360d93-747c-5253-8ed3-0436ab68847a  verify-full          VERIFICATION.md
+<span class="d"> │ </span>  ~ PREPASSED   b98237f9-cc1a-58c8-bc1e-c94561935a67  verify-full          VERIFICATION.md
+<span class="d"> │ </span>  ✓ PASS        c3f0837a-baa6-5719-96da-994c0f9e5662  size-hash-grouping   FEATURE-Grouping.md
+<span class="d"> │ </span>  ✓ PASS        feed2b73-ab88-50ea-b3bf-1fd6d811c13a  size-hash-grouping   FEATURE-Grouping.md
+<span class="d"> │ </span>  ✓ PASS        9194bc5e-0fba-5509-96f7-64d7f0cd4043  foundation           ARCHITECTURE.md
+<span class="d"> │ </span>  ✓ PASS        90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  cli-options          FEATURE-CLI.md
+<span class="d"> │ </span>  ✓ PASS        87c1bce8-7e1f-520b-b358-ec089f0bf634  cli-options          FEATURE-CLI.md
+<span class="d"> │ </span>  ✓ PASS        c6c399d7-ce8c-5120-8318-6d319b89214d  cli-options          FEATURE-CLI.md
+<span class="d"> │ </span>  ✓ PASS        a3909d5e-e80e-57ff-bb0d-b86ef548eb99  cli-options          FEATURE-CLI.md
+<span class="d"> │ </span>  ✓ PASS        08a63b72-3dd1-537f-abb7-3b870a22a8ef  cli-options          FEATURE-CLI.md
+<span class="d"> │ </span>  ✓ PASS        acbced9c-d220-568c-8ebf-b61d967db54a  cli-options          FEATURE-CLI.md
+<span class="d"> │ </span>  ✓ PASS        3c96fcdb-b87a-5909-8675-90ec0c16bc1d  cli-options          FEATURE-CLI.md
+<span class="d"> │ </span>  ✓ PASS        05be3d38-ab30-5358-b389-89cd1b1791c0  cli-options          FEATURE-CLI.md
+<span class="d"> │ </span>  ✓ PASS        cd52c355-fab2-56f1-8e32-a8e01d1e6175  cli-options          FEATURE-CLI.md
+<span class="d"> │ </span>  ✓ PASS        e9f1d88d-cfcb-5abc-88a8-c8f96597582b  scan-walk            FEATURE-Scan.md
+<span class="d"> │ </span>  ✓ PASS        67a0392f-9d1a-50b5-a389-cebf620c69fa  scan-walk            FEATURE-Scan.md
+<span class="d"> │ </span>  ✓ PASS        87737e8b-31d3-563e-a3e3-3a72bd771526  scan-walk            FEATURE-Scan.md
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   bb3e3db6-11cc-58c2-9ebb-1d4ab41de818
+<span class="d"> │ </span>        intent: A listing run over a directory with duplicate files leaves every file&#x27;s bytes, mode, and modification time and every directory&#x27;s entries and modification time unchanged.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   3c0d57ce-eafc-5c5a-a008-5b6f257ef963
+<span class="d"> │ </span>        intent: A summary run over a directory whose files and directories are read-only leaves the tree unchanged and still completes successfully.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   d1e53b9e-8efa-53e9-b4fd-f498753bc703
+<span class="d"> │ </span>        intent: For a fixture with three duplicate groups and one unique file, the listing equals the CSV rendering of the expected rows, which are derived from the fixture bytes and ordered by reclaimable bytes then digest, with relative paths in byte order within each group.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   d3b9ac9c-8045-59d8-aaca-faa3e3a5c81a
+<span class="d"> │ </span>        intent: When the examined directory contains no duplicate group, the listing is exactly the header row and the exit status is zero.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   cd360d93-747c-5253-8ed3-0436ab68847a
+<span class="d"> │ </span>        intent: The finished application passes every check of the supplied grader when the grader is run from the application root.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   b98237f9-cc1a-58c8-bc1e-c94561935a67
+<span class="d"> │ </span>        intent: The application&#x27;s own test script runs go vet and the automated test suite and both pass.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Run `drydock score ac DupFind --full` for untruncated output per failure.
+<span class="d"> │ </span>
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Proof coverage: 29 of 35 criteria are proof — green here, and observed red before the work that turned them green.
+<span class="d"> │ </span>    6 are not. Each names a story whose acceptance did not test it.
+<span class="d"> │ </span>
+<span class="d"> │ </span>    PREPASSED  bb3e3db6-11cc-58c2-9ebb-1d4ab41de818  read-only-guarantee  FEATURE-ReadOnly.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  3c0d57ce-eafc-5c5a-a008-5b6f257ef963  read-only-guarantee  FEATURE-ReadOnly.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  d1e53b9e-8efa-53e9-b4fd-f498753bc703  listing-render  FEATURE-Listing.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  d3b9ac9c-8045-59d8-aaca-faa3e3a5c81a  listing-render  FEATURE-Listing.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  cd360d93-747c-5253-8ed3-0436ab68847a  verify-full  VERIFICATION.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  b98237f9-cc1a-58c8-bc1e-c94561935a67  verify-full  VERIFICATION.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>
+<span class="d"> │ </span>Soundings: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/SOUNDINGS.md
+<span class="c32">── DRYDOCK SCORE AC DUPFIND ────────────────────────────────────────────────────── OK   13.8s ──</span>
+
+<span class="c34">── DRYDOCK SCORE BUILD DUPFIND ───────────────────────────────────────────────────── 19:00:57 ──</span>
+<span class="d">   drydock score build DupFind
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Build report: DupFind
+<span class="d"> │ </span>  evidence: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence
+<span class="d"> │ </span>  usage:    /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/llm.jsonl
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blueprint acceptance (last `score ac`): PASS 29  FAIL 0  UNVERIFIED 0  PREPASSED 6  (35 AC)
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Block                     Build AC  Calls     Cached  Uncached     Hit  Output    Time
+<span class="d"> │ </span>  ──────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  ✓ Block 8 · Service            2/2      1          0         0       —       0      0s
+<span class="d"> │ </span>  ✓ Block 9 · Feature            2/2      1          0         0       —       0      0s
+<span class="d"> │ </span>  ✓ Block 1 · Foundational       1/1      1     90,865         8  100.0%   3,746     17s
+<span class="d"> │ </span>  ✓ Block 2 · Service          12/12      1    380,499        20  100.0%  26,457  1m 47s
+<span class="d"> │ </span>  ✓ Block 3 · Service            3/3      1    163,843        14  100.0%  10,178     42s
+<span class="d"> │ </span>  ✓ Block 4 · Service            2/2      1    150,141        14  100.0%   4,335     22s
+<span class="d"> │ </span>  ✓ Block 5 · Service            2/2      1    159,217        14  100.0%   7,175     34s
+<span class="d"> │ </span>  ✓ Block 6 · Service            2/2      1    142,119        12  100.0%  10,004     41s
+<span class="d"> │ </span>  ✓ Block 7 · Service            9/9      1    763,575        30  100.0%  25,814  1m 43s
+<span class="d"> │ </span>  ──────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  TOTAL                        35/35      9  1,850,259       112  100.0%  87,709  6m 10s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blocks: 9/9 verified · 9 on first call · 0 repaired
+<span class="d"> │ </span>  Model:  haiku
+<span class="d"> │ </span>  Tokens: 1,850,259 cached · 112 uncached · 87,709 out
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Note: 1 execution(s) have no usage record; their tokens read as zero.
+<span class="d"> │ </span>
+<span class="c32">── DRYDOCK SCORE BUILD DUPFIND ──────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SCORE RELEASE DUPFIND ─────────────────────────────────────────────────── 19:00:57 ──</span>
+<span class="d">   drydock score release DupFind
+</span><span class="d"> │ </span>2026-12-24 19:00:57 EST  Calling CLAUDE/haiku (score release)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>DupFind: PASSED — 8 of 8
+<span class="d"> │ </span>
+<span class="d"> │ </span>  st-001  MET       [&quot;sh&quot;, &quot;sources/run.sh&quot;] exited 0; governed_gate full: PASS, return_code 0, stdout &#x27;DupFind: 15 passed, 0 failed (of 15)&#x27;; sources/run.sh:117-119 ends with `[ &quot;$FAILED&quot; -eq 0 ]`
+<span class="d"> │ </span>  st-002  MET       bin/test.sh is `#!/bin/sh` with `set -eu` and uses only POSIX constructs (sh functions, `$(...)`, tee, rm -f); ran `sh bin/test.sh`: &#x27;PASS: go vet ./...&#x27;, &#x27;PASS: go test ./...&#x27;, &#x27;completed: go vet and go test passed&#x27;, rc=0; all internal packages reported ok; cmd/dupfind has no test files
+<span class="d"> │ </span>  st-003  MET       go.mod: `module dupfind`, `go 1.22`; go build -o &lt;tmp&gt;/dupfind ./cmd/dupfind returned success; import scan of cmd/ and internal/ non-test files shows only stdlib packages (encoding/csv, crypto/sha256, encoding/hex, flag, io/fs, os/exec, etc.) plus internal dupfind/* packages
+<span class="d"> │ </span>  st-004  MET       governed gate A1/A2 pinned PASS: groups 1..5 ordered 1000, 128, 34, 18, 6 reclaimable bytes with paths sorted (e.g. &#x27;music/song,live.mp3&#x27; before &#x27;music/song.mp3&#x27;); probe in .drydock-probe/t: `dupfind t` listed &#x27;real/B.txt&#x27;, &#x27;real/a.txt&#x27;, &#x27;real/sub/z.txt&#x27;, &#x27;x.txt&#x27; — uppercase &#x27;B&#x27; sorts before lowercase &#x27;a&#x27; as byte order requires; internal/order/order.go:21-33 sorts by reclaimable desc, then Digest asc; internal/group/group.go:58-80 groups only identical size+SHA-256 with ≥2 paths
+<span class="d"> │ </span>  st-005  MET       governed gate A1 pinned PASS: empty/one and empty/two absent, notes/report-link.txt (symlink to a/report.txt) absent from the 3-member group, so the link is not counted; probe: `dupfind t` with t/linkfile.txt -&gt; real/a.txt, t/linkdir -&gt; real/, and t/tie/xlink.txt -&gt; x.txt produced no rows for any link, and the linkdir/ tree was not descended; internal/scan/scan.go:55-60 skips non-regular DirEntry types without following; internal/minsize/minsize.go:14 drops Size==0
+<span class="d"> │ </span>  st-006  MET       governed gate B1, C2, D2 pinned PASS: `--summary tree` -&gt; 5,6,1177; `--summary --min-size 20 tree` -&gt; 2,2,1128; empty tree -&gt; 0,0,0; probe: `dupfind t` listing had 4 rows in one group of 5 bytes; `--summary t` returned 1,3,15 (3 extra files × 5 bytes); internal/render/render.go:13-25 Totals computes from the same groups passed to Listing
+<span class="d"> │ </span>  st-007  MET       governed gate E1, E2 (exit 1) and U1–U5 (exit 2) pinned PASS, each with want-empty stdout; probe: `dupfind t/x.txt` -&gt; &#x27;dupfind: target: &quot;t/x.txt&quot; is not a directory&#x27;, rc=1; `dupfind nosuch` -&gt; &#x27;cannot access ... no such file or directory&#x27;, rc=1; internal/cli/cli.go:31-44 maps usage errors to exit 2 and target errors to exit 1, writing only to stderr
+<span class="d"> │ </span>  st-008  MET       grep for os.Create/Remove/RemoveAll/Rename/WriteFile/Mkdir/Chmod/OpenFile/Symlink/O_CREATE found no matches in non-test code; only os.Open calls exist: internal/group/group.go:31 (SHA256File, read-only) and internal/readable/readable.go:42 (one-byte probe); probe run over a tree with an unreadable file: the tool warned and skipped it without modifying the tree (the probe&#x27;s own files were the only changes)
+<span class="d"> │ </span>
+<span class="d"> │ </span>Scorecard: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/SCORECARD.md
+<span class="d"> │ </span>Evidence: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence/score-release.json
+<span class="c32">── DRYDOCK SCORE RELEASE DUPFIND ───────────────────────────────────────────────── OK   33.3s ──</span>
+
+<span class="c32">╭─ UAT PASSED: DupFind ─────────────────────────────────────╮</span>
+<span class="c32">│ Run: 20261224.234159 | Execution: PASS | Acceptance: PASS │</span>
+<span class="c32">│ Verdict: expected PASSED, observed PASSED                 │</span>
+<span class="c32">╰───────────────────────────────────────────────────────────╯</span>
+</pre></article>
+</main>
+</body>
+</html>

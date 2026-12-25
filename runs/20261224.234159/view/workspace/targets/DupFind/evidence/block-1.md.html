@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/evidence/block-1.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/evidence/block-1.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/evidence/block-1.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 1 · Foundational (block-1)</h1>
+<ul><li>block type: block</li><li>date: 2026-12-24</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 13441</li><li>execution id: 20261224.234819.072Z-e2ce955a</li></ul>
+<h2>Stories built</h2>
+<ul><li>Establish the Go module and the cmd/dupfind main package skeleton. (foundation) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>ARCHITECTURE.md#9194bc5e-0fba-5509-96f7-64d7f0cd4043: executable=go; scope=test; authorization=existing Target environment</li></ul>
+<h2>Reusable compacts</h2>
+<ul><li>ARCHITECTURE_compact.md</li></ul>
+<h2>Stacked context</h2>
+<ul><li>implements: go.md (SP 7894)</li><li>compass: COMPASS.md (SP 963)</li><li>implements: ARCHITECTURE.md (SP 1760)</li><li>stack: common.md (SP 2776)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>cmd/dupfind/main.go</li><li>go.mod</li><li>internal/environment/check_environment.go</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: 9194bc5e-0fba-5509-96f7-64d7f0cd4043 (ARCHITECTURE.md)</li></ul>
+<p>intent: The application root is a Go module whose main package at ./cmd/dupfind builds into an executable using only the standard library. return code: 1 stderr: Traceback (most recent call last): File &quot;9194bc5e-0fba-5509-96f7-64d7f0cd4043.py&quot;, line 5, in &lt;module&gt; assert os.path.isfile(&quot;go.mod&quot;) ^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 9194bc5e-0fba-5509-96f7-64d7f0cd4043 (ARCHITECTURE.md)</li></ul>
+<p>intent: The application root is a Go module whose main package at ./cmd/dupfind builds into an executable using only the standard library. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>The Rigging helper is present, so I&#x27;ll copy it into <code>internal/environment</code> as the foundation contract specifies, then add <code>go.mod</code> and the <code>cmd/dupfind</code> entry point.Created the Go module and the <code>cmd/dupfind</code> skeleton. The build passes, and <code>gofmt</code> and <code>go vet</code> are clean.</p>
+<p>Files added:</p>
+<ul><li><code>go.mod</code>: module <code>dupfind</code>, <code>go 1.22</code>, no requires.</li><li><code>cmd/dupfind/main.go</code>: placeholder <code>main</code> that calls <code>environment.Report</code> and exits 1 on failure, otherwise 0.</li><li><code>internal/environment/check_environment.go</code>: copied unchanged from <code>Rigging/languages/go/check_environment.go</code>, as the foundation contract requires.</li></ul>
+<p>I did not touch <code>sources/run.sh</code> or any protected path.</p>
+<p>Checks run:</p>
+<ul><li><code>gofmt -l .</code>: no output.</li><li><code>go vet ./...</code>: passed.</li><li><code>go build -o &lt;tmp&gt; ./cmd/dupfind</code>: passed, and the binary ran with exit 0.</li></ul>
+<p>I did not run <code>sources/run.sh</code>. It will fail until the listing, summary, and CLI behavior exist in later blocks. I also wrote no tests: this block has no behavior to test beyond the build, which is the declared assertion.</p>
+<p>&lt;reusable-compact filename=&quot;ARCHITECTURE.md&quot;&gt;<br>Module: <code>dupfind</code>, go 1.22, no requires (stdlib only). Executable: <code>go build -o &lt;path&gt; ./cmd/dupfind</code>.<br>Packages: cmd/dupfind (main; environment.Report -&gt; cli.Run -&gt; os.Exit; only main exits); internal/environment (Report(w, programs, files) bool); internal/cli (Run(args []string, stdout, stderr io.Writer) int); internal/scan (type Entry{Path string /<em>slash-relative, no &quot;./&quot;</em>/; Size int64}; RegularFiles(root string, warn io.Writer) ([]Entry, error) — error only if root unwalkable; per-entry problems to warn and skipped); internal/minsize (Filter(entries []scan.Entry, min int64) []scan.Entry; drops below min and zero-byte); internal/group (size candidates, unreadable exclusion, SHA-256 grouping; reads only size-shared files); internal/order (group/path ordering); internal/render (listing and summary CSV via encoding/csv).<br>Flow: cli parses options, exactly one directory -&gt; scan -&gt; minsize -&gt; group -&gt; order -&gt; render to stdout.<br>Guardrails: never modify files under examined dir; never read sources/run.sh; no third-party modules; stdout is CSV only; diagnostics to stderr only. &lt;/reusable-compact&gt;</p>
+<p>&lt;blueprint-decisions&gt; [{&quot;spec&quot;:&quot;ARCHITECTURE.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;Placeholder main behavior before cli.Run exists&quot;,&quot;decision&quot;:&quot;The block defines only the skeleton, and internal/cli does not exist yet, so cmd/dupfind/main.go calls environment.Report with no requirements and exits 0 on success instead of calling cli.Run. The cli.Run wiring should replace the exit-0 placeholder when the CLI block is built.&quot;}] &lt;/blue-print-decisions&gt;</p>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>go.mod</li><li>cmd/dupfind/main.go</li><li>internal/environment/check_environment.go</li></ul>
+<p>SUMMARY: Established the root Go module <code>dupfind</code> (go 1.22, no requirements) and the <code>cmd/dupfind</code> main package, which builds with <code>go build</code>. Copied the Rigging environment-check helper into <code>internal/environment</code> as the foundation contract requires. Verified with gofmt (clean), go vet (clean), and a successful <code>go build -o &lt;tmp&gt; ./cmd/dupfind</code>. <code>sources/run.sh</code> was not run and is expected to fail until later blocks implement the CLI behavior.</p>
+<p>BLOCKERS:</p>
+<ul><li>None.</li></ul></article>
+</main>
+</body>
+</html>

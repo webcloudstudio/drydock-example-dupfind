@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261224.234741.746Z_dupfind_lineage_attribute_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261224.234741.746Z_dupfind_lineage_attribute_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261224.234741.746Z_dupfind_lineage_attribute_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>&lt;requirement name=&quot;build-dupfind-module&quot; stories=&quot;foundation&quot;&gt;
+The deliverable is a Go module whose main package is ./cmd/dupfind.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;grader-exit-status&quot; stories=&quot;verify-full&quot;&gt;
+Exit 0 only when the build succeeds and every check passes.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;listing-csv&quot; stories=&quot;listing-render&quot;&gt;
+group,size,sha256,path
+&lt;/requirement&gt;
+&lt;requirement name=&quot;group-identical-files&quot; stories=&quot;size-hash-grouping&quot;&gt;
+3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,a/report.txt
+3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,b/report-copy.txt
+3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,c/deep/x/report.txt
+&lt;/requirement&gt;
+&lt;requirement name=&quot;order-groups-and-paths&quot; stories=&quot;ordering&quot;&gt;
+1,1000,950f88b09cf1d5e2cdbc5660c77dce3962265c548797950095629a0ea2daea46,big/blob-a.bin
+5,6,929c28f541260cd8690babe97ae61472829cdf36e059c7b14e6b963f0f9ee77b,.hidden/.env
+&lt;/requirement&gt;
+&lt;requirement name=&quot;render-csv-paths&quot; stories=&quot;path-csv-render&quot;&gt;
+4,9,31f86092953fd687403924ef23270af8da18b58147a0055468ecb4dc00b1c5c5,&quot;music/song,live.mp3&quot;
+&lt;/requirement&gt;
+&lt;requirement name=&quot;traverse-recursively&quot; stories=&quot;scan-walk&quot;&gt;
+3,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,c/deep/x/report.txt
+5,6,929c28f541260cd8690babe97ae61472829cdf36e059c7b14e6b963f0f9ee77b,.hidden/.env
+&lt;/requirement&gt;
+&lt;requirement name=&quot;skip-symlinks&quot; stories=&quot;scan-walk&quot;&gt;
+ln -s ../a/report.txt &quot;$T/notes/report-link.txt&quot;
+&lt;/requirement&gt;
+&lt;requirement name=&quot;exclude-small-files&quot; stories=&quot;min-size-filter&quot;&gt;
+check C1 0 --min-size 20 tree &lt;&lt;&#x27;EOF&#x27;
+&lt;/requirement&gt;
+&lt;requirement name=&quot;summary-output&quot; stories=&quot;summary-render,cli-options&quot;&gt;
+groups,duplicate_files,reclaimable_bytes
+5,6,1177
+&lt;/requirement&gt;
+&lt;requirement name=&quot;report-no-duplicates&quot; stories=&quot;summary-render&quot;&gt;
+0,0,0
+&lt;/requirement&gt;
+&lt;requirement name=&quot;report-empty-listing&quot; stories=&quot;listing-render&quot;&gt;
+check D1 0 tree/unique &lt;&lt;&#x27;EOF&#x27;
+&lt;/requirement&gt;
+&lt;requirement name=&quot;reject-invalid-min-size&quot; stories=&quot;cli-options&quot;&gt;
+check U4 2 --min-size 0 tree &lt; /dev/null
+&lt;/requirement&gt;
+&lt;requirement name=&quot;usage-errors&quot; stories=&quot;cli-options&quot;&gt;
+check U5 2 --frobnicate tree &lt; /dev/null
+&lt;/requirement&gt;
+&lt;requirement name=&quot;operational-failures&quot; stories=&quot;cli-options&quot;&gt;
+check E1 1 tree/no-such-directory &lt; /dev/null
+&lt;/requirement&gt;
+&lt;unattached story=&quot;build-harness&quot;/&gt;
+&lt;unattached story=&quot;unreadable-skip&quot;/&gt;
+&lt;unattached story=&quot;read-only-guarantee&quot;/&gt;</pre></article>
+</main>
+</body>
+</html>

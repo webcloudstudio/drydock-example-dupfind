@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/FEATURE-BuildHarness.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/FEATURE-BuildHarness.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/FEATURE-BuildHarness.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3 drydock_core_id: a3b02fe7-dfe3-4916-9098-ada4dd5e8fb3</p>
+<hr>
+<h1>FEATURE: Build Harness</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Provides the POSIX <code>bin/test.sh</code> gate that runs <code>go vet ./...</code> and <code>go test ./...</code> and the automated test suite for each rule, output form, and exit code.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md</td></tr><tr><td>Provides</td><td>bin/test.sh</td></tr><tr><td>Phase</td><td>1</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Supplies the single project gate for every behavioral story. The gate runs against real temporary directories and never against fixtures that stand in for the application.</p>
+<h2>Behavior</h2>
+<ol><li><code>bin/test.sh</code> is POSIX <code>sh</code>. It begins with <code>set -eu</code> and changes to the application root, which</li></ol>
+<p>is the parent of its own directory, before running anything.</p>
+<ol><li>It runs <code>go vet ./...</code>, then <code>go test ./...</code>. It exits <code>0</code> only when both succeed, and any other</li></ol>
+<p>status otherwise.</p>
+<ol><li>Each feature story writes the automated tests for the rules it implements, in its own package,</li></ol>
+<p>using <code>t.TempDir()</code> for real directories. This story creates the runner and the harness-level test that confirms <code>bin/test.sh</code> returns non-zero when <code>go vet</code> fails.</p>
+<ol><li>The script does not reference <code>sources/run.sh</code>. The grader is run only by the terminal</li></ol>
+<p>verification story.</p>
+<h2>Required Test Names</h2>
+<ul><li><code>TestHarnessRunnerExitsNonZeroOnVetFailure</code> in <code>internal/harness</code>, asserting that a copy of the</li></ul>
+<p>script run against a module with a vet error returns a non-zero status.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC harness-script-syntax ===<br>Intent: The harness script is valid POSIX shell syntax and is present in the application.<br>Requires: executable=sh; scope=test</p>
+<p>import subprocess</p>
+<p>assert <strong>import</strong>(&quot;os&quot;).path.isfile(&quot;bin/test.sh&quot;) result = subprocess.run([&quot;sh&quot;, &quot;-n&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True) print(result.stdout) print(result.stderr) assert result.returncode == 0 === END AC harness-script-syntax ===</p>
+<p>=== AC harness-gate-passes ===<br>Intent: The project gate runs go vet and the automated test suite over the finished application and reports success when both pass.<br>Requires: executable=go; scope=test<br>Requires: executable=sh; scope=test</p>
+<p>import subprocess</p>
+<p>result = subprocess.run( [&quot;sh&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True, env={**<strong>import</strong>(&quot;os&quot;).environ}, ) print(result.stdout) print(result.stderr) assert result.returncode == 0 === END AC harness-gate-passes ===</p>
+<p>=== AC harness-vet-failure-detected ===<br>Intent: The harness runner reports failure when go vet reports an error in the module it checks.<br>Requires: executable=go; scope=test</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/harness&quot;, &quot;TestHarnessRunnerExitsNonZeroOnVetFailure&quot;) assert result.passed, (result.status, result.stdout, result.stderr) === END AC harness-vet-failure-detected ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li><code>bin/test.sh</code> never modifies, deletes, or writes files under the examined directory.</li><li><code>bin/test.sh</code> never runs <code>sources/run.sh</code>.</li><li>The harness never uses a vendored toolchain; it invokes the <code>go</code> found on the path.</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/FEATURE-Grouping.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/FEATURE-Grouping.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/FEATURE-Grouping.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: ce540516-2c94-444b-83d9-b060f425c662 drydock_core_id: ce540516-2c94-444b-83d9-b060f425c662</p>
+<hr>
+<h1>FEATURE: Duplicate Grouping</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Groups candidate files by size, reads only files that share a size, and groups those by SHA-256 digest into duplicate groups of two or more files.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Two regular files are duplicates when their contents are byte-for-byte identical. Grouping must establish this with the fewest reads: a file whose size is unique is never opened for hashing.</p>
+<h2>Behavior</h2>
+<ul><li>Partition the readable candidates by size.</li><li>A size bucket containing fewer than two files is discarded without any hashing call.</li><li>For each remaining bucket, compute the SHA-256 digest of every file through the supplied hasher. The digest is lowercase hexadecimal.</li><li>Within the bucket, files with identical digests form a group. A group is kept only when it has two or more files.</li><li>Each kept group carries its size, its digest, and the relative paths of its files. Groups are returned unordered; the ordering feature sorts them.</li><li>A file that is not a duplicate of any other file is not reported.</li></ul>
+<h2>Interface</h2>
+<p>Package <code>internal/group</code>:</p>
+<pre><code>type Hasher func(absPath string) (string, error)
+
+type Group struct {
+    Number int      // set by the ordering feature; zero here
+    Size   int64
+    Digest string   // lowercase hexadecimal SHA-256
+    Paths  []string // relative paths
+}
+
+// SHA256File reads the file at absPath and returns its lowercase hexadecimal SHA-256 digest.
+func SHA256File(absPath string) (string, error)
+
+// Duplicates returns the duplicate groups among cs, hashing only files whose size is shared.
+func Duplicates(cs []readable.Candidate, hash Hasher) []Group</code></pre>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC grouping-size-then-digest ===<br>Intent: Only files that share a size and an identical digest appear together in a group, and a file matching no other file is absent from every group.</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/group&quot;, &quot;TestDuplicatesRequireSameSizeAndDigest&quot;) print(result.stdout) print(result.stderr) assert result.passed, (result.status, result.stdout, result.stderr) === END AC grouping-size-then-digest ===</p>
+<p>=== AC grouping-unique-size-unread ===<br>Intent: A candidate whose size no other candidate shares is never passed to the hasher, so its contents are never read.</p>
+<p>from drydock_go import run_test</p>
+<p>result = run_test(&quot;./internal/group&quot;, &quot;TestUniqueSizeIsNeverHashed&quot;) print(result.stdout) print(result.stderr) assert result.passed, (result.status, result.stdout, result.stderr) === END AC grouping-unique-size-unread ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Standard library only; use <code>crypto/sha256</code> and <code>encoding/hex</code>.</li><li>Read a file&#x27;s contents only when another file has the same size.</li><li>Open files read-only. Never create, modify, delete, or move any file.</li><li>Do not read <code>sources/run.sh</code> and do not hardcode any digest, path, or total.</li></ul></article>
+</main>
+</body>
+</html>

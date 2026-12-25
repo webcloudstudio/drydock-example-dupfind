@@ -1,0 +1,43 @@
+I'll start by inspecting the build directory to see what already exists.The CLI currently validates arguments and prints nothing, so the pipeline isn't wired yet. Next I'll read the rest of the grader, the remaining packages, and the earlier logs.The grader expects a header row even when there are no groups, and the summary arithmetic matches the spec. Before I write anything, I need to check the harness test and the rest of the CLI test file, since one existing test asserts that stdout stays empty.I have what I need. The plan:
+
+- **`internal/order`**: `Sort` per FEATURE-Ordering.md (reclaimable bytes descending, digest ascending, byte-ordered paths, 1-based numbers).
+- **`internal/pathrender`**: `Relative` per FEATURE-PathRendering.md.
+- **`internal/render`**: listing and summary CSV via `encoding/csv`, with the header always written.
+- **`internal/cli`**: wire scan → minsize → readable → group → order → render. The existing test `TestRunValidInvocationWritesNothingToStdout` asserts the stdout is empty "until downstream stories supply output", which this block supersedes, so I'll update that one test.
+
+Writing the new packages first.Now I'll wire the pipeline into the CLI. The `Run` doc comment and the body change; the pipeline goes in a new file.Now the one existing test that conflicts with the new behaviour. I need to read it before editing.I wrote a bad test in that edit. `TestRunListingReportsDuplicateGroupRows` has a made-up digest and a `_ = want` placeholder, and the tree comparison uses `fmt` without importing it. I'll replace the duplicate-row test with one that parses the CSV and checks the real SHA-256, and fix the comparison.Next, the unit tests for the three new packages. The two acceptance-named tests (`TestSortByReclaimableThenDigest`, `TestSortPathsByteOrder`, `TestRelativeForwardSlashNoDotPrefix`, `TestRelativeAndAbsoluteRootsAgree`) are included under their exact names.The pathrender test calls an undefined `chdir` helper. I'll define it in the test file.Now formatting, vet, and the full test suite, using the same commands the project gate runs.Everything is green: gofmt clean, vet and build pass, and all packages pass under `-race`. Next I'll run the staged grader, which is read-only for this step.All 15 grader checks pass. One last check that only the intended files changed.RESULT: SUCCESS
+
+FILES CHANGED:
+- internal/order/order.go
+- internal/order/order_test.go
+- internal/pathrender/pathrender.go
+- internal/pathrender/pathrender_test.go
+- internal/render/render.go
+- internal/render/render_test.go
+- internal/cli/service.go
+- internal/cli/cli.go
+- internal/cli/cli_test.go
+
+SUMMARY:
+The CLI now runs the full pipeline: scan → minsize → readable → group → order → render. It writes the listing (`group,size,sha256,path`, header always present) or the summary (`groups,duplicate_files,reclaimable_bytes`, with `0,0,0` when empty) as CSV to stdout.
+
+- **Ordering (`internal/order`):** groups are sorted by reclaimable bytes descending, then digest ascending. They are numbered from 1, and paths within each group are sorted by byte value. This implements `Sort` from FEATURE-Ordering.md.
+- **Path rendering (`internal/pathrender`):** `Relative` returns forward-slash paths with no `./` prefix, and relative and absolute roots give the same result. This implements FEATURE-PathRendering.md.
+- **CSV and summary (`internal/render`):** output goes through `encoding/csv`, so RFC 4180 quoting applies. Summary totals come from the same groups as the listing.
+- **Read-only:** files are only opened for reading. I added a tree-unchanged test in `internal/cli`.
+
+Verification I ran:
+- `gofmt -l .`: no output.
+- `go vet ./...` and `go build ./...`: pass.
+- `go test -race -count=1 ./...`: all packages pass, including the new tests named in the acceptance specs.
+- `sh sources/run.sh`: 15 passed, 0 failed, exit 0.
+
+Not run: the Python acceptance criteria. They call `drydock_go`, which isn't available in this environment. I covered the same behaviour with Go tests instead.
+
+Choices and one existing test change:
+- `TestRunValidInvocationWritesNothingToStdout` asserted empty stdout "until downstream stories supply output". This block is that downstream output, so I replaced it with `TestRunEmptyTreeSummaryIsHeaderAndZeroRow`, which checks the exact summary bytes.
+- Summary and listing both return exit 1 if writing to stdout fails. That's my choice, since the spec doesn't cover it.
+
+<blueprint-decisions>
+[{"spec":"FEATURE-Summary.md","severity":"Low","subject":"Existing CLI test superseded by summary output","decision":"TestRunValidInvocationWritesNothingToStdout asserted empty stdout until downstream stories supply output. This block supplies it, so I replaced the test with one asserting the exact header and 0,0,0 row for an empty tree. Is that acceptable?"}]
+</blueprint-decisions>

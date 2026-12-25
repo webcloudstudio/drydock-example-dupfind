@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inputs/DECISIONS.json</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>inputs/DECISIONS.json</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../inputs/DECISIONS.json">Raw file</a></div></header>
+<article class="doc"><pre>[
+  {
+    &quot;id&quot;: &quot;Q-001&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;origin&quot;: &quot;plan&quot;,
+    &quot;blueprint&quot;: &quot;ARCHITECTURE.md&quot;,
+    &quot;story&quot;: &quot;foundation&quot;,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;No persistence store&quot;,
+    &quot;description&quot;: &quot;The source describes no persistent state, so no DATABASE.md is authored and no persistence stack is selected.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;Omit DATABASE.md; the tool performs no writes and holds no state.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;Q-002&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;material&quot;,
+    &quot;origin&quot;: &quot;plan&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-MinSize.md&quot;,
+    &quot;story&quot;: &quot;min-size-filter&quot;,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Minimum size comparison&quot;,
+    &quot;description&quot;: &quot;The source defines --min-size as ignoring files smaller than the value, while the grader fixtures omit whether the zero-byte rule precedes it.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;A file is eligible when its size is at least the minimum; zero-byte files are excluded by the default minimum of 1 regardless of --min-size.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;Q-003&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;material&quot;,
+    &quot;origin&quot;: &quot;plan&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-Ordering.md&quot;,
+    &quot;story&quot;: &quot;ordering&quot;,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Path sort key&quot;,
+    &quot;description&quot;: &quot;The source requires byte-value ascending order within a group but does not define the comparison unit for relative path strings.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;Sort paths by byte-wise comparison of the relative path string as UTF-8 bytes.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;Q-004&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;material&quot;,
+    &quot;origin&quot;: &quot;plan&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-Unreadable.md&quot;,
+    &quot;story&quot;: &quot;unreadable-skip&quot;,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Unreadable files in grouping&quot;,
+    &quot;description&quot;: &quot;The source says unreadable files are skipped with a warning but does not state whether they still count toward their size group.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;Unreadable files are excluded from their size group before hashing; the remaining files are grouped normally.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;Q-005&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;origin&quot;: &quot;plan&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-CLI.md&quot;,
+    &quot;story&quot;: &quot;cli-options&quot;,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Usage error response contract&quot;,
+    &quot;description&quot;: &quot;The source defines exit code 2 for usage errors and requires empty stdout, but does not state the stderr channel or any message format.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;Exit 2 with empty stdout and a single diagnostic line on stderr; exit 1 for operational failures under the same rule.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;build-feature-cli.md---help-handling&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;origin&quot;: &quot;build&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-CLI.md&quot;,
+    &quot;story&quot;: null,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;--help handling&quot;,
+    &quot;description&quot;: &quot;-h and --help return exit 2 with the usage line as the single stderr diagnostic, since the spec treats unrecognized or malformed options as usage errors and does not name help. Should help exit 0 instead?&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;-h and --help return exit 2 with the usage line as the single stderr diagnostic, since the spec treats unrecognized or malformed options as usage errors and does not name help. Should help exit 0 instead?&quot;
+  },
+  {
+    &quot;id&quot;: &quot;build-feature-cli.md-empty-directory-argument&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;origin&quot;: &quot;build&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-CLI.md&quot;,
+    &quot;story&quot;: null,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Empty directory argument&quot;,
+    &quot;description&quot;: &quot;An empty string argument is rejected as a target error (exit 1) rather than resolving to the working directory, which filepath.Abs would otherwise do. Is that acceptable?&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;An empty string argument is rejected as a target error (exit 1) rather than resolving to the working directory, which filepath.Abs would otherwise do. Is that acceptable?&quot;
+  },
+  {
+    &quot;id&quot;: &quot;build-feature-cli.md-symbolic-link-targets&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;origin&quot;: &quot;build&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-CLI.md&quot;,
+    &quot;story&quot;: null,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Symbolic link targets&quot;,
+    &quot;description&quot;: &quot;Symbolic links are followed with os.Stat. A link to a directory is accepted and a dangling link exits 1. The spec does not address links.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;Symbolic links are followed with os.Stat. A link to a directory is accepted and a dangling link exits 1. The spec does not address links.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;build-feature-grouping.md-hasher-failure-handling-in-duplicates&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;origin&quot;: &quot;build&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-Grouping.md&quot;,
+    &quot;story&quot;: null,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Hasher failure handling in Duplicates&quot;,
+    &quot;description&quot;: &quot;The Duplicates signature has no diagnostic writer, and the spec does not say what happens when the hasher returns an error. I left a file whose hash fails out of every group, so a group forms only from files that hashed successfully. The readable feature already filters unreadable files upstream, so this path should be rare. Is silent exclusion acceptable, or should a warning be surfaced through the interface on replan?&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;The Duplicates signature has no diagnostic writer, and the spec does not say what happens when the hasher returns an error. I left a file whose hash fails out of every group, so a group forms only from files that hashed successfully. The readable feature already filters unreadable files upstream, so this path should be rare. Is silent exclusion acceptable, or should a warning be surfaced through the interface on replan?&quot;
+  },
+  {
+    &quot;id&quot;: &quot;build-feature-scan.md-root-that-is-a-symbolic-link&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;origin&quot;: &quot;build&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-Scan.md&quot;,
+    &quot;story&quot;: null,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Root that is a symbolic link&quot;,
+    &quot;description&quot;: &quot;The root is resolved with filepath.EvalSymlinks before walking, because the CLI accepts a root given as a symlink to a directory and resolves it with os.Stat. The no-follow rule applies only to entries beneath the resolved root. The spec does not say how a symlinked root should behave.&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;The root is resolved with filepath.EvalSymlinks before walking, because the CLI accepts a root given as a symlink to a directory and resolves it with os.Stat. The no-follow rule applies only to entries beneath the resolved root. The spec does not say how a symlinked root should behave.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;build-feature-summary.md-existing-cli-test-superseded-by-summary-output&quot;,
+    &quot;type&quot;: &quot;text&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;origin&quot;: &quot;build&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-Summary.md&quot;,
+    &quot;story&quot;: null,
+    &quot;status&quot;: &quot;recommended&quot;,
+    &quot;archived&quot;: false,
+    &quot;title&quot;: &quot;Existing CLI test superseded by summary output&quot;,
+    &quot;description&quot;: &quot;TestRunValidInvocationWritesNothingToStdout asserted empty stdout until downstream stories supply output. This block supplies it, so I replaced the test with one asserting the exact header and 0,0,0 row for an empty tree. Is that acceptable?&quot;,
+    &quot;options&quot;: [],
+    &quot;system_choice&quot;: &quot;TestRunValidInvocationWritesNothingToStdout asserted empty stdout until downstream stories supply output. This block supplies it, so I replaced the test with one asserting the exact header and 0,0,0 row for an empty tree. Is that acceptable?&quot;
+  }
+]
+</pre></article>
+</main>
+</body>
+</html>

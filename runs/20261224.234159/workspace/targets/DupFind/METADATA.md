@@ -4,14 +4,14 @@ name: DupFind
 display_name: drydock DupFind Uat Case
 short_description: Drydock uat - DupFind is the simplest Go kit and exercises go build end to end. The source is an original brief for a command-line duplicate file finder that groups regular files by size and SHA-256 digest and reports each group or a summary of reclaimable bytes. The supplied grader, sources/run.sh, builds ./cmd/dupfind with go build, creates a fixed directory tree (hidden files, a symbolic link, empty files, a path with a comma), and runs 15 checks of exit code and output. Standard library only, no database. Run with drydock uat DupFind. Source Repo: none, the brief is original to this kit.
 stack: Go
-version: 0.09
-build_state: building
-build_sub_state: running
+version: 0.12
+build_state: built
+build_sub_state: complete
 last_analyzed: 2026-12-24
 last_planned: 2026-12-24
-last_built: 
+last_built: 2026-12-24
 build_dir: 
 brand: 
 git_repo: 
 release_tag: 
-updated: 2026-12-24T23:48:18+00:00
+updated: 2026-12-25T00:00:41+00:00

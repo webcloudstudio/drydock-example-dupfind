@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/FEATURE-ReadOnly.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/FEATURE-ReadOnly.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/FEATURE-ReadOnly.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: b842db16-c050-4728-9683-6c4c64c4cba9 drydock_core_id: b842db16-c050-4728-9683-6c4c64c4cba9</p>
+<hr>
+<h1>FEATURE: Read-Only Guarantee</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>dupfind opens every examined file read-only and never creates, modifies, deletes, or moves anything under the examined directory.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>dupfind reads the regular files under the directory it examines. It opens each file for reading only. A run leaves the directory tree unchanged: every entry keeps its name, its contents, its permission bits, and its modification time, and no entry is added to or removed from any directory.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC readonly-listing-leaves-tree-unchanged ===<br>Intent: A listing run over a directory with duplicate files leaves every file&#x27;s bytes, mode, and modification time and every directory&#x27;s entries and modification time unchanged.</p>
+<p>import hashlib import os import shutil import stat import sys import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>FIXED_NS = 1700000000 * 1000000000</p>
+<p>def write_file(root, rel, data): path = os.path.join(root, rel) os.makedirs(os.path.dirname(path), exist_ok=True) with open(path, &quot;wb&quot;) as handle: handle.write(data)</p>
+<p>def snapshot(root): entries = {} for dirpath, dirnames, filenames in os.walk(root): rel_dir = os.path.relpath(dirpath, root) dir_stat = os.lstat(dirpath) entries[(&quot;dir&quot;, rel_dir)] = ( tuple(sorted(dirnames)), tuple(sorted(filenames)), dir_stat.st_mtime_ns, stat.S_IMODE(dir_stat.st_mode), ) for name in filenames: path = os.path.join(dirpath, name) st = os.lstat(path) with open(path, &quot;rb&quot;) as handle: digest = hashlib.sha256(handle.read()).hexdigest() entries[(&quot;file&quot;, os.path.relpath(path, root))] = ( st.st_size, st.st_mtime_ns, stat.S_IMODE(st.st_mode), digest, ) return entries</p>
+<p>root = tempfile.mkdtemp(prefix=&quot;dupfind-readonly-&quot;) try: write_file(root, &quot;a/report.txt&quot;, b&quot;quarterly report\n&quot;) write_file(root, &quot;b/report-copy.txt&quot;, b&quot;quarterly report\n&quot;) write_file(root, &quot;solo.txt&quot;, b&quot;only one of me\n&quot;) for dirpath, _dirs, names in os.walk(root): for name in names: os.utime(os.path.join(dirpath, name), ns=(FIXED_NS, FIXED_NS)) for dirpath, _dirs, _names in os.walk(root): os.utime(dirpath, ns=(FIXED_NS, FIXED_NS)) before = snapshot(root) assert any(key[0] == &quot;file&quot; for key in before), before code, out, err = cli_runner(root) print(out) print(err, file=sys.stderr) assert code == 0, (code, out, err) after = snapshot(root) assert after == before, (before, after) finally: shutil.rmtree(root, ignore_errors=True) === END AC readonly-listing-leaves-tree-unchanged ===</p>
+<p>=== AC readonly-summary-readonly-modes-unchanged ===<br>Intent: A summary run over a directory whose files and directories are read-only leaves the tree unchanged and still completes successfully.</p>
+<p>import hashlib import os import shutil import stat import sys import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>FIXED_NS = 1700000000 * 1000000000</p>
+<p>def write_file(root, rel, data): path = os.path.join(root, rel) os.makedirs(os.path.dirname(path), exist_ok=True) with open(path, &quot;wb&quot;) as handle: handle.write(data)</p>
+<p>def snapshot(root): entries = {} for dirpath, dirnames, filenames in os.walk(root): rel_dir = os.path.relpath(dirpath, root) dir_stat = os.lstat(dirpath) entries[(&quot;dir&quot;, rel_dir)] = ( tuple(sorted(dirnames)), tuple(sorted(filenames)), dir_stat.st_mtime_ns, stat.S_IMODE(dir_stat.st_mode), ) for name in filenames: path = os.path.join(dirpath, name) st = os.lstat(path) with open(path, &quot;rb&quot;) as handle: digest = hashlib.sha256(handle.read()).hexdigest() entries[(&quot;file&quot;, os.path.relpath(path, root))] = ( st.st_size, st.st_mtime_ns, stat.S_IMODE(st.st_mode), digest, ) return entries</p>
+<p>root = tempfile.mkdtemp(prefix=&quot;dupfind-readonly-modes-&quot;) try: write_file(root, &quot;a/report.txt&quot;, b&quot;quarterly report\n&quot;) write_file(root, &quot;b/report-copy.txt&quot;, b&quot;quarterly report\n&quot;) write_file(root, &quot;solo.txt&quot;, b&quot;only one of me\n&quot;) for dirpath, _dirs, names in os.walk(root): for name in names: os.utime(os.path.join(dirpath, name), ns=(FIXED_NS, FIXED_NS)) for dirpath, _dirs, _names in os.walk(root): os.utime(dirpath, ns=(FIXED_NS, FIXED_NS)) for dirpath, _dirs, names in os.walk(root): for name in names: os.chmod(os.path.join(dirpath, name), 0o444) os.chmod(dirpath, 0o555) before = snapshot(root) code, out, err = cli_runner(&quot;--summary&quot;, root) print(out) print(err, file=sys.stderr) assert code == 0, (code, out, err) after = snapshot(root) assert after == before, (before, after) finally: for dirpath, _dirs, _names in os.walk(root): os.chmod(dirpath, 0o755) shutil.rmtree(root, ignore_errors=True) === END AC readonly-summary-readonly-modes-unchanged ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>No write, create, delete, rename, move, or permission change is performed under the examined directory.</li><li>Every examined file is opened for reading only.</li><li>A run never alters the modification time or the entries of any directory it examines.</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/blueprint/FEATURE-CLI.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/blueprint/FEATURE-CLI.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/blueprint/FEATURE-CLI.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: f84ad1e7-60f5-495f-934a-7c8bed17beaa drydock_core_id: f84ad1e7-60f5-495f-934a-7c8bed17beaa</p>
+<hr>
+<h1>FEATURE: CLI Options</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Parses <code>--summary</code> and <code>--min-size</code> before a single directory argument and maps usage and target errors to exit codes.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md</td></tr><tr><td>Provides</td><td>dupfind argument parsing, dupfind target resolution</td></tr><tr><td>Phase</td><td>1</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Establishes the command contract. Every later feature runs only after this story has validated the invocation.</p>
+<h2>Command</h2>
+<pre><code>dupfind [--summary] [--min-size &lt;bytes&gt;] &lt;directory&gt;</code></pre>
+<h2>Behavior</h2>
+<ol><li>Options precede the directory. <code>--summary</code> is a boolean. <code>--min-size</code> takes one value and</li></ol>
+<p>defaults to <code>1</code>.</p>
+<ol><li>Any unrecognized option is a usage error (exit 2).</li><li>An option missing its required value is a usage error (exit 2).</li><li>Exactly one directory argument is required. Zero or more than one is a usage error (exit 2).</li><li><code>--min-size</code> must be a positive base-10 integer. Non-integers, zero, and negative values are</li></ol>
+<p>usage errors (exit 2).</p>
+<ol><li>The directory must exist and be a directory. A missing path or a regular file is an operational</li></ol>
+<p>failure (exit 1).</p>
+<ol><li>A relative directory resolves against the process working directory. Relative and absolute forms</li></ol>
+<p>of the same directory produce identical behavior and output.</p>
+<ol><li>Usage and operational failures write nothing to standard output and exactly one diagnostic line to</li></ol>
+<p>standard error.</p>
+<ol><li>After validation succeeds, <code>Run</code> returns <code>0</code>. Downstream stories supply the output; until then a</li></ol>
+<p>valid invocation writes nothing to standard output.</p>
+<h2>Interface</h2>
+<p><code>cli.Run(args []string, stdout, stderr io.Writer) int</code> uses a local <code>flag.FlagSet</code> created with <code>flag.ContinueOnError</code>. The flag set&#x27;s output is discarded so the flag package writes no usage text; <code>Run</code> writes the single diagnostic line itself. Only <code>cmd/dupfind</code> calls <code>os.Exit</code>.</p>
+<h2>Exit Codes</h2>
+<div class="scroll"><table><thead><tr><th>Code</th><th>Condition</th></tr></thead><tbody><tr><td>0</td><td>Valid invocation</td></tr><tr><td>1</td><td>Directory missing or not a directory</td></tr><tr><td>2</td><td>Missing or extra arguments, unknown option, missing option value, invalid <code>--min-size</code></td></tr></tbody></table></div>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC cli-no-directory-usage ===<br>Intent: Invoking dupfind with no directory argument is a usage error that writes nothing to standard output and one line to standard error.</p>
+<p>from drydock_go import cli_runner</p>
+<p>code, out, err = cli_runner() print(out) print(err) assert code == 2, (code, out, err) assert out == &quot;&quot;, out assert len([line for line in err.splitlines() if line.strip()]) == 1, err === END AC cli-no-directory-usage ===</p>
+<p>=== AC cli-extra-arguments ===<br>Intent: Supplying two directory arguments is a usage error that writes nothing to standard output.</p>
+<p>import os import shutil import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>work = tempfile.mkdtemp() try: first = os.path.join(work, &quot;first&quot;) second = os.path.join(work, &quot;second&quot;) os.mkdir(first) os.mkdir(second) code, out, err = cli_runner(first, second) print(out) print(err) assert code == 2, (code, out, err) assert out == &quot;&quot;, out finally: shutil.rmtree(work) === END AC cli-extra-arguments ===</p>
+<p>=== AC cli-unknown-option ===<br>Intent: An unrecognized option is a usage error that writes nothing to standard output.</p>
+<p>import os import shutil import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>work = tempfile.mkdtemp() try: target = os.path.join(work, &quot;tree&quot;) os.mkdir(target) code, out, err = cli_runner(&quot;--frobnicate&quot;, target) print(out) print(err) assert code == 2, (code, out, err) assert out == &quot;&quot;, out finally: shutil.rmtree(work) === END AC cli-unknown-option ===</p>
+<p>=== AC cli-min-size-invalid ===<br>Intent: A non-integer, zero, or fractional --min-size value is a usage error that writes nothing to standard output.</p>
+<p>import os import shutil import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>work = tempfile.mkdtemp() try: target = os.path.join(work, &quot;tree&quot;) os.mkdir(target) for value in [&quot;abc&quot;, &quot;0&quot;, &quot;1.5&quot;]: code, out, err = cli_runner(&quot;--min-size&quot;, value, target) print(value, out, err) assert code == 2, (value, code, out, err) assert out == &quot;&quot;, (value, out) finally: shutil.rmtree(work) === END AC cli-min-size-invalid ===</p>
+<p>=== AC cli-min-size-missing-value ===<br>Intent: An option that requires a value but receives none is a usage error that writes nothing to standard output.</p>
+<p>import os import shutil import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>work = tempfile.mkdtemp() try: target = os.path.join(work, &quot;tree&quot;) os.mkdir(target) code, out, err = cli_runner(target, &quot;--min-size&quot;) print(out) print(err) assert code == 2, (code, out, err) assert out == &quot;&quot;, out finally: shutil.rmtree(work) === END AC cli-min-size-missing-value ===</p>
+<p>=== AC cli-valid-options-exit-zero ===<br>Intent: A valid --summary and --min-size combination before one existing directory exits 0.</p>
+<p>import os import shutil import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>work = tempfile.mkdtemp() try: target = os.path.join(work, &quot;tree&quot;) os.mkdir(target) code, out, err = cli_runner(&quot;--summary&quot;, &quot;--min-size&quot;, &quot;20&quot;, target) print(out) print(err) assert code == 0, (code, out, err) finally: shutil.rmtree(work) === END AC cli-valid-options-exit-zero ===</p>
+<p>=== AC cli-missing-target ===<br>Intent: A directory path that does not exist is an operational failure that writes nothing to standard output and one line to standard error.</p>
+<p>import os import shutil import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>work = tempfile.mkdtemp() try: missing = os.path.join(work, &quot;no-such-directory&quot;) code, out, err = cli_runner(missing) print(out) print(err) assert code == 1, (code, out, err) assert out == &quot;&quot;, out assert len([line for line in err.splitlines() if line.strip()]) == 1, err finally: shutil.rmtree(work) === END AC cli-missing-target ===</p>
+<p>=== AC cli-regular-file-target ===<br>Intent: A regular file supplied as the target is an operational failure that writes nothing to standard output and one line to standard error.</p>
+<p>import os import shutil import tempfile</p>
+<p>from drydock_go import cli_runner</p>
+<p>work = tempfile.mkdtemp() try: plain = os.path.join(work, &quot;plain.txt&quot;) with open(plain, &quot;w&quot;) as handle: handle.write(&quot;x&quot;) code, out, err = cli_runner(plain) print(out) print(err) assert code == 1, (code, out, err) assert out == &quot;&quot;, out assert len([line for line in err.splitlines() if line.strip()]) == 1, err finally: shutil.rmtree(work) === END AC cli-regular-file-target ===</p>
+<p>=== AC cli-relative-absolute-identical ===<br>Intent: A relative directory name and its absolute path produce the same exit status and standard output.<br>Requires: executable=go; scope=test</p>
+<p>import os import shutil import subprocess import tempfile</p>
+<h1>Build from the application root so ./cmd/dupfind resolves; the working directory is not yet changed.</h1>
+<p>app_root = os.getcwd() out_dir = tempfile.mkdtemp() binary = os.path.join(out_dir, &quot;dupfind&quot;) build = subprocess.run( [&quot;go&quot;, &quot;build&quot;, &quot;-o&quot;, binary, &quot;./cmd/dupfind&quot;], capture_output=True, text=True, cwd=app_root, ) print(build.stderr) assert build.returncode == 0, (build.returncode, build.stdout, build.stderr) warm = subprocess.run([binary], capture_output=True, text=True, cwd=app_root) assert warm.returncode == 2, (warm.returncode, warm.stdout, warm.stderr)</p>
+<p>work = tempfile.mkdtemp() try: target = os.path.join(work, &quot;tree&quot;) os.mkdir(target) rel = subprocess.run([binary, &quot;tree&quot;], capture_output=True, text=True, cwd=work) print(rel.stderr) assert rel.returncode == 0, (rel.returncode, rel.stdout, rel.stderr) absolute = subprocess.run([binary, target], capture_output=True, text=True, cwd=work) print(absolute.stderr) assert absolute.returncode == 0, (absolute.returncode, absolute.stdout, absolute.stderr) assert rel.stdout == absolute.stdout, (rel.stdout, absolute.stdout) finally: shutil.rmtree(work) shutil.rmtree(out_dir) === END AC cli-relative-absolute-identical ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Usage and operational failures never write to standard output.</li><li><code>Run</code> never calls <code>os.Exit</code>; only <code>cmd/dupfind</code> exits the process.</li><li>No option beyond <code>--summary</code> and <code>--min-size</code> is accepted.</li><li>The CLI never modifies, creates, or deletes any file under the examined directory.</li></ul></article>
+</main>
+</body>
+</html>

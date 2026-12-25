@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261224.234819.072Z_dupfind_build_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261224.234819.072Z_dupfind_build_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261224.234819.072Z_dupfind_build_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>The Rigging helper is present, so I&#x27;ll copy it into `internal/environment` as the foundation contract specifies, then add `go.mod` and the `cmd/dupfind` entry point.Created the Go module and the `cmd/dupfind` skeleton. The build passes, and `gofmt` and `go vet` are clean.
+
+Files added:
+- `go.mod`: module `dupfind`, `go 1.22`, no requires.
+- `cmd/dupfind/main.go`: placeholder `main` that calls `environment.Report` and exits 1 on failure, otherwise 0.
+- `internal/environment/check_environment.go`: copied unchanged from `Rigging/languages/go/check_environment.go`, as the foundation contract requires.
+
+I did not touch `sources/run.sh` or any protected path.
+
+Checks run:
+- `gofmt -l .`: no output.
+- `go vet ./...`: passed.
+- `go build -o &lt;tmp&gt; ./cmd/dupfind`: passed, and the binary ran with exit 0.
+
+I did not run `sources/run.sh`. It will fail until the listing, summary, and CLI behavior exist in later blocks. I also wrote no tests: this block has no behavior to test beyond the build, which is the declared assertion.
+
+&lt;reusable-compact filename=&quot;ARCHITECTURE.md&quot;&gt;
+Module: `dupfind`, go 1.22, no requires (stdlib only). Executable: `go build -o &lt;path&gt; ./cmd/dupfind`.
+Packages: cmd/dupfind (main; environment.Report -&gt; cli.Run -&gt; os.Exit; only main exits); internal/environment (Report(w, programs, files) bool); internal/cli (Run(args []string, stdout, stderr io.Writer) int); internal/scan (type Entry{Path string /*slash-relative, no &quot;./&quot;*/; Size int64}; RegularFiles(root string, warn io.Writer) ([]Entry, error) — error only if root unwalkable; per-entry problems to warn and skipped); internal/minsize (Filter(entries []scan.Entry, min int64) []scan.Entry; drops below min and zero-byte); internal/group (size candidates, unreadable exclusion, SHA-256 grouping; reads only size-shared files); internal/order (group/path ordering); internal/render (listing and summary CSV via encoding/csv).
+Flow: cli parses options, exactly one directory -&gt; scan -&gt; minsize -&gt; group -&gt; order -&gt; render to stdout.
+Guardrails: never modify files under examined dir; never read sources/run.sh; no third-party modules; stdout is CSV only; diagnostics to stderr only.
+&lt;/reusable-compact&gt;
+
+&lt;blueprint-decisions&gt;
+[{&quot;spec&quot;:&quot;ARCHITECTURE.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;Placeholder main behavior before cli.Run exists&quot;,&quot;decision&quot;:&quot;The block defines only the skeleton, and internal/cli does not exist yet, so cmd/dupfind/main.go calls environment.Report with no requirements and exits 0 on success instead of calling cli.Run. The cli.Run wiring should replace the exit-0 placeholder when the CLI block is built.&quot;}]
+&lt;/blue-print-decisions&gt;
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- go.mod
+- cmd/dupfind/main.go
+- internal/environment/check_environment.go
+
+SUMMARY:
+Established the root Go module `dupfind` (go 1.22, no requirements) and the `cmd/dupfind` main package, which builds with `go build`. Copied the Rigging environment-check helper into `internal/environment` as the foundation contract requires. Verified with gofmt (clean), go vet (clean), and a successful `go build -o &lt;tmp&gt; ./cmd/dupfind`. `sources/run.sh` was not run and is expected to fail until later blocks implement the CLI behavior.
+
+BLOCKERS:
+- None.</pre></article>
+</main>
+</body>
+</html>

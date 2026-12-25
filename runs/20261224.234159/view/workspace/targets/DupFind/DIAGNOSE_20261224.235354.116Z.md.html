@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/DIAGNOSE_20261224.235354.116Z.md</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/DIAGNOSE_20261224.235354.116Z.md</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/DupFind/DIAGNOSE_20261224.235354.116Z.md">Raw file</a></div></header>
+<article class="doc"><h1>Run Diagnosis · DupFind</h1>
+<hr>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Target</td><td><code>DupFind</code></td></tr><tr><td>Run stamp</td><td><code>20261224.234817.569Z</code></td></tr><tr><td>Drydock version</td><td>1.0.0</td></tr><tr><td>Classification</td><td>none recorded</td></tr><tr><td>Milestone</td><td>BUILD</td></tr><tr><td>Recorded state</td><td>BUILT</td></tr><tr><td>Stop</td><td>Drydock failed at BUILD</td></tr><tr><td>Report written</td><td>20261224.235354.116Z</td></tr></tbody></table></div>
+<hr>
+<h2>Stage Ladder</h2>
+<pre><code>  [OK]   INIT      2026-12-24 18:41
+  [OK]   ANALYZE   2026-12-24 18:42
+  [OK]   PLAN      2026-12-24 18:48
+  [FAIL] BUILD     2026-12-24 18:52   2 step(s) failed
+  [--]   SCORE     not run</code></pre>
+<hr>
+<h2>Root Cause</h2>
+<p>Stage: build, block-2, story <code>cli-options</code>, criterion <code>cd52c355-fab2-56f1-8e32-a8e01d1e6175</code> (<code>cli-relative-absolute-identical</code>) in <code>blueprint/FEATURE-CLI.md</code>. Classification: specification defect. The criterion calls <code>os.chdir(work)</code> and then <code>cli_runner(&quot;tree&quot;)</code>, so the harness resolves its main package from a working directory with no <code>./cmd</code>, and raises <code>ValueError: expected one main package under ./cmd, found none</code> at <code>drydock_go.py:100</code>. The criterion&#x27;s comment assumes the executable is built once from the application root and reused, but the criterion never makes that reuse explicit, so it depends on helper behavior it does not state. The exact calling line is not recoverable from the run&#x27;s record; line 250 is the first call after the <code>chdir</code>.</p>
+<hr>
+<h2>Details</h2>
+<ul><li><code>blueprint/FEATURE-CLI.md:240</code> comment assumes the first call builds the executable from the application root; no later line states that reuse.</li><li><code>blueprint/FEATURE-CLI.md:249</code> <code>os.chdir(work)</code> changes the working directory before any further harness call.</li><li><code>blueprint/FEATURE-CLI.md:250</code> <code>cli_runner(&quot;tree&quot;)</code> is the first call after the <code>chdir</code>; the recorded traceback does not show the calling line.</li><li>Evidence (<code>block-2.md</code>): <code>raise ValueError(f&#x27;expected one main package under ./cmd, found {found or &quot;none&quot;}; pass package=&#x27;)</code> at <code>drydock_go.py:100</code>, with <code>found = []</code> at failure.</li><li>Failure classes: <code>FEATURE-CLI.md [cli-relative-absolute-identical]</code> recorded as <code>mismatch</code> with no log text, so it is not <code>refused</code>; no criterion move is permitted.</li><li>Only <code>cli-relative-absolute-identical</code> failed: build-harness 3/3, cli-options 8/9, acceptance 11/12 (baseline 1/12).</li><li>Stop: <code>STOP: no acceptance improvement in 2 consecutive repair attempts</code> at call 3 of 7.</li><li>If <code>drydock_go.py</code> is meant to cache the built executable, that cache is a Drydock defect; the repair below removes the dependency on it either way.</li><li>The agent&#x27;s dispute of <code>cd52c355</code> is unverified and is not used as evidence here.</li><li>The repair was checked against the file text only; it was not executed.</li><li>Decisions Q-001 through Q-005 are <code>recommended</code>, pending review, and did not contribute to the stop.</li></ul>
+<p>Not a defect: <code>[FAIL] BUILD</code> in the stage ladder is the stop marker, not an independent failure.<br>Not a defect: <code>step block-2 failed: cd52c355...</code> on <code>build-harness</code> (<code>MANIFEST.md:52</code>) is the same block failure reported against a sibling story; that story&#x27;s own 3/3 checks passed.<br>Not a defect: <code>[FAIL] 2026-12-24 23:52 drydock build</code> in the command history is the recorded exit of the stopped build, not a product error.<br>Not a defect: <code>Agent disputes these failed acceptance checks</code> lines are the agent&#x27;s unverified narrative, not evidence.<br>Not a defect: <code>Process exit code: 1</code> in the failure block is the acceptance harness exception, raised before the product answered.<br>Not a defect: <code>Recovery</code> and <code>Next</code> advice (<code>drydock plan verify</code>, <code>drydock plan repair</code>) is guidance, not a failure.<br>Not a defect: <code>Missing evidence: SCORECARD.md</code> is expected because the score stage never ran.<br>Not a defect: <code>upgraded=prompt_limit haiku-&gt;sonnet</code> is a provider context-limit upgrade, not a failure.<br>Not a defect: <code>[failed]</code> commits in the git log are historical records of earlier attempts.</p>
+<hr>
+<h2>Commander Feedback Requested</h2>
+<p>None.</p>
+<hr>
+<h2>Log Files</h2>
+<p>These are local. Open them directly to verify anything above.</p>
+<div class="scroll"><table><thead><tr><th>Role</th><th>Path</th><th>Bytes</th><th>SHA-256</th></tr></thead><tbody><tr><td>llm_log</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.234819.072Z_dupfind_build_claude.llm.log</code></td><td>347</td><td><code>78ce83f556a65585</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.234819.072Z_dupfind_build_claude.prompt.md</code></td><td>50659</td><td><code>d9351bcc0d5a527a</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.234819.072Z_dupfind_build_claude.output.txt</code></td><td>3207</td><td><code>113ab2307f36738f</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.234819.072Z_dupfind_build_claude.raw.jsonl</code></td><td>179020</td><td><code>d216d93e6f8ef15f</code></td></tr><tr><td>llm_log</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.234901.674Z_dupfind_build_claude.llm.log</code></td><td>360</td><td><code>8953c19a7656ef7a</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.234901.674Z_dupfind_build_claude.prompt.md</code></td><td>44937</td><td><code>4ad1cc64e4fbf47f</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.234901.674Z_dupfind_build_claude.output.txt</code></td><td>2936</td><td><code>cc851ea19ce3bf82</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.234901.674Z_dupfind_build_claude.raw.jsonl</code></td><td>689199</td><td><code>7e219b8b8bc2514a</code></td></tr><tr><td>llm_log</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.235031.309Z_dupfind_build_claude.llm.log</code></td><td>353</td><td><code>1d6a3c0270495aac</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.235031.309Z_dupfind_build_claude.prompt.md</code></td><td>65246</td><td><code>5cd5dfd28c3c3788</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.235031.309Z_dupfind_build_claude.output.txt</code></td><td>2233</td><td><code>28d7154963c28386</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.235031.309Z_dupfind_build_claude.raw.jsonl</code></td><td>586905</td><td><code>4e8cffce81dad11f</code></td></tr><tr><td>llm_log</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.235131.780Z_dupfind_build_claude.llm.log</code></td><td>428</td><td><code>b7180a7147df396f</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.235131.780Z_dupfind_build_claude.prompt.md</code></td><td>85555</td><td><code>3e462f82af263174</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.235131.780Z_dupfind_build_claude.output.txt</code></td><td>2551</td><td><code>a89e602c7e7964f8</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/20261224.235131.780Z_dupfind_build_claude.raw.jsonl</code></td><td>547105</td><td><code>84ea2e83e5a740f0</code></td></tr></tbody></table></div>
+<hr>
+<h2>Code/Blueprint Repair</h2>
+<h3>Repair history</h3>
+<ul><li>Applied (routine): blueprint/FEATURE-CLI.md — Build and run the CLI binary directly in the criterion instead of relying on the harness cwd.</li><li>Reset for rebuild: cli-options.</li><li>Repair outcome: buildable — frontier: block-2.</li><li>Next: drydock build DupFind</li></ul>
+<h3>1. Build and run the CLI binary directly in the criterion instead of relying on the harness cwd</h3>
+<p><strong>File:</strong> <code>blueprint/FEATURE-CLI.md</code> <strong>Why:</strong> Replaces the cwd-dependent <code>cli_runner</code> calls (<code>FEATURE-CLI.md:249-250</code>) with an explicit build from the application root and direct subprocess runs, which removes the dependency on the harness&#x27;s cwd and cache.</p>
+<pre><code>--- a/blueprint/FEATURE-CLI.md
++++ b/blueprint/FEATURE-CLI.md
+@@ -230,33 +230,38 @@
+ === AC cli-relative-absolute-identical ===
+ Intent: A relative directory name and its absolute path produce the same exit status and standard output.
+ Requires: executable=go; scope=test
+ 
+-import os
+-import shutil
+-import tempfile
+-
+-from drydock_go import cli_runner
+-
+-# The first call builds the executable while the working directory is still the application root.
+-warm_code, warm_out, warm_err = cli_runner()
+-assert warm_code == 2, (warm_code, warm_out, warm_err)
+-
+-work = tempfile.mkdtemp()
+-previous = os.getcwd()
+-try:
+-    target = os.path.join(work, &quot;tree&quot;)
+-    os.mkdir(target)
+-    os.chdir(work)
+-    rel_code, rel_out, rel_err = cli_runner(&quot;tree&quot;)
+-    print(rel_err)
+-    assert rel_code == 0, (rel_code, rel_out, rel_err)
+-    abs_code, abs_out, abs_err = cli_runner(target)
+-    print(abs_err)
+-    assert abs_code == 0, (abs_code, abs_out, abs_err)
+-    assert rel_out == abs_out, (rel_out, abs_out)
+-finally:
+-    os.chdir(previous)
+-    shutil.rmtree(work)
++import os
++import shutil
++import subprocess
++import tempfile
++
++# Build from the application root so ./cmd/dupfind resolves; the working directory is not yet changed.
++app_root = os.getcwd()
++out_dir = tempfile.mkdtemp()
++binary = os.path.join(out_dir, &quot;dupfind&quot;)
++build = subprocess.run(
++    [&quot;go&quot;, &quot;build&quot;, &quot;-o&quot;, binary, &quot;./cmd/dupfind&quot;],
++    capture_output=True, text=True, cwd=app_root,
++)
++print(build.stderr)
++assert build.returncode == 0, (build.returncode, build.stdout, build.stderr)
++warm = subprocess.run([binary], capture_output=True, text=True, cwd=app_root)
++assert warm.returncode == 2, (warm.returncode, warm.stdout, warm.stderr)
++
++work = tempfile.mkdtemp()
++try:
++    target = os.path.join(work, &quot;tree&quot;)
++    os.mkdir(target)
++    rel = subprocess.run([binary, &quot;tree&quot;], capture_output=True, text=True, cwd=work)
++    print(rel.stderr)
++    assert rel.returncode == 0, (rel.returncode, rel.stdout, rel.stderr)
++    absolute = subprocess.run([binary, target], capture_output=True, text=True, cwd=work)
++    print(absolute.stderr)
++    assert absolute.returncode == 0, (absolute.returncode, absolute.stdout, absolute.stderr)
++    assert rel.stdout == absolute.stdout, (rel.stdout, absolute.stdout)
++finally:
++    shutil.rmtree(work)
++    shutil.rmtree(out_dir)
+ === END AC cli-relative-absolute-identical ===
+ 
+ ## User Acceptance</code></pre>
+<hr>
+<h2>Missing Evidence</h2>
+<ul><li><code>SCORECARD.md</code></li></ul>
+<p>Conclusions above were reached without these.</p></article>
+</main>
+</body>
+</html>

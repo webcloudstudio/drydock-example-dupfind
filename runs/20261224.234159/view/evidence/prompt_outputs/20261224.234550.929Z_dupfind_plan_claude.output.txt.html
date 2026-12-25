@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261224.234550.929Z_dupfind_plan_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261224.234550.929Z_dupfind_plan_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261224.234550.929Z_dupfind_plan_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>=== BEGIN ARTIFACT FEATURE-Summary.md ===
+# FEATURE: Summary Output
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | The CSV summary emitted by `--summary`, totalling the duplicate groups that the listing reports. |
+
+## Purpose
+
+With `--summary`, dupfind writes one header row and exactly one data row. The header is
+`groups,duplicate_files,reclaimable_bytes`. The data row gives the number of duplicate groups, the
+sum of `files - 1` over those groups, and the sum of each group&#x27;s reclaimable bytes, where a group&#x27;s
+reclaimable bytes are `size * (files - 1)`. The totals come from the same groups, computed with the
+same options, as the listing. With no duplicates the data row is zeros.
+
+## Programmatic Acceptance
+
+=== AC summary-header-and-totals ===
+Intent: With --summary, the output has the summary header and one data row whose totals match the duplicate groups derived from the fixture files.
+Cite: sources/INSTRUCTIONS.md:66-95
+
+import csv
+import hashlib
+import io
+import os
+import shutil
+import sys
+import tempfile
+
+from drydock_go import cli_runner
+
+HEADER = [&quot;groups&quot;, &quot;duplicate_files&quot;, &quot;reclaimable_bytes&quot;]
+
+
+def write_file(root, rel, data):
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, &quot;wb&quot;) as handle:
+        handle.write(data)
+
+
+def expected_groups(root):
+    buckets = {}
+    for dirpath, _dirs, names in os.walk(root):
+        for name in names:
+            path = os.path.join(dirpath, name)
+            with open(path, &quot;rb&quot;) as handle:
+                data = handle.read()
+            if len(data) == 0:
+                continue
+            key = (len(data), hashlib.sha256(data).hexdigest())
+            buckets.setdefault(key, []).append(path)
+    return [(size, len(paths)) for (size, _digest), paths in buckets.items() if len(paths) &gt;= 2]
+
+
+def totals(groups):
+    return (
+        len(groups),
+        sum(count - 1 for _size, count in groups),
+        sum(size * (count - 1) for size, count in groups),
+    )
+
+
+root = tempfile.mkdtemp(prefix=&quot;dupfind-summary-&quot;)
+try:
+    write_file(root, &quot;a/one.txt&quot;, b&quot;alpha-alpha&quot;)
+    write_file(root, &quot;b/two.txt&quot;, b&quot;alpha-alpha&quot;)
+    write_file(root, &quot;c/three.txt&quot;, b&quot;alpha-alpha&quot;)
+    write_file(root, &quot;x.bin&quot;, b&quot;0123456&quot;)
+    write_file(root, &quot;sub/y.bin&quot;, b&quot;0123456&quot;)
+    write_file(root, &quot;z.txt&quot;, b&quot;unique-solo&quot;)
+    expected = totals(expected_groups(root))
+    code, out, err = cli_runner(&quot;--summary&quot;, root)
+    print(out)
+    print(err, file=sys.stderr)
+    assert code == 0, (code, out, err)
+    rows = list(csv.reader(io.StringIO(out)))
+    assert rows[0] == HEADER, rows
+    assert len(rows) == 2, rows
+    assert [int(cell) for cell in rows[1]] == list(expected), (rows, expected)
+finally:
+    shutil.rmtree(root, ignore_errors=True)
+=== END AC summary-header-and-totals ===
+
+=== AC summary-matches-listing ===
+Intent: The summary totals equal the totals of the listing produced for the same directory, and both equal the totals derived from the fixture files.
+
+import csv
+import hashlib
+import io
+import os
+import shutil
+import sys
+import tempfile
+
+from drydock_go import cli_runner
+
+
+def write_file(root, rel, data):
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, &quot;wb&quot;) as handle:
+        handle.write(data)
+
+
+def expected_groups(root):
+    buckets = {}
+    for dirpath, _dirs, names in os.walk(root):
+        for name in names:
+            path = os.path.join(dirpath, name)
+            with open(path, &quot;rb&quot;) as handle:
+                data = handle.read()
+            if len(data) == 0:
+                continue
+            key = (len(data), hashlib.sha256(data).hexdigest())
+            buckets.setdefault(key, []).append(path)
+    return [(size, len(paths)) for (size, _digest), paths in buckets.items() if len(paths) &gt;= 2]
+
+
+def totals(groups):
+    return (
+        len(groups),
+        sum(count - 1 for _size, count in groups),
+        sum(size * (count - 1) for size, count in groups),
+    )
+
+
+def listing_totals(text):
+    body = list(csv.reader(io.StringIO(text)))[1:]
+    sizes = {}
+    counts = {}
+    for row in body:
+        group = row[0]
+        sizes[group] = int(row[1])
+        counts[group] = counts.get(group, 0) + 1
+    groups = list(counts)
+    return (
+        len(groups),
+        sum(counts[g] - 1 for g in groups),
+        sum(sizes[g] * (counts[g] - 1) for g in groups),
+    )
+
+
+root = tempfile.mkdtemp(prefix=&quot;dupfind-summary-match-&quot;)
+try:
+    write_file(root, &quot;a/one.txt&quot;, b&quot;alpha-alpha&quot;)
+    write_file(root, &quot;b/two.txt&quot;, b&quot;alpha-alpha&quot;)
+    write_file(root, &quot;c/three.txt&quot;, b&quot;alpha-alpha&quot;)
+    write_file(root, &quot;x.bin&quot;, b&quot;0123456&quot;)
+    write_file(root, &quot;sub/y.bin&quot;, b&quot;0123456&quot;)
+    write_file(root, &quot;z.txt&quot;, b&quot;unique-solo&quot;)
+    expected = totals(expected_groups(root))
+    code, out, err = cli_runner(root)
+    print(out)
+    print(err, file=sys.stderr)
+    assert code == 0, (code, out, err)
+    assert listing_totals(out) == expected, (out, expected)
+    code, out, err = cli_runner(&quot;--summary&quot;, root)
+    print(out)
+    print(err, file=sys.stderr)
+    assert code == 0, (code, out, err)
+    rows = list(csv.reader(io.StringIO(out)))
+    assert len(rows) == 2, rows
+    assert [int(cell) for cell in rows[1]] == list(expected), (rows, expected)
+finally:
+    shutil.rmtree(root, ignore_errors=True)
+=== END AC summary-matches-listing ===
+
+=== AC summary-zero-without-duplicates ===
+Intent: With --summary over a directory whose files share no content, the header is written and the single data row reports zero groups, zero duplicate files, and zero reclaimable bytes.
+Cite: sources/INSTRUCTIONS.md:66-95
+
+import csv
+import hashlib
+import io
+import os
+import shutil
+import sys
+import tempfile
+
+from drydock_go import cli_runner
+
+HEADER = [&quot;groups&quot;, &quot;duplicate_files&quot;, &quot;reclaimable_bytes&quot;]
+
+
+def write_file(root, rel, data):
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, &quot;wb&quot;) as handle:
+        handle.write(data)
+
+
+def expected_groups(root):
+    buckets = {}
+    for dirpath, _dirs, names in os.walk(root):
+        for name in names:
+            path = os.path.join(dirpath, name)
+            with open(path, &quot;rb&quot;) as handle:
+                data = handle.read()
+            if len(data) == 0:
+                continue
+            key = (len(data), hashlib.sha256(data).hexdigest())
+            buckets.setdefault(key, []).append(path)
+    return [(size, len(paths)) for (size, _digest), paths in buckets.items() if len(paths) &gt;= 2]
+
+
+def totals(groups):
+    return (
+        len(groups),
+        sum(count - 1 for _size, count in groups),
+        sum(size * (count - 1) for size, count in groups),
+    )
+
+
+root = tempfile.mkdtemp(prefix=&quot;dupfind-summary-zero-&quot;)
+try:
+    write_file(root, &quot;p/one.bin&quot;, b&quot;first&quot;)
+    write_file(root, &quot;q/two.bin&quot;, b&quot;second-different&quot;)
+    write_file(root, &quot;r/three.bin&quot;, b&quot;third&quot;)
+    expected = totals(expected_groups(root))
+    assert expected == (0, 0, 0), expected
+    code, out, err = cli_runner(&quot;--summary&quot;, root)
+    print(out)
+    print(err, file=sys.stderr)
+    assert code == 0, (code, out, err)
+    rows = list(csv.reader(io.StringIO(out)))
+    assert rows[0] == HEADER, rows
+    assert len(rows) == 2, rows
+    assert [int(cell) for cell in rows[1]] == list(expected), (rows, expected)
+finally:
+    shutil.rmtree(root, ignore_errors=True)
+=== END AC summary-zero-without-duplicates ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- The summary output contains exactly one data row and no listing rows.
+- The summary totals are computed from the same duplicate groups as the listing for the same options.
+- Standard error is never part of the summary output.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-ReadOnly.md ===
+# FEATURE: Read-Only Guarantee
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | dupfind opens every examined file read-only and never creates, modifies, deletes, or moves anything under the examined directory. |
+
+## Purpose
+
+dupfind reads the regular files under the directory it examines. It opens each file for reading
+only. A run leaves the directory tree unchanged: every entry keeps its name, its contents, its
+permission bits, and its modification time, and no entry is added to or removed from any directory.
+
+## Programmatic Acceptance
+
+=== AC readonly-listing-leaves-tree-unchanged ===
+Intent: A listing run over a directory with duplicate files leaves every file&#x27;s bytes, mode, and modification time and every directory&#x27;s entries and modification time unchanged.
+
+import hashlib
+import os
+import shutil
+import stat
+import sys
+import tempfile
+
+from drydock_go import cli_runner
+
+FIXED_NS = 1700000000 * 1000000000
+
+
+def write_file(root, rel, data):
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, &quot;wb&quot;) as handle:
+        handle.write(data)
+
+
+def snapshot(root):
+    entries = {}
+    for dirpath, dirnames, filenames in os.walk(root):
+        rel_dir = os.path.relpath(dirpath, root)
+        dir_stat = os.lstat(dirpath)
+        entries[(&quot;dir&quot;, rel_dir)] = (
+            tuple(sorted(dirnames)),
+            tuple(sorted(filenames)),
+            dir_stat.st_mtime_ns,
+            stat.S_IMODE(dir_stat.st_mode),
+        )
+        for name in filenames:
+            path = os.path.join(dirpath, name)
+            st = os.lstat(path)
+            with open(path, &quot;rb&quot;) as handle:
+                digest = hashlib.sha256(handle.read()).hexdigest()
+            entries[(&quot;file&quot;, os.path.relpath(path, root))] = (
+                st.st_size,
+                st.st_mtime_ns,
+                stat.S_IMODE(st.st_mode),
+                digest,
+            )
+    return entries
+
+
+root = tempfile.mkdtemp(prefix=&quot;dupfind-readonly-&quot;)
+try:
+    write_file(root, &quot;a/report.txt&quot;, b&quot;quarterly report\n&quot;)
+    write_file(root, &quot;b/report-copy.txt&quot;, b&quot;quarterly report\n&quot;)
+    write_file(root, &quot;solo.txt&quot;, b&quot;only one of me\n&quot;)
+    for dirpath, _dirs, names in os.walk(root):
+        for name in names:
+            os.utime(os.path.join(dirpath, name), ns=(FIXED_NS, FIXED_NS))
+    for dirpath, _dirs, _names in os.walk(root):
+        os.utime(dirpath, ns=(FIXED_NS, FIXED_NS))
+    before = snapshot(root)
+    assert any(key[0] == &quot;file&quot; for key in before), before
+    code, out, err = cli_runner(root)
+    print(out)
+    print(err, file=sys.stderr)
+    assert code == 0, (code, out, err)
+    after = snapshot(root)
+    assert after == before, (before, after)
+finally:
+    shutil.rmtree(root, ignore_errors=True)
+=== END AC readonly-listing-leaves-tree-unchanged ===
+
+=== AC readonly-summary-readonly-modes-unchanged ===
+Intent: A summary run over a directory whose files and directories are read-only leaves the tree unchanged and still completes successfully.
+
+import hashlib
+import os
+import shutil
+import stat
+import sys
+import tempfile
+
+from drydock_go import cli_runner
+
+FIXED_NS = 1700000000 * 1000000000
+
+
+def write_file(root, rel, data):
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, &quot;wb&quot;) as handle:
+        handle.write(data)
+
+
+def snapshot(root):
+    entries = {}
+    for dirpath, dirnames, filenames in os.walk(root):
+        rel_dir = os.path.relpath(dirpath, root)
+        dir_stat = os.lstat(dirpath)
+        entries[(&quot;dir&quot;, rel_dir)] = (
+            tuple(sorted(dirnames)),
+            tuple(sorted(filenames)),
+            dir_stat.st_mtime_ns,
+            stat.S_IMODE(dir_stat.st_mode),
+        )
+        for name in filenames:
+            path = os.path.join(dirpath, name)
+            st = os.lstat(path)
+            with open(path, &quot;rb&quot;) as handle:
+                digest = hashlib.sha256(handle.read()).hexdigest()
+            entries[(&quot;file&quot;, os.path.relpath(path, root))] = (
+                st.st_size,
+                st.st_mtime_ns,
+                stat.S_IMODE(st.st_mode),
+                digest,
+            )
+    return entries
+
+
+root = tempfile.mkdtemp(prefix=&quot;dupfind-readonly-modes-&quot;)
+try:
+    write_file(root, &quot;a/report.txt&quot;, b&quot;quarterly report\n&quot;)
+    write_file(root, &quot;b/report-copy.txt&quot;, b&quot;quarterly report\n&quot;)
+    write_file(root, &quot;solo.txt&quot;, b&quot;only one of me\n&quot;)
+    for dirpath, _dirs, names in os.walk(root):
+        for name in names:
+            os.utime(os.path.join(dirpath, name), ns=(FIXED_NS, FIXED_NS))
+    for dirpath, _dirs, _names in os.walk(root):
+        os.utime(dirpath, ns=(FIXED_NS, FIXED_NS))
+    for dirpath, _dirs, names in os.walk(root):
+        for name in names:
+            os.chmod(os.path.join(dirpath, name), 0o444)
+        os.chmod(dirpath, 0o555)
+    before = snapshot(root)
+    code, out, err = cli_runner(&quot;--summary&quot;, root)
+    print(out)
+    print(err, file=sys.stderr)
+    assert code == 0, (code, out, err)
+    after = snapshot(root)
+    assert after == before, (before, after)
+finally:
+    for dirpath, _dirs, _names in os.walk(root):
+        os.chmod(dirpath, 0o755)
+    shutil.rmtree(root, ignore_errors=True)
+=== END AC readonly-summary-readonly-modes-unchanged ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- No write, create, delete, rename, move, or permission change is performed under the examined directory.
+- Every examined file is opened for reading only.
+- A run never alters the modification time or the entries of any directory it examines.
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT VERIFICATION.md ===
+# FEATURE: Verification
+
+| Field       | Value |
+|-------------|-------|
+| Version     | 20261224 V1 |
+| Description | Terminal verification that the supplied grader passes on the finished application. |
+
+## Purpose
+
+This is the terminal verification story. It runs after every other story. It runs the supplied
+grader `sources/run.sh` from the application root, which is the sole acceptance verdict for
+conformance, and it runs the application&#x27;s own test script `bin/test.sh`.
+
+## Programmatic Acceptance
+
+=== AC verify-grader-passes ===
+Intent: The finished application passes every check of the supplied grader when the grader is run from the application root.
+Suite: full
+
+import subprocess
+import sys
+
+result = subprocess.run([&quot;sh&quot;, &quot;sources/run.sh&quot;], capture_output=True, text=True)
+print(result.stdout)
+print(result.stderr, file=sys.stderr)
+assert result.returncode == 0, result.returncode
+=== END AC verify-grader-passes ===
+
+=== AC verify-test-script-passes ===
+Intent: The application&#x27;s own test script runs go vet and the automated test suite and both pass.
+
+import subprocess
+import sys
+
+result = subprocess.run([&quot;sh&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True)
+print(result.stdout)
+print(result.stderr, file=sys.stderr)
+assert result.returncode == 0, result.returncode
+=== END AC verify-test-script-passes ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- The supplied grader `sources/run.sh` is the sole acceptance verdict and is never modified, replaced, or regenerated.
+- No check in this story replaces the grader&#x27;s exit status with a substring of its output.
+=== END ARTIFACT ===</pre></article>
+</main>
+</body>
+</html>

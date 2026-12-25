@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/evidence/block-2.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/evidence/block-2.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/evidence/block-2.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 2 · Service (block-2)</h1>
+<ul><li>block type: block</li><li>date: 2026-12-24</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 11330</li><li>execution id: 20261224.235356.494Z-d81d10f5</li></ul>
+<h2>Stories built</h2>
+<ul><li>Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes. (cli-options) [story]</li><li>Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code. (build-harness) [story]</li></ul>
+<h2>Acceptance tooling authorization</h2>
+<ul><li>FEATURE-BuildHarness.md#0558f337-0c1a-519d-95f7-99fdc31e3f8f: executable=sh; scope=test; authorization=existing Target environment</li><li>FEATURE-BuildHarness.md#1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6: executable=go; scope=test; authorization=existing Target environment</li><li>FEATURE-BuildHarness.md#1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6: executable=sh; scope=test; authorization=existing Target environment</li><li>FEATURE-BuildHarness.md#4d2fc37e-b3d0-57db-9c08-733f98b2c4ed: executable=go; scope=test; authorization=existing Target environment</li><li>FEATURE-CLI.md#cd52c355-fab2-56f1-8e32-a8e01d1e6175: executable=go; scope=test; authorization=existing Target environment</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: go_compact.md (SP 3628)</li><li>compass: COMPASS.md (SP 963)</li><li>implements: FEATURE-CLI.md (SP 3271)</li><li>context: ARCHITECTURE_compact.md (SP 476)</li><li>implements: FEATURE-BuildHarness.md (SP 1207)</li><li>stack: common_compact.md (SP 1653)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>bin/test.sh</li><li>cmd/dupfind/main.go</li><li>data/logs/test_2026-12-24_185530.log</li><li>internal/cli/cli.go</li><li>internal/cli/cli_test.go</li><li>internal/harness/harness_test.go</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: 0558f337-0c1a-519d-95f7-99fdc31e3f8f (FEATURE-BuildHarness.md)</li></ul>
+<p>intent: The harness script is valid POSIX shell syntax and is present in the application. return code: 1</p>
+<ul><li>RED: 1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6 (FEATURE-BuildHarness.md)</li></ul>
+<p>intent: The project gate runs go vet and the automated test suite over the finished application and reports success when both pass. return code: 1</p>
+<ul><li>RED: 4d2fc37e-b3d0-57db-9c08-733f98b2c4ed (FEATURE-BuildHarness.md)</li></ul>
+<p>intent: The harness runner reports failure when go vet reports an error in the module it checks. return code: 1</p>
+<ul><li>RED: 90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a (FEATURE-CLI.md)</li></ul>
+<p>intent: Invoking dupfind with no directory argument is a usage error that writes nothing to standard output and one line to standard error. return code: 1</p>
+<ul><li>RED: 87c1bce8-7e1f-520b-b358-ec089f0bf634 (FEATURE-CLI.md)</li></ul>
+<p>intent: Supplying two directory arguments is a usage error that writes nothing to standard output. return code: 1</p>
+<ul><li>RED: c6c399d7-ce8c-5120-8318-6d319b89214d (FEATURE-CLI.md)</li></ul>
+<p>intent: An unrecognized option is a usage error that writes nothing to standard output. return code: 1</p>
+<ul><li>RED: a3909d5e-e80e-57ff-bb0d-b86ef548eb99 (FEATURE-CLI.md)</li></ul>
+<p>intent: A non-integer, zero, or fractional --min-size value is a usage error that writes nothing to standard output. return code: 1</p>
+<ul><li>RED: 08a63b72-3dd1-537f-abb7-3b870a22a8ef (FEATURE-CLI.md)</li></ul>
+<p>intent: An option that requires a value but receives none is a usage error that writes nothing to standard output. return code: 1</p>
+<ul><li>GREEN (prepassed): acbced9c-d220-568c-8ebf-b61d967db54a (FEATURE-CLI.md)</li></ul>
+<p>intent: A valid --summary and --min-size combination before one existing directory exits 0. return code: 0</p>
+<ul><li>RED: 3c96fcdb-b87a-5909-8675-90ec0c16bc1d (FEATURE-CLI.md)</li></ul>
+<p>intent: A directory path that does not exist is an operational failure that writes nothing to standard output and one line to standard error. return code: 1</p>
+<ul><li>RED: 05be3d38-ab30-5358-b389-89cd1b1791c0 (FEATURE-CLI.md)</li></ul>
+<p>intent: A regular file supplied as the target is an operational failure that writes nothing to standard output and one line to standard error. return code: 1</p>
+<ul><li>RED: cd52c355-fab2-56f1-8e32-a8e01d1e6175 (FEATURE-CLI.md)</li></ul>
+<p>intent: A relative directory name and its absolute path produce the same exit status and standard output. return code: 1 stderr: --- drydock: values at failure --- warm = CompletedProcess(args=[&#x27;/tmp/tmpagxem3id/dupfind&#x27;], returncode=0, stdout=&#x27;&#x27;, stderr=&#x27;&#x27;) --- drydock: end values --- Traceback (most recent call last): File &quot;cd52c355-fab2-56f1-8e32-a8e01d1e6175.py&quot;, line 17, in &lt;module&gt; assert warm.returncode == 2, (warm.returncode, warm.stdout, warm.stderr) ^^^^^^^^^^^^^^^^^^^^<br>AssertionError: (0, &#x27;&#x27;, &#x27;&#x27;)</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 0558f337-0c1a-519d-95f7-99fdc31e3f8f (FEATURE-BuildHarness.md)</li></ul>
+<p>intent: The harness script is valid POSIX shell syntax and is present in the application. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6 (FEATURE-BuildHarness.md)</li></ul>
+<p>intent: The project gate runs go vet and the automated test suite over the finished application and reports success when both pass. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0 stdout: timestamp: 2026-12-24 18:55:44 arguments: working directory: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/build/.drydock-candidates/6c0b5848-3103-4866-b896-a0c3bb8504a0/824ece37-bcf5-4d27-8774-cfb6498e9ed1/application</p>
+<ul><li>go vet ./...</li></ul>
+<p>PASS: go vet ./...</p>
+<ul><li>go test ./...</li></ul>
+<p>?   	dupfind/cmd/dupfind	[no test files] ok  	dupfind/internal/cli	0.008s ?   	dupfind/internal/environment	[no test files] ok  	dupfind/internal/harness	1.233s<br>PASS: go test ./... completed: go vet and go test passed</p>
+<ul><li>PASS: 4d2fc37e-b3d0-57db-9c08-733f98b2c4ed (FEATURE-BuildHarness.md)</li></ul>
+<p>intent: The harness runner reports failure when go vet reports an error in the module it checks. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0 stderr: DRYDOCK_NATIVE_RESULT={&quot;status&quot;: &quot;pass&quot;}</p>
+<ul><li>PASS: 90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a (FEATURE-CLI.md)</li></ul>
+<p>intent: Invoking dupfind with no directory argument is a usage error that writes nothing to standard output and one line to standard error. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0 stdout: dupfind: usage: exactly one directory argument is required, got 0</p>
+<ul><li>PASS: 87c1bce8-7e1f-520b-b358-ec089f0bf634 (FEATURE-CLI.md)</li></ul>
+<p>intent: Supplying two directory arguments is a usage error that writes nothing to standard output. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0 stdout: dupfind: usage: exactly one directory argument is required, got 2</p>
+<ul><li>PASS: c6c399d7-ce8c-5120-8318-6d319b89214d (FEATURE-CLI.md)</li></ul>
+<p>intent: An unrecognized option is a usage error that writes nothing to standard output. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0 stdout: dupfind: usage: flag provided but not defined: -frobnicate</p>
+<ul><li>PASS: a3909d5e-e80e-57ff-bb0d-b86ef548eb99 (FEATURE-CLI.md)</li></ul>
+<p>intent: A non-integer, zero, or fractional --min-size value is a usage error that writes nothing to standard output. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0 stdout: abc  dupfind: usage: --min-size must be a positive integer, got &quot;abc&quot;</p>
+<p>0  dupfind: usage: --min-size must be a positive integer, got &quot;0&quot;</p>
+<p>1.5  dupfind: usage: --min-size must be a positive integer, got &quot;1.5&quot;</p>
+<ul><li>PASS: 08a63b72-3dd1-537f-abb7-3b870a22a8ef (FEATURE-CLI.md)</li></ul>
+<p>intent: An option that requires a value but receives none is a usage error that writes nothing to standard output. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0 stdout: dupfind: usage: exactly one directory argument is required, got 2</p>
+<ul><li>PASS: acbced9c-d220-568c-8ebf-b61d967db54a (FEATURE-CLI.md)</li></ul>
+<p>intent: A valid --summary and --min-size combination before one existing directory exits 0. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 3c96fcdb-b87a-5909-8675-90ec0c16bc1d (FEATURE-CLI.md)</li></ul>
+<p>intent: A directory path that does not exist is an operational failure that writes nothing to standard output and one line to standard error. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0 stdout: dupfind: target: cannot access &quot;/tmp/tmpj_9tquh3/no-such-directory&quot;: stat /tmp/tmpj_9tquh3/no-such-directory: no such file or directory</p>
+<ul><li>PASS: 05be3d38-ab30-5358-b389-89cd1b1791c0 (FEATURE-CLI.md)</li></ul>
+<p>intent: A regular file supplied as the target is an operational failure that writes nothing to standard output and one line to standard error. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0 stdout: dupfind: target: &quot;/tmp/tmpezsvtre8/plain.txt&quot; is not a directory</p>
+<ul><li>PASS: cd52c355-fab2-56f1-8e32-a8e01d1e6175 (FEATURE-CLI.md)</li></ul>
+<p>intent: A relative directory name and its absolute path produce the same exit status and standard output. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>I&#x27;ll start by inspecting the build directory and the existing files.The block-1 foundation is present: <code>go.mod</code>, <code>cmd/dupfind/main.go</code>, and <code>internal/environment</code>. I&#x27;ll read those before writing anything.The block-1 foundation is in place, and <code>main.go</code> currently ignores arguments. Before writing, here is the plan:</p>
+<ul><li><code>internal/cli</code>: <code>Run</code> plus an unexported <code>parse</code> that returns validated options. Usage errors map to exit 2 and target errors to exit 1. Each failure writes one stderr line and nothing to stdout.</li><li><code>cmd/dupfind/main.go</code>: call <code>environment.Report</code>, then <code>cli.Run</code>, then <code>os.Exit</code>.</li><li><code>bin/test.sh</code>: a POSIX gate that runs <code>go vet ./...</code> and <code>go test ./...</code>, with a log in <code>data/logs/</code>.</li><li><code>internal/harness</code>: tests that run the script against real temporary modules.</li></ul>
+<p>I&#x27;ll start with the CLI package.Next, <code>main.go</code> wires the environment check, then <code>Run</code>, then the only <code>os.Exit</code>.Now the CLI tests. Each one acts on the real <code>Run</code> or <code>parse</code> and checks the return value, the parsed options, or the output form.Next is the POSIX gate script. It follows the stack&#x27;s operation-script header and logging rules.Last, the harness tests. Each one copies the real <code>bin/test.sh</code> into a temporary module and reads back the exit status.Now I&#x27;ll make the script executable and run the checks: gofmt, the syntax check, the gate, and the grader.The gate passes (<code>bin/test.sh</code> exit 0), vet is clean, and gofmt reports nothing. The grader&#x27;s remaining failures are listing and summary output, which belongs to later blocks. I&#x27;ll confirm that the changed set is what I expect.RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>cmd/dupfind/main.go</li><li>internal/cli/cli.go</li><li>internal/cli/cli_test.go</li><li>internal/harness/harness_test.go</li><li>bin/test.sh</li></ul>
+<p>SUMMARY:</p>
+<ul><li><strong>CLI (cli-options):</strong> <code>internal/cli</code> exposes <code>Run(args, stdout, stderr) int</code> over a local <code>flag.FlagSet</code> with <code>ContinueOnError</code>. Options must precede the single directory. <code>--min-size</code> defaults to 1 and must parse as a positive base-10 int64. The directory is made absolute and must exist and be a directory, with symlinks followed. Usage errors return 2 and target errors return 1. Each failure writes one stderr line and nothing to stdout. A valid invocation returns 0 and writes nothing to stdout yet. <code>cmd/dupfind/main.go</code> runs the environment check, then <code>cli.Run</code>, and is the only place that calls <code>os.Exit</code>.</li><li><strong>Harness (build-harness):</strong> <code>bin/test.sh</code> is POSIX <code>sh</code> with the Command Center header. It cds to the application root, runs <code>go vet ./...</code> and then <code>go test ./...</code>, and exits with the failing step&#x27;s status. Output is teed to <code>data/logs/test_&lt;timestamp&gt;.log</code>, as the stack&#x27;s script-logging rule requires. It never references <code>sources/run.sh</code>.</li><li><strong>Tests run:</strong><ul><li><code>sh bin/test.sh</code>: exit 0. It ran <code>go vet</code> and <code>go test</code> and both passed.</li><li><code>go vet ./...</code>: clean. <code>gofmt -l .</code>: no files listed. <code>sh -n bin/test.sh</code>: OK.</li><li><code>go test -count=1 ./...</code>: <code>internal/cli</code> and <code>internal/harness</code> pass.</li><li>The CLI tests cover each rule and exit code on real temporary directories, including relative/absolute equivalence.</li><li>The harness tests copy the real script into temporary modules. They cover a vet failure (the required <code>TestHarnessRunnerExitsNonZeroOnVetFailure</code>), a test failure, a clean module, and running from an unrelated working directory.</li></ul></li><li><strong>Grader (<code>sh sources/run.sh</code>):</strong> 7 of 15 pass. All error-path checks pass: E1, E2, U1–U5. The 8 failures are A1, A2, B1, C1, C2, C3, D1, and D2. They are listing and summary output, which the render block supplies. This block correctly emits nothing to stdout on valid invocations.</li><li><strong>Not run:</strong> the <code>drydock_go</code> acceptance criteria themselves. The helper is not on disk. The equivalent behavior is covered by the Go tests above.</li></ul>
+<p>Choices I made where the spec was silent, for review:</p>
+<ul><li><code>-h</code>/<code>--help</code> is a usage error (exit 2) with the usage line as diagnostic. This is Low severity.</li><li>An empty directory argument <code>&quot;&quot;</code> is a target error (exit 1). Without this check it would resolve to the working directory. This is Low severity.</li><li>Symlinks to directories are accepted, and dangling symlinks are target errors (exit 1). This is Low severity.</li></ul>
+<p>BLOCKERS:</p>
+<ul><li>None for this block. The grader&#x27;s listing and summary checks depend on the render block.</li></ul>
+<p>&lt;blueprint-decisions&gt; [{&quot;spec&quot;:&quot;FEATURE-CLI.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;--help handling&quot;,&quot;decision&quot;:&quot;-h and --help return exit 2 with the usage line as the single stderr diagnostic, since the spec treats unrecognized or malformed options as usage errors and does not name help. Should help exit 0 instead?&quot;},{&quot;spec&quot;:&quot;FEATURE-CLI.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;Empty directory argument&quot;,&quot;decision&quot;:&quot;An empty string argument is rejected as a target error (exit 1) rather than resolving to the working directory, which filepath.Abs would otherwise do. Is that acceptable?&quot;},{&quot;spec&quot;:&quot;FEATURE-CLI.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;Symbolic link targets&quot;,&quot;decision&quot;:&quot;Symbolic links are followed with os.Stat. A link to a directory is accepted and a dangling link exits 1. The spec does not address links.&quot;}] &lt;/blueprint-decisions&gt;</p></article>
+</main>
+</body>
+</html>

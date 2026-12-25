@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/DupFind/evidence/block-8.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/DupFind/evidence/block-8.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/DupFind/evidence/block-8.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 8 · Service (block-8)</h1>
+<ul><li>block type: block</li><li>date: 2026-12-24</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 6802</li><li>execution id: -</li></ul>
+<h2>Stories built</h2>
+<ul><li>Emit the CSV listing with header group,size,sha256,path, one row per file, and header only when no duplicates exist. (listing-render) [story]</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: go_compact.md (SP 3628)</li><li>compass: COMPASS.md (SP 963)</li><li>implements: FEATURE-Listing.md (SP 1701)</li><li>context: ARCHITECTURE_compact.md (SP 476)</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>GREEN (prepassed): d1e53b9e-8efa-53e9-b4fd-f498753bc703 (FEATURE-Listing.md)</li></ul>
+<p>intent: For a fixture with three duplicate groups and one unique file, the listing equals the CSV rendering of the expected rows, which are derived from the fixture bytes and ordered by reclaimable bytes then digest, with relative paths in byte order within each group. return code: 0 stdout: group,size,sha256,path 1,1000,950f88b09cf1d5e2cdbc5660c77dce3962265c548797950095629a0ea2daea46,big/blob-a.bin 1,1000,950f88b09cf1d5e2cdbc5660c77dce3962265c548797950095629a0ea2daea46,big/blob-b.bin 2,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,a/report.txt 2,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,b/report-copy.txt 2,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,c/deep/x/report.txt 3,9,31f86092953fd687403924ef23270af8da18b58147a0055468ecb4dc00b1c5c5,&quot;music/song,live.mp3&quot; 3,9,31f86092953fd687403924ef23270af8da18b58147a0055468ecb4dc00b1c5c5,music/song.mp3</p>
+<ul><li>GREEN (prepassed): d3b9ac9c-8045-59d8-aaca-faa3e3a5c81a (FEATURE-Listing.md)</li></ul>
+<p>intent: When the examined directory contains no duplicate group, the listing is exactly the header row and the exit status is zero. return code: 0 stdout: group,size,sha256,path</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: d1e53b9e-8efa-53e9-b4fd-f498753bc703 (FEATURE-Listing.md)</li></ul>
+<p>intent: For a fixture with three duplicate groups and one unique file, the listing equals the CSV rendering of the expected rows, which are derived from the fixture bytes and ordered by reclaimable bytes then digest, with relative paths in byte order within each group. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not requested return code: 0 stdout: group,size,sha256,path 1,1000,950f88b09cf1d5e2cdbc5660c77dce3962265c548797950095629a0ea2daea46,big/blob-a.bin 1,1000,950f88b09cf1d5e2cdbc5660c77dce3962265c548797950095629a0ea2daea46,big/blob-b.bin 2,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,a/report.txt 2,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,b/report-copy.txt 2,17,8a3c67892f82af22b58377b8e85bb41899053788d3aa3b81d2e6b4580e917c29,c/deep/x/report.txt 3,9,31f86092953fd687403924ef23270af8da18b58147a0055468ecb4dc00b1c5c5,&quot;music/song,live.mp3&quot; 3,9,31f86092953fd687403924ef23270af8da18b58147a0055468ecb4dc00b1c5c5,music/song.mp3</p>
+<ul><li>PASS: d3b9ac9c-8045-59d8-aaca-faa3e3a5c81a (FEATURE-Listing.md)</li></ul>
+<p>intent: When the examined directory contains no duplicate group, the listing is exactly the header row and the exit status is zero. target interpreter: /home/barlo/projects/drydock/.venv/bin/python3 provisioning: not requested return code: 0 stdout: group,size,sha256,path</p>
+<h2>Build summary</h2>
+<p>(no summary returned)</p></article>
+</main>
+</body>
+</html>

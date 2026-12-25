@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/13-initial-build-2.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/13-initial-build-2.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/13-initial-build-2.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: DupFind
+scope: entire project
+frontier: resume block-2
+git: baseline DupFind c4e6b9ad7f6f
+
+BLOCK block-2  name=&quot;Block 2 · Service&quot;  calls_max=7
+  story=cli-options  &quot;Parse --summary and --min-size before the single directory argument and map usage and target errors to exit codes.&quot;
+  story=build-harness  &quot;Provide bin/test.sh running go vet and go test, and the automated test suite for each rule, output form, and exit code.&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | call=1 | app=85b764e9980f target=7dc4f715dabe
+    result=ok  rc=0  execution=20261224.235356.494Z-d81d10f5
+    status  12/12 checks passed
+      story=build-harness  3/3 checks passed
+        check=0558f337-0c1a-519d-95f7-99fdc31e3f8f  PASS
+        check=1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  PASS
+        check=4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  PASS
+      story=cli-options  9/9 checks passed
+        check=90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  PASS
+        check=87c1bce8-7e1f-520b-b358-ec089f0bf634  PASS
+        check=c6c399d7-ce8c-5120-8318-6d319b89214d  PASS
+        check=a3909d5e-e80e-57ff-bb0d-b86ef548eb99  PASS
+        check=08a63b72-3dd1-537f-abb7-3b870a22a8ef  PASS
+        check=acbced9c-d220-568c-8ebf-b61d967db54a  PASS
+        check=3c96fcdb-b87a-5909-8675-90ec0c16bc1d  PASS
+        check=05be3d38-ab30-5358-b389-89cd1b1791c0  PASS
+        check=cd52c355-fab2-56f1-8e32-a8e01d1e6175  PASS
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | call=1 | app=unchanged target=5bbab1e2caf3
+
+  DONE  story=cli-options  state=closed/implemented  execution=20261224.235356.494Z-d81d10f5  elapsed=1m55s
+git: block-2 | FEATURE-CLI.md, FEATURE-BuildHarness.md | step_completed | app=unchanged target=e7f6dcd372fa
+
+BLOCK block-3  name=&quot;Block 3 · Service&quot;  calls_max=7
+  story=scan-walk  &quot;Walk the target directory recursively, including hidden entries, considering regular files only and never following or reporting symbolic links.&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-3 | FEATURE-Scan.md | call=1 | app=57440a044cd1 target=bea117392ef7
+    result=ok  rc=0  execution=20261224.235552.451Z-ac0ceb82
+    status  3/3 checks passed
+      story=scan-walk  3/3 checks passed
+        check=e9f1d88d-cfcb-5abc-88a8-c8f96597582b  PASS
+        check=67a0392f-9d1a-50b5-a389-cebf620c69fa  PASS
+        check=87737e8b-31d3-563e-a3e3-3a72bd771526  PASS
+git: block-3 | FEATURE-Scan.md | call=1 | app=unchanged target=2bc2290656a0
+
+  DONE  story=scan-walk  state=closed/implemented  execution=20261224.235552.451Z-ac0ceb82  elapsed=46.8s
+git: block-3 | FEATURE-Scan.md | step_completed | app=unchanged target=a2379f3e269c
+
+BLOCK block-4  name=&quot;Block 4 · Service&quot;  calls_max=7
+  story=min-size-filter  &quot;Exclude files smaller than the minimum size, so zero-byte files are never reported.&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-4 | FEATURE-MinSize.md | call=1 | app=ecd65025b76b target=597b76a5065d
+    result=ok  rc=0  execution=20261224.235639.731Z-6fa2c86c
+    status  2/2 checks passed
+      story=min-size-filter  2/2 checks passed
+        check=0446f672-3319-54ad-a28a-cc3dccd742ff  PASS
+        check=5664a1e4-339e-584a-95bd-f3cf323b8ef6  PASS
+git: block-4 | FEATURE-MinSize.md | call=1 | app=unchanged target=ec434c16653e
+
+  DONE  story=min-size-filter  state=closed/implemented  execution=20261224.235639.731Z-6fa2c86c  elapsed=25.3s
+git: block-4 | FEATURE-MinSize.md | step_completed | app=unchanged target=32a1a004887a
+
+BLOCK block-5  name=&quot;Block 5 · Service&quot;  calls_max=7
+  story=unreadable-skip  &quot;Skip unreadable files before hashing with one stderr warning line, without changing the exit code.&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-5 | FEATURE-Unreadable.md | call=1 | app=24ad4afef082 target=50c5fa11ceb3
+    result=ok  rc=0  execution=20261224.235704.211Z-ed976173
+    status  2/2 checks passed
+      story=unreadable-skip  2/2 checks passed
+        check=b0ac045a-f416-56cc-8d63-c90648d1b93d  PASS
+        check=6e6f9605-e25b-5b94-9b0b-a247154e5bb7  PASS
+git: block-5 | FEATURE-Unreadable.md | call=1 | app=unchanged target=df6e7c010cb9
+
+  DONE  story=unreadable-skip  state=closed/implemented  execution=20261224.235704.211Z-ed976173  elapsed=37.5s
+git: block-5 | FEATURE-Unreadable.md | step_completed | app=unchanged target=b4b51895662d
+
+BLOCK block-6  name=&quot;Block 6 · Service&quot;  calls_max=7
+  story=size-hash-grouping  &quot;Group candidate files by size, read only files that share a size, and group them by SHA-256 digest into duplicate groups.&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-6 | FEATURE-Grouping.md | call=1 | app=7ad7ae260b68 target=73639da30133
+    result=ok  rc=0  execution=20261224.235742.374Z-8d7b8bc3
+    status  2/2 checks passed
+      story=size-hash-grouping  2/2 checks passed
+        check=c3f0837a-baa6-5719-96da-994c0f9e5662  PASS
+        check=feed2b73-ab88-50ea-b3bf-1fd6d811c13a  PASS
+git: block-6 | FEATURE-Grouping.md | call=1 | app=unchanged target=a033dfb95370
+
+  DONE  story=size-hash-grouping  state=closed/implemented  execution=20261224.235742.374Z-8d7b8bc3  elapsed=44.6s
+git: block-6 | FEATURE-Grouping.md | step_completed | app=unchanged target=f0e3fca6963b
+
+BLOCK block-7  name=&quot;Block 7 · Service&quot;  calls_max=7
+  story=ordering  &quot;Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value.&quot;
+  story=path-csv-render  &quot;Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting.&quot;
+  story=read-only-guarantee  &quot;Open examined files read-only and never create, modify, delete, or move any file under the target directory.&quot;
+  story=summary-render  &quot;Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none.&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-7 | FEATURE-Ordering.md, FEATURE-PathRendering.md, FEATURE-ReadOnly.md, FEATURE-Summary.md | call=1 | app=20bfe5b35cc2 target=7d2c8f9df394
+    result=ok  rc=0  execution=20261224.235844.845Z-44f765da
+    status  9/9 checks passed
+      story=path-csv-render  2/2 checks passed
+        check=8a86c090-a682-546c-b368-1b589f2df9fe  PASS
+        check=adb91739-92c2-5476-b6dc-039ebcf9d8a6  PASS
+      story=summary-render  3/3 checks passed
+        check=94122757-e75a-5c64-b7b5-5d837f92c269  PASS
+        check=f5206613-a43e-5a23-88cb-8821c360c93b  PASS
+        check=baa58cad-e305-580f-bab3-2258665b74ed  PASS
+      story=ordering  2/2 checks passed
+        check=e7b79263-5432-53a2-b62c-c7b9e4f1c44e  PASS
+        check=63b8f788-f72d-591d-a2a7-c4d09ccbb285  PASS
+      story=read-only-guarantee  2/2 checks passed
+        check=bb3e3db6-11cc-58c2-9ebb-1d4ab41de818  PASS
+        check=3c0d57ce-eafc-5c5a-a008-5b6f257ef963  PASS
+git: block-7 | FEATURE-Ordering.md, FEATURE-PathRendering.md, FEATURE-ReadOnly.md, FEATURE-Summary.md | call=1 | app=unchanged target=dfad231640f3
+
+  DONE  story=ordering  state=closed/implemented  execution=20261224.235844.845Z-44f765da  elapsed=2m06s
+git: block-7 | FEATURE-Ordering.md, FEATURE-PathRendering.md, FEATURE-ReadOnly.md, FEATURE-Summary.md | step_completed | app=unchanged target=76f69538fccb
+git: block-8 | FEATURE-Listing.md | presatisfied | app=unchanged target=98da0ff031d9
+
+  DONE  story=listing-render  state=closed/implemented  elapsed=5.9s
+git: block-8 | FEATURE-Listing.md | step_completed | app=unchanged target=13e5d6c1d06c
+git: block-9 | VERIFICATION.md | presatisfied | app=unchanged target=1d87b712e289
+
+  DONE  story=verify-full  state=closed/implemented  elapsed=3.2s
+git: block-9 | VERIFICATION.md | step_completed | app=unchanged target=ec0144a16307
+git: build complete application f3324c9ce382
+git: build complete DupFind d1d782027455
+cleanup: removed 1 temporary build working copy
+
+result: 12 built, 0 failed, 0 unchanged
+elapsed: 6 minutes 48 seconds
+time: agent 5m52s (6 calls) · checks 51s (25 runs, 82 checks, 11 reused) · other 5s
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

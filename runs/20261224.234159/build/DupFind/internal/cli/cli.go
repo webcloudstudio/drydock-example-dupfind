@@ -32,16 +32,21 @@ type Options struct {
 	Dir     string
 }
 
-// Run validates args. A valid invocation returns 0 and writes nothing to stdout; downstream
-// stories supply the output. A usage error returns 2 and a target error returns 1; each writes
+// Run validates args and, for a valid invocation, writes the CSV listing or summary to stdout and
+// returns 0. A usage error returns 2 and a target or operational error returns 1; each writes
 // exactly one diagnostic line to stderr and nothing to stdout.
 func Run(args []string, stdout, stderr io.Writer) int {
-	if _, err := parse(args); err != nil {
+	opts, err := parse(args)
+	if err != nil {
 		fmt.Fprintln(stderr, "dupfind: "+err.Error())
 		if errors.Is(err, errTarget) {
 			return exitTarget
 		}
 		return exitUsage
+	}
+	if err := execute(opts, stdout, stderr); err != nil {
+		fmt.Fprintln(stderr, "dupfind: "+err.Error())
+		return exitTarget
 	}
 	return exitOK
 }

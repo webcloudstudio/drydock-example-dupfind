@@ -1,0 +1,87 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Acceptance verification: DupFind  (2026-12-25T00:00:43+00:00)
+  PASS 29   FAIL 0   UNVERIFIED 0   PREPASSED 6   (35 AC)
+  Recorded passing commit f3324c9ce382 for Refit
+
+  ✓ PASS        8a86c090-a682-546c-b368-1b589f2df9fe  path-csv-render      FEATURE-PathRendering.md
+  ✓ PASS        adb91739-92c2-5476-b6dc-039ebcf9d8a6  path-csv-render      FEATURE-PathRendering.md
+  ✓ PASS        94122757-e75a-5c64-b7b5-5d837f92c269  summary-render       FEATURE-Summary.md
+  ✓ PASS        f5206613-a43e-5a23-88cb-8821c360c93b  summary-render       FEATURE-Summary.md
+  ✓ PASS        baa58cad-e305-580f-bab3-2258665b74ed  summary-render       FEATURE-Summary.md
+  ✓ PASS        e7b79263-5432-53a2-b62c-c7b9e4f1c44e  ordering             FEATURE-Ordering.md
+  ✓ PASS        63b8f788-f72d-591d-a2a7-c4d09ccbb285  ordering             FEATURE-Ordering.md
+  ✓ PASS        0446f672-3319-54ad-a28a-cc3dccd742ff  min-size-filter      FEATURE-MinSize.md
+  ✓ PASS        5664a1e4-339e-584a-95bd-f3cf323b8ef6  min-size-filter      FEATURE-MinSize.md
+  ✓ PASS        0558f337-0c1a-519d-95f7-99fdc31e3f8f  build-harness        FEATURE-BuildHarness.md
+  ✓ PASS        1ab48b74-a7b5-5805-ab9e-b22b90ad2bd6  build-harness        FEATURE-BuildHarness.md
+  ✓ PASS        4d2fc37e-b3d0-57db-9c08-733f98b2c4ed  build-harness        FEATURE-BuildHarness.md
+  ~ PREPASSED   bb3e3db6-11cc-58c2-9ebb-1d4ab41de818  read-only-guarantee  FEATURE-ReadOnly.md
+  ~ PREPASSED   3c0d57ce-eafc-5c5a-a008-5b6f257ef963  read-only-guarantee  FEATURE-ReadOnly.md
+  ✓ PASS        b0ac045a-f416-56cc-8d63-c90648d1b93d  unreadable-skip      FEATURE-Unreadable.md
+  ✓ PASS        6e6f9605-e25b-5b94-9b0b-a247154e5bb7  unreadable-skip      FEATURE-Unreadable.md
+  ~ PREPASSED   d1e53b9e-8efa-53e9-b4fd-f498753bc703  listing-render       FEATURE-Listing.md
+  ~ PREPASSED   d3b9ac9c-8045-59d8-aaca-faa3e3a5c81a  listing-render       FEATURE-Listing.md
+  ~ PREPASSED   cd360d93-747c-5253-8ed3-0436ab68847a  verify-full          VERIFICATION.md
+  ~ PREPASSED   b98237f9-cc1a-58c8-bc1e-c94561935a67  verify-full          VERIFICATION.md
+  ✓ PASS        c3f0837a-baa6-5719-96da-994c0f9e5662  size-hash-grouping   FEATURE-Grouping.md
+  ✓ PASS        feed2b73-ab88-50ea-b3bf-1fd6d811c13a  size-hash-grouping   FEATURE-Grouping.md
+  ✓ PASS        9194bc5e-0fba-5509-96f7-64d7f0cd4043  foundation           ARCHITECTURE.md
+  ✓ PASS        90a756c7-6a1b-5f08-8e8e-88ce8bdbec3a  cli-options          FEATURE-CLI.md
+  ✓ PASS        87c1bce8-7e1f-520b-b358-ec089f0bf634  cli-options          FEATURE-CLI.md
+  ✓ PASS        c6c399d7-ce8c-5120-8318-6d319b89214d  cli-options          FEATURE-CLI.md
+  ✓ PASS        a3909d5e-e80e-57ff-bb0d-b86ef548eb99  cli-options          FEATURE-CLI.md
+  ✓ PASS        08a63b72-3dd1-537f-abb7-3b870a22a8ef  cli-options          FEATURE-CLI.md
+  ✓ PASS        acbced9c-d220-568c-8ebf-b61d967db54a  cli-options          FEATURE-CLI.md
+  ✓ PASS        3c96fcdb-b87a-5909-8675-90ec0c16bc1d  cli-options          FEATURE-CLI.md
+  ✓ PASS        05be3d38-ab30-5358-b389-89cd1b1791c0  cli-options          FEATURE-CLI.md
+  ✓ PASS        cd52c355-fab2-56f1-8e32-a8e01d1e6175  cli-options          FEATURE-CLI.md
+  ✓ PASS        e9f1d88d-cfcb-5abc-88a8-c8f96597582b  scan-walk            FEATURE-Scan.md
+  ✓ PASS        67a0392f-9d1a-50b5-a389-cebf620c69fa  scan-walk            FEATURE-Scan.md
+  ✓ PASS        87737e8b-31d3-563e-a3e3-3a72bd771526  scan-walk            FEATURE-Scan.md
+
+  ~ PREPASSED   bb3e3db6-11cc-58c2-9ebb-1d4ab41de818
+        intent: A listing run over a directory with duplicate files leaves every file's bytes, mode, and modification time and every directory's entries and modification time unchanged.
+        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+
+  ~ PREPASSED   3c0d57ce-eafc-5c5a-a008-5b6f257ef963
+        intent: A summary run over a directory whose files and directories are read-only leaves the tree unchanged and still completes successfully.
+        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+
+  ~ PREPASSED   d1e53b9e-8efa-53e9-b4fd-f498753bc703
+        intent: For a fixture with three duplicate groups and one unique file, the listing equals the CSV rendering of the expected rows, which are derived from the fixture bytes and ordered by reclaimable bytes then digest, with relative paths in byte order within each group.
+        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+
+  ~ PREPASSED   d3b9ac9c-8045-59d8-aaca-faa3e3a5c81a
+        intent: When the examined directory contains no duplicate group, the listing is exactly the header row and the exit status is zero.
+        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+
+  ~ PREPASSED   cd360d93-747c-5253-8ed3-0436ab68847a
+        intent: The finished application passes every check of the supplied grader when the grader is run from the application root.
+        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+
+  ~ PREPASSED   b98237f9-cc1a-58c8-bc1e-c94561935a67
+        intent: The application's own test script runs go vet and the automated test suite and both pass.
+        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+
+  Run `drydock score ac DupFind --full` for untruncated output per failure.
+
+
+  Proof coverage: 29 of 35 criteria are proof — green here, and observed red before the work that turned them green.
+    6 are not. Each names a story whose acceptance did not test it.
+
+    PREPASSED  bb3e3db6-11cc-58c2-9ebb-1d4ab41de818  read-only-guarantee  FEATURE-ReadOnly.md
+               green before its block built
+    PREPASSED  3c0d57ce-eafc-5c5a-a008-5b6f257ef963  read-only-guarantee  FEATURE-ReadOnly.md
+               green before its block built
+    PREPASSED  d1e53b9e-8efa-53e9-b4fd-f498753bc703  listing-render  FEATURE-Listing.md
+               green before its block built
+    PREPASSED  d3b9ac9c-8045-59d8-aaca-faa3e3a5c81a  listing-render  FEATURE-Listing.md
+               green before its block built
+    PREPASSED  cd360d93-747c-5253-8ed3-0436ab68847a  verify-full  VERIFICATION.md
+               green before its block built
+    PREPASSED  b98237f9-cc1a-58c8-bc1e-c94561935a67  verify-full  VERIFICATION.md
+               green before its block built
+
+Soundings: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/SOUNDINGS.md
+Target - committed project workspace git store

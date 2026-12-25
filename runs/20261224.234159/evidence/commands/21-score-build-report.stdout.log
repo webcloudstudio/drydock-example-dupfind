@@ -1,0 +1,28 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Build report: DupFind
+  evidence: /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/targets/DupFind/evidence
+  usage:    /home/barlo/projects/drydock/uat/DupFind/runs/20261224.234159/workspace/logs/llm.jsonl
+
+  Blueprint acceptance (last `score ac`): PASS 29  FAIL 0  UNVERIFIED 0  PREPASSED 6  (35 AC)
+
+  Block                     Build AC  Calls     Cached  Uncached     Hit  Output    Time
+  ──────────────────────────────────────────────────────────────────────────────────────
+  ✓ Block 8 · Service            2/2      1          0         0       —       0      0s
+  ✓ Block 9 · Feature            2/2      1          0         0       —       0      0s
+  ✓ Block 1 · Foundational       1/1      1     90,865         8  100.0%   3,746     17s
+  ✓ Block 2 · Service          12/12      1    380,499        20  100.0%  26,457  1m 47s
+  ✓ Block 3 · Service            3/3      1    163,843        14  100.0%  10,178     42s
+  ✓ Block 4 · Service            2/2      1    150,141        14  100.0%   4,335     22s
+  ✓ Block 5 · Service            2/2      1    159,217        14  100.0%   7,175     34s
+  ✓ Block 6 · Service            2/2      1    142,119        12  100.0%  10,004     41s
+  ✓ Block 7 · Service            9/9      1    763,575        30  100.0%  25,814  1m 43s
+  ──────────────────────────────────────────────────────────────────────────────────────
+  TOTAL                        35/35      9  1,850,259       112  100.0%  87,709  6m 10s
+
+  Blocks: 9/9 verified · 9 on first call · 0 repaired
+  Model:  haiku
+  Tokens: 1,850,259 cached · 112 uncached · 87,709 out
+
+  Note: 1 execution(s) have no usage record; their tokens read as zero.
+

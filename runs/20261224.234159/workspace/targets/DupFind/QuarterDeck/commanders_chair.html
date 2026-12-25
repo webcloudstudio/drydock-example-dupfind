@@ -418,7 +418,7 @@ body {
   <img src="/logo.png" alt="Drydock" style="height:64px;display:block;">
 </div>
 
-<section class="state-panel"><strong>STATE: BUILDING<span class="state-verdict state-pass">PASS</span></strong><span class="state-when">2026-12-24 18:53 · attempt 2</span><ol class="state-ladder"><li class="state-step state-held">INITIALIZED</li><li class="state-step state-held">IMPORTED</li><li class="state-step state-held">ANALYZED</li><li class="state-step state-held">PLAN CREATED</li><li class="state-step">PLAN REPAIRED</li><li class="state-step state-current state-pass">BUILDING</li><li class="state-step">BUILT</li><li class="state-step">SCORE AC</li><li class="state-step">SCORE BUILD</li><li class="state-step">SCORE RELEASE</li></ol></section>
+<section class="state-panel"><strong>STATE: SCORE AC<span class="state-verdict state-pass">PASS</span></strong><span class="state-when">2026-12-24 19:00</span><ol class="state-ladder"><li class="state-step state-held">INITIALIZED</li><li class="state-step state-held">IMPORTED</li><li class="state-step state-held">ANALYZED</li><li class="state-step state-held">PLAN CREATED</li><li class="state-step">PLAN REPAIRED</li><li class="state-step state-held">BUILDING</li><li class="state-step state-held">BUILT</li><li class="state-step state-current state-pass">SCORE AC</li><li class="state-step">SCORE BUILD</li><li class="state-step">SCORE RELEASE</li></ol></section>
 <nav class="chair-tabs" aria-label="Commanders Chair views">
   <button class="chair-tab active" type="button" data-chair-tab="overview">Overview</button>
   <button class="chair-tab" type="button" data-chair-tab="build">Build Report</button>
@@ -457,14 +457,14 @@ body {
 <div class="story-feature">Build Block 6 · Service</div>
 <div class="story-row"><span class="story-name">Group candidate files by size, read only files that share a size, and group them by SHA-256 digest into duplicate groups.</span> <span class="badge badge-review">built</span></div>
 <div class="story-feature">Build Block 7 · Service</div>
-<div class="story-row"><span class="story-name">Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value.</span> <span class="badge badge-pending">pending</span></div>
-<div class="story-row"><span class="story-name">Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting.</span> <span class="badge badge-pending">pending</span></div>
-<div class="story-row"><span class="story-name">Open examined files read-only and never create, modify, delete, or move any file under the target directory.</span> <span class="badge badge-pending">pending</span></div>
-<div class="story-row"><span class="story-name">Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none.</span> <span class="badge badge-pending">pending</span></div>
+<div class="story-row"><span class="story-name">Order duplicate groups by reclaimable bytes descending then digest ascending, and order paths within a group by byte value.</span> <span class="badge badge-review">built</span></div>
+<div class="story-row"><span class="story-name">Render paths relative to the target with forward slashes, no leading ./, and RFC 4180 CSV quoting.</span> <span class="badge badge-review">built</span></div>
+<div class="story-row"><span class="story-name">Open examined files read-only and never create, modify, delete, or move any file under the target directory.</span> <span class="badge badge-review">built</span></div>
+<div class="story-row"><span class="story-name">Emit the CSV summary with header groups,duplicate_files,reclaimable_bytes, totalling the same groups as the listing, and 0,0,0 when none.</span> <span class="badge badge-review">built</span></div>
 <div class="story-feature">Build Block 8 · Service</div>
-<div class="story-row"><span class="story-name">Emit the CSV listing with header group,size,sha256,path, one row per file, and header only when no duplicates exist.</span> <span class="badge badge-pending">pending</span></div>
+<div class="story-row"><span class="story-name">Emit the CSV listing with header group,size,sha256,path, one row per file, and header only when no duplicates exist.</span> <span class="badge badge-review">built</span></div>
 <div class="story-feature">Build Block 9 · Feature</div>
-<div class="story-row"><span class="story-name">Terminal verification that the supplied grader sh sources/run.sh passes on the finished application.</span> <span class="badge badge-pending">pending</span></div>
+<div class="story-row"><span class="story-name">Terminal verification that the supplied grader sh sources/run.sh passes on the finished application.</span> <span class="badge badge-review">built</span></div>
 </div>
   </section>
   <section id="questions" class="detail-section">
